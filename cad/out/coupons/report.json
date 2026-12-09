@@ -1,0 +1,165 @@
+{
+  "group": "coupons",
+  "parts": [
+    {
+      "name": "C1_slide_base",
+      "qty": 1,
+      "material": "PLA",
+      "color": "any",
+      "size_mm": [
+        96.0,
+        40.0,
+        6.0
+      ],
+      "solid_volume_cm3": 18.76,
+      "solid_mass_g": 23.3,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Channels = 8 mm bar + 2 x clearance. Labels = clearance per side (mm)."
+    },
+    {
+      "name": "C1_slide_bar",
+      "qty": 1,
+      "material": "PLA",
+      "color": "any",
+      "size_mm": [
+        8.0,
+        45.0,
+        5.0
+      ],
+      "solid_volume_cm3": 1.8,
+      "solid_mass_g": 2.2,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Print flat. Slide into each channel: pick the tightest that slides freely."
+    },
+    {
+      "name": "C2_rotate_plate",
+      "qty": 1,
+      "material": "PLA",
+      "color": "any",
+      "size_mm": [
+        90.0,
+        28.0,
+        8.0
+      ],
+      "solid_volume_cm3": 18.58,
+      "solid_mass_g": 23.0,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Holes = 6.0 mm axle + 2 x clearance. Labels = clearance per side."
+    },
+    {
+      "name": "C2_rotate_pin",
+      "qty": 1,
+      "material": "PLA",
+      "color": "any",
+      "size_mm": [
+        14.0,
+        14.0,
+        30.0
+      ],
+      "solid_volume_cm3": 1.1,
+      "solid_mass_g": 1.4,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "6.0 mm pin, printed upright. Spin it in each hole; note wobble vs drag."
+    },
+    {
+      "name": "C3_hardware",
+      "qty": 1,
+      "material": "PLA",
+      "color": "any",
+      "size_mm": [
+        81.0,
+        58.0,
+        9.0
+      ],
+      "solid_volume_cm3": 41.13,
+      "solid_mass_g": 51.0,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Row 1: 3 mm steel dowel (through). Row 2: 6x3 magnet pockets. Row 3: M3 heat-set insert holes (check your insert's datasheet)."
+    },
+    {
+      "name": "C4_relief",
+      "qty": 1,
+      "material": "PLA",
+      "color": "green + gold",
+      "size_mm": [
+        116.0,
+        62.0,
+        2.8
+      ],
+      "solid_volume_cm3": 14.54,
+      "solid_mass_g": 18.0,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Print face up. Filament swap to gold at Z = 2.0 mm. Columns: relief height (mm). Rows: font size (mm)."
+    },
+    {
+      "name": "C5_reel_raised",
+      "qty": 1,
+      "material": "PLA",
+      "color": "bronze",
+      "size_mm": [
+        25.24,
+        24.8,
+        14.0
+      ],
+      "solid_volume_cm3": 6.12,
+      "solid_mass_g": 7.6,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Reel printed axis-vertical. Raised letters 0.4 mm. NOTE: letters on vertical faces can't be coloured by a layer swap; judge legibility by relief alone."
+    },
+    {
+      "name": "C5_reel_engraved",
+      "qty": 1,
+      "material": "PLA",
+      "color": "bronze",
+      "size_mm": [
+        25.24,
+        24.0,
+        14.0
+      ],
+      "solid_volume_cm3": 6.07,
+      "solid_mass_g": 7.5,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Same reel, letters engraved 0.6 mm. Compare legibility with the raised one."
+    },
+    {
+      "name": "C6_page_block",
+      "qty": 1,
+      "material": "PLA",
+      "color": "cream",
+      "size_mm": [
+        60.0,
+        40.0,
+        30.0
+      ],
+      "solid_volume_cm3": 70.79,
+      "solid_mass_g": 87.8,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Print this plate 3 times: 0.12 / 0.16 / 0.20 mm layers. Concave face = fore edge."
+    }
+  ],
+  "interference": [],
+  "plates": {
+    "main": 1,
+    "relief_swap": 1,
+    "page_block": 1
+  },
+  "total_solid_mass_g": 221.8
+}

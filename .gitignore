@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+# Generated geometry is rebuilt from the scripts; previews are kept for review history.
+cad/out/**/*.step
+cad/out/**/*.3mf
+cad/out/**/*.stl
