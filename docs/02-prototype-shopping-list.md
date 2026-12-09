@@ -11,7 +11,7 @@ Everything that isn't printed, for the coupons, the mechanism rigs and 1–2 com
 | | v1.1 (concept doc) | v2.0 (CAD model) | Why |
 |---|---|---|---|
 | Cover closure magnets | 4 × 6×3 mm | **2 × 6×2 mm in the cover, 2 × 6×3 mm in the leaf** | A 6×3 plus its cap doesn't fit the 3.5 mm cover (build report flaw 5) |
-| Tile magnets | 3 × 4×2 mm | **3 × 3×1.5 mm** (the plugs stay 4×2) | 4×2 tiles sat so close to the plugs that the pull more than doubled (flaw 11) |
+| Tile magnets | 3 × 4×2 mm | **3 × 3×2 mm** (the plugs stay 4×2) | 4×2 tiles sat so close to the plugs that the pull more than doubled (flaw 11). 3×1.5 at first; 3×2 since D45, to buy every magnet but the 6×3 in one kit |
 | Cover hinge | Ø3 rod, 230 mm | **Ø2 rod, 239 mm** | A Ø3 rod left 0.25 mm of wall (flaw 2) |
 | Fore-edge door hinge | Ø3 pin | **Ø2 pin, 36 mm** | Flaw 29 |
 | Detent balls | 4 mm and 3 mm | **All Ø3 mm, 10 per book** (8 detents + 2 drawer soft-stops) | Every detent in the model uses Ø3 |
@@ -24,16 +24,16 @@ Everything that isn't printed, for the coupons, the mechanism rigs and 1–2 com
 
 ## 2. Book hardware, per book
 
-### Magnets (all N52, nickel plated)
+### Magnets (nickel plated)
 
 | Size | Per book | Where |
 |---|---|---|
 | 6 × 2 mm | 2 | Cover underside, closure (shell) |
 | 6 × 3 mm | 2 | Leaf top, closure partner (leaf) |
 | 4 × 2 mm | 3 | Map-lock plugs (leaf) |
-| 3 × 1.5 mm | 3 | Tiles 6, 7 and 8 (leaf) |
+| 3 × 2 mm | 3 | Tiles 6, 7 and 8 (leaf), 0.5 mm deeper than the 3 × 1.5 they replace (D45) |
 
-**10 per book.** The tile and plug magnets are a tuned pair: buy both from one seller and keep to that seller, because the rig sets the gap for those exact magnets. Each pocket is closed by a printed cap glued in (D38).
+**10 per book.** The tile and plug magnets are a tuned pair: buy both from one seller and keep to that seller, because the rig sets the gap for those exact magnets. The model was drawn for N52; the prototype kit doesn't state a grade (likely N35), which the rig absorbs (D45). Each pocket is closed by a printed cap glued in (D38).
 
 ### Pins and rods
 
@@ -55,7 +55,7 @@ Everything that isn't printed, for the coupons, the mechanism rigs and 1–2 com
 | 2 | 4.5 | 1 | Star-cap pivot | 2 × 5 dowel, or cut |
 | 6 | 81.4 | 1 | Reel axle | Ø6 shaft |
 
-**15 Ø3 pieces, 5 Ø2 pieces, one Ø6 axle.** One Ø2 × 420 mm rod covers every Ø2 part in a book (239 + 36 + 12 + 11 + 4.5 mm plus cuts); a 300 mm rod does not.
+**15 Ø3 pieces, 5 Ø2 pieces, one Ø6 axle.** For the prototype every piece is cut from rod (§4): one Ø3 × 300 mm rod covers a book's Ø3 pins (about 165 mm plus cuts), one Ø2 rod of 400 mm or more covers its Ø2 parts (239 + 36 + 12 + 11 + 4.5 mm plus cuts; 300 mm is not enough), and a Ø6 × 300 mm rod gives three axles. The "Buy as" column is the stock dowel to switch to later, if cutting proves slow or cut pins fit the press-fit holes loosely.
 
 ### Steel balls
 
@@ -126,36 +126,71 @@ All heads are countersunk and sit flush: under the endpapers, on the instrument 
 
 **PLA+ colour:** the reel hubs' flanges show as a dark band between the letters in the reel window, so buy PLA+ in black or dark brown, not a light colour.
 
-## 4. Alpha shopping list (Amazon first)
+## 4. Alpha shopping list
 
 Picked 2026-12-08 and 2026-12-09. Rule: **buy metal hardware wherever it fits, because it's cheap per book; print only the parts that are the product itself.**
 
-**Prices:** Amazon blocks automated price checks, so prices marked ~ are typical ranges for that kind of listing, not live prices. Where the link is an Amazon search, nothing has been picked yet: choose a listing that states the grade, size and material. Shipping and tax are not included.
+**Prices:** hardware prices were checked on the sellers' own pages on 2026-12-09. Tool and filament prices marked ~ are typical ranges for Amazon listings, which couldn't be opened to check. Shipping and tax are not included.
 
 ### Hardware
 
-| Item | Buy | Pick | Price | Note |
-|---|---|---|---|---|
-| Magnets 6×2 mm, N52 | 100 | [Amazon search: 6x2mm N52 disc magnets](https://www.amazon.com/s?k=6x2mm+N52+neodymium+disc+magnets) | ~$7–10 | **New.** Amazon listings often omit the grade or ship N35 sold as N52; check reviews. Specialist with a stated grade: [Total Element 6×2 N52, 150 pcs](https://totalelement.com/products/6mm-x-2mm-neodymium-rare-earth-permanent-disc-magnets-n52-150-pack) |
-| Magnets 6×3 mm, N52 | 50 | [JIUMAG N52 6×3 mm, 50 pcs](https://www.amazon.com/JIUMAG-6x3mm-Magnets-Neodymium-Strong/dp/B0GWM9DYKL) | ~$7–10 | Kept from v1.1. 2 per book plus 3 for the leaf's service card |
-| Magnets 4×2 mm, N52 | 100 | [Amazon search: 4x2mm N52 disc magnets](https://www.amazon.com/s?k=4x2mm+N52+neodymium+disc+magnets+100) | ~$6–9 | Map-lock plugs. Same seller as the 3×1.5 if you can |
-| Magnets 3×1.5 mm, N52 | 100 | [Amazon search: 3x1.5mm N52 disc magnets](https://www.amazon.com/s?k=3x1.5mm+N52+neodymium+disc+magnets) | ~$7–15 | **New.** Specialist with a stated grade: [JC Magnetics N52 3×1.5 mm, 100 pcs](https://www.jc-magnetics.com/Magnet-N52-3mmx1_5mm-Discs), $15 |
-| Ø3 and Ø2 dowels, 8–18 mm | 1 kit | [304 stainless dowel kit, 220 pcs, M2–M5](https://www.amazon.com/Stainless-Cylindrical-Support-Elements-Assortment/dp/B0BB6N4B5Y) | ~$10–14 | Kept. Check the Ø3 count per length: a book takes five 10 mm and two 12 mm |
-| Ø3 × 30 mm pins | 50 | [3×30 mm stainless, 50 pcs](https://us.amazon.com/Dowel-Pin-304-Stainless-Steel/dp/B0GS1CVDD6) | ~$7–9 | Cut down for the key-lock bolt and spring guide |
-| Ø3 rod | 2 | [Amazon search: uxcell 3 mm stainless rod](https://www.amazon.com/s?k=uxcell+3mm+x+250mm+304+stainless+steel+round+rod) | ~$8–12 | Now only for the four short compass drive pins and odd lengths |
-| Ø2 rod, 420 mm or longer | 10 | [Amazon search: uxcell 2 mm × 420 mm 304 stainless rod, 10 pack](https://www.amazon.com/s?k=uxcell+2mm+x+420mm+304+stainless+steel+round+rod) | ~$10–14 | **New.** One rod per book covers the cover hinge, door hinge and three small pins. 300 mm rods are too short for that |
-| Ø6 shaft | 5 | [uxcell 6×150 mm 304 stainless, 5 pcs](https://www.amazon.com/uxcell-150mm-Stainless-Steel-Solid/dp/B082ZP51W8) | ~$9–12 | One axle per rod. For production, 6 × 200 mm rods give two axles each |
-| Compression springs | 1 kit | [SciWil 390 pcs, 28 sizes, OD 2–8 mm](https://www.amazon.com/SciWil-Compression-Assortment-Rust-Resistant-Mechanical/dp/B0F47T44GH) | ~$10–14 | Kept. Covers 21 of the 22 springs for the rigs; once each spring is chosen, buy that size in bags |
-| Extension springs | 1 small kit | [Amazon search: small extension spring assortment](https://www.amazon.com/s?k=small+extension+spring+assortment+kit) | ~$8–12 | **New**, for the rock-shaft return. Look for OD 3–5 mm with 0.4–0.6 mm wire |
-| Steel balls Ø3 mm | 200 | [Amazon search: 3 mm 304 stainless bearing balls](https://www.amazon.com/s?k=3mm+304+stainless+steel+bearing+balls) | ~$5–8 | 10 per book. The 4 mm pack from v1.1 is no longer needed |
-| M3 countersunk screws | 1 kit | [250 pcs, M3 × 4/6/8/10/12 (50 each), black oxide](https://www.amazon.com/Socket-Screws-Countersunk-Threaded-Assortment/dp/B0BJQ5M2V4) | ~$9–12 | Kept. A book takes 17 × M3×6 and 13 × M3×8, so a second kit (or 100 of each) for more than two books |
-| M2 countersunk self-tapping | 1 kit | [Amazon search: M2 flat head self tapping screws assortment](https://www.amazon.com/s?k=M2+flat+head+countersunk+self+tapping+screws+assortment+black) | ~$8–12 | **New, 28 per book.** Needs 6/8/10 mm lengths; a book takes 11/13/4 |
-| M2 machine screws, nuts, washers | 1 kit | [Amazon search: M2 countersunk screw nut washer assortment](https://www.amazon.com/s?k=M2+countersunk+machine+screw+nut+washer+assortment+kit) | ~$8–10 | **New.** Two M2×10 through-bolts with nuts and washers per book (compass slide guides) |
-| Wax seals | 50 | [Red wax seal stickers, letter **H**](https://www.amazon.com/clp/B0CB2FNHK2) | ~$9–12 | Kept |
-| Ribbon, ~4 mm | 1 roll | any craft ribbon | ~$5 | **New** in the list; the model ties the star chart and final letter |
-| **Hardware total** | | | **~$135–190** | |
+**Every non-Amazon link below was opened and checked on 2026-12-09:** the right size, grade and material, in stock, at the price shown (before shipping and tax). Amazon pages could not be opened here, so the Amazon items were checked from the listings you sent instead. Sellers: Walmart (uxcell and other marketplace sellers) and CNC Kitchen US, with JC Magnetics as the magnet fallback. The magnets, screw kits and springs are from Amazon and were checked from their listings' photos, size tables and prices.
 
-The heat-set inserts come with the iron kit below. If the coupons show those inserts fit badly: [100 pcs M3 × 5.7 mm brass](https://www.amazon.com/Threaded-Insert-Inserts-Printing-5-7mm/dp/B0GVB9VZ1Q) (~$7–10).
+**Magnets: two RHINOCATS packs from Amazon**, picked from their listings on 2026-12-09 (links are Amazon searches, as for the screw kits). The 4-size kit puts the tuned tile and plug pair (3×2 and 4×2) in one batch. Neither listing states a grade: assume N35, slightly weaker than the N52 the model was drawn for. The map-lock rig tunes the tile-to-plug gap for these exact magnets (D45), so buy any repeat order from the same listing.
+
+| Item | Contents that matter | Link | Price | Per book, note |
+|---|---|---|---|---|
+| RHINOCATS 400 pcs, 4 sizes | 6×2, 5×2, 4×2, 3×2, 100 each | [Amazon search: RHINOCATS 400Pcs small magnets 4 different sizes](https://www.amazon.com/s?k=RHINOCATS+400Pcs+Small+Magnets+4+Different+Sizes) | $12.99 | 6×2: 2 (cover closure); 4×2: 3 (map-lock plugs); 3×2: 3 (tiles). The 5×2 aren't used |
+| RHINOCATS 6×3 mm, 150 pcs | 6×3 | [Amazon search: RHINOCATS 6x3mm magnets](https://www.amazon.com/s?k=RHINOCATS+6x3mm+magnets) | $8.99 | 2 (leaf closure), plus 3 for the leaf's service card |
+
+If the rig finds the pull too weak or uneven, the stated-N52 fallback is JC Magnetics: [6×2](https://www.jc-magnetics.com/6mmx2mm-magnet-disc-N52) $16.50/50, [6×3](https://www.jc-magnetics.com/Magnet-N52-6mm-3mm-Discs) $16.00/25, [4×2](https://www.jc-magnetics.com/Magnet-N52-4mm-2mm-Discs) $15.00/50. JC has no 3×2 N52 listed alongside, so the tiles would need re-tuning on the rig.
+
+**Pins and rods: all cut from rod.** Three Amazon rod packs, picked from their listings on 2026-12-09 (links are Amazon searches, as for the screw kits). Every pin is cut to its modelled length; that is about 20 cuts a book (15 Ø3, 5 Ø2), each filed square with a small chamfer, so allow 15–20 minutes. A length stop on the saw helps, most of all for the four 3.4 mm compass drive pins. If cut pins sit loosely in the press-fit holes (leaf hinge pins, strikers), buy only those sizes as stock dowels (§2's "Buy as" column).
+
+| Item | Pack | Link | Price | Per book, note |
+|---|---|---|---|---|
+| Ø3 × 300 mm rod, 304 stainless (Lyrlidr) | 12 | [Amazon search: Lyrlidr 3 mm x 300 mm 304 stainless steel rod 12 pcs](https://www.amazon.com/s?k=Lyrlidr+12Pcs+3+mm+x+300+mm+304+Stainless+Steel+Rod) | $8.09 | 1 rod: all 15 Ø3 pins (§2) |
+| Ø2 × 400 mm rod, 304 stainless (Awclub) | 10 | [Amazon search: Awclub 304 stainless steel round rod 2mm x 400mm 10pcs](https://www.amazon.com/s?k=Awclub+304+Stainless+Steel+Round+Rod+2mm+x+400mm) | $7.59 | 1 rod: cover hinge 239, door pin 36, transfer pin ~12 (dome one end), plunger pin 10.9, star-cap pivot 4.5. One bullet in the listing says 1 mm: measure on arrival |
+| Ø6 × 300 mm rod, 304 stainless (uxcell) | 2 | [Amazon search: uxcell 6mm x 300mm 304 stainless steel solid round rod 2pcs](https://www.amazon.com/s?k=uxcell+6mm+x+300mm+304+Stainless+Steel+Solid+Round+Rod) | $9.99 | Reel axle, 81.4 mm: three per rod |
+| Ø6 × 250 mm aluminium rod (optional) | 2 | [uxcell 6061, 2 pack](https://www.walmart.com/ip/17164613110) | $9.19 | Six axles for the aluminium-versus-steel A/B test on the reel rig (§6) |
+| Steel balls Ø3 mm | 500 | [uxcell 304 stainless, G200](https://www.walmart.com/ip/20800714702) | $10.44 | 10 (8 detents, 2 drawer soft stops) |
+
+**Springs: three Amazon products, picked from their listings on 2026-12-09** (photos, size tables and prices from the listings; links as for the screw kits). Cut each spring to the length the rig settles on: spring steel cuts with flush cutters; file the cut end flat.
+
+| Item | Contents that matter | Link | Price | Per book, note |
+|---|---|---|---|---|
+| SciWil 390 pcs compression kit, 304 stainless | 0.3 × 2 × 5/10 and 0.3 × 3 × 5/10/15 (20 each); 0.5 × 5 and 0.6 × 6 × 10–30 (15 each); plus 0.4 × 4, 0.7 × 7, 0.8 × 8 | [SciWil 390 pcs on Amazon](https://www.amazon.com/SciWil-Compression-Assortment-Rust-Resistant-Mechanical/dp/B0F47T44GH) | $7.28 | 16 of 22: 8 detents and 2 soft stops (0.3 × 3), 4 light returns (0.3 × 2), door pop (0.5 × 5 × 10), spine-drawer pop (0.6 × 6 × 30). If the 3 mm detent spring binds in the key lock's 3.2 mm bore (model 2.6 OD), use a 0.3 × 2 |
+| METALLIXITY 0.5 × 3 mm OD × 35 mm, 10 pcs, 304 stainless | The one diameter the kit lacks | [Amazon search: METALLIXITY compression spring 0.5 x 3 mm x 35 mm](https://www.amazon.com/s?k=METALLIXITY+Compression+Springs+0.5x3mm+OD+35mm) | $7.09 | The 5 mediums: DRAW return, compass slide, key-lock bolt, reel bar (~3 N; a 10 mm piece gives roughly 4 N/mm), tail-drawer pop. About 3 springs a book. The tail-drawer pop sits at 30 mm, so a 35 mm spring pushes over only the first 5 mm; if the listing has a 40–50 mm 0.5 × 3 option, use it there |
+| Ruibapa 133 pcs extension kit, zinc-plated | 0.4 × 4 × 10, 15 and 20 mm (6 each); the other 15 sizes are too large for this book | [Amazon search: Ruibapa 133 pcs extension spring kit](https://www.amazon.com/s?k=Ruibapa+133PCS+Extension+Spring+Assortment+Kit) | $8.99 | Meridian rock-shaft return. The model assumed 0.5 mm wire; 0.4 is lighter, so the meridian rig confirms it is strong enough. Alternative: [uxcell stainless 4 mm OD extension, 5 pack](https://www.walmart.com/ip/19939469378) ($8.99) |
+
+**Screws, nuts, washers and inserts.** Two Amazon kits, picked from their listings on 2026-12-09 (the listings' own photos and contents; the links are Amazon searches for the exact titles, because Amazon couldn't be opened here to copy product links). Both are black, 10.9-grade hex-socket flat heads with their own hex keys. One of each covers every screw for **one complete book**; a second M2 kit covers a second book.
+
+| Item | Contents that matter | Link | Price | Per book, note |
+|---|---|---|---|---|
+| Taiss 841 pcs M3 flat head kit | M3 × 6: 40, M3 × 8: 30 (plus 4–30 mm, nuts and washers) | [Amazon search: Taiss 841PCS M3 flat head screw kit](https://www.amazon.com/s?k=Taiss+841PCS+M3+Screw+Kit+Flat+Head) | $8.99 | M3 × 6: 17 (leaf gutter rail and keeper guide, reel blocks, pawl hanger); M3 × 8: 13 (face plate into the inserts, compass slide stops). Enough for 2 books |
+| KOXXIAMOQ 645 pcs M2 flat head kit | M2 × 6: 50, M2 × 8: 20, M2 × 10: 20, nuts 215, washers 215 | [Amazon search: KOXXIAMOQ 645 pcs M2 flat head screw kit](https://www.amazon.com/s?k=KOXXIAMOQ+645+Pcs+M2+Flat+Head+Screw+Assortment) | $6.98 | M2 × 6: 11, M2 × 8: 13, M2 × 10: 6 (4 into the meridian latch-plate pilots, 2 compass slide-guide bolts), 2 nuts, 2 washers. **M2 × 8 is the limit: 20 is one book plus 7 spare**, so buy a second kit for a second book, or reuse the rigs' screws |
+| M3 × 5.7 heat-set inserts | 100 | [CNC Kitchen US](https://cnckitchenus.store/products/heat-set-insert-m3-x-5-7-100-pieces) | $10.90 | 11, in the Ø4 bores of the tray bosses. Neither kit has inserts |
+
+**Don't swap screw lengths:** where the book calls for 6 mm, a longer screw can run into a moving part. At the reel bearing blocks, for one, an 8 mm screw would stick 1.75 mm out of the pad into the locking bar's path.
+
+**Check the M2 heads when the kit arrives.** M2 hex-socket flat heads are often about 4.0 mm across; the model's M2 countersinks are 3.8 mm, so a 4.0 mm head would sit about 0.1 mm proud. Measure one with calipers before printing the face plate. If it's oversized, the M2 countersinks get 0.2 mm wider in the CAD.
+
+These are machine screws: they cut their own thread in the printed pilot holes, which is fine for the prototype. For production, McMaster's thread-forming screws for plastic hold better through repeated service ([M2 × 6](https://www.mcmaster.com/95893A165/), [M2 × 8](https://www.mcmaster.com/95893A166/), [M2 × 10](https://www.mcmaster.com/95893A167/)).
+
+| Not linked | |
+|---|---|
+| Ribbon, ~4 mm | Any craft ribbon (~$5) |
+| Wax seals | Left out of this order |
+
+| **Hardware total** | |
+|---|---|
+| Magnets | $21.98 |
+| Pins, rods and balls | $36.11 (plus $9.19 for the optional aluminium rod) |
+| Springs | $23.36 |
+| Screws, nuts, washers, inserts | $26.87 (two kits and the inserts; $33.85 with a second M2 kit) |
+| **Total** | **~$108 before shipping and tax** |
+
+That is below the earlier ~$135–190 estimate. Most packs last well beyond two books: the rods 6–12 books, the magnets about 30, the springs and balls more; the screw kits cover one book, or two with a second M2 kit.
 
 ### Tools (skip what you already own)
 
@@ -163,7 +198,7 @@ The heat-set inserts come with the iron kit below. If the coupons show those ins
 |---|---|---|---|
 | Insert iron and inserts | [Preciva M3 kit: 60 W iron, M3 tip, 360 pcs inserts and screws](https://www.amazon.com/Preciva-Threaded-Inserts-Digital-Soldering/dp/B0F9WDPG6S) | ~$25–35 | |
 | Calipers | [Neoteck 6" stainless digital caliper](https://www.amazon.com/Neoteck-inch-Digital-Caliper-Full-Metal/dp/B07F1RCR6Q) | ~$18–25 | |
-| Small screwdrivers for M2 and M3 countersunk heads (match the drive of the kits you buy) | hardware store | ~$10–15 | **New:** 60 screws per book. A small electric screwdriver with a clutch pays for itself by the third book |
+| Drivers for the screws above: **1.3 mm and 2 mm hex** (M2 and M3 flat heads; the kits include keys, but a driver handle or bits make 60 screws a book bearable) | hardware store | ~$10–15 | **New:** 60 screws per book. A small electric screwdriver with a clutch pays for itself by the third book |
 | Rotary tool cut-off wheel or hacksaw, plus a metal file | hardware store | ~$10–25 | Now cuts Ø2, Ø3 and Ø6, and domes the transfer pin's end |
 | Hex keys incl. **1.5 mm**, flush cutters, needle files, 400–1000 grit sandpaper | hardware store | ~$15–25 | The 1.5 mm key doubles as the key-lock's service-override rod |
 | Gel CA glue and activator | hardware store | ~$8–12 | |
@@ -199,17 +234,17 @@ Sticker paper per book: eight 40.3 mm tile squares, the 142 mm leaf-back sheet w
 
 | | v1.1 | v2.0 |
 |---|---|---|
-| Hardware | ~$85–120 | **~$135–190** |
+| Hardware | ~$85–120 | **~$108** (§4) |
 | Tools | ~$75–90 | **~$85–135** |
 | Filament | ~$120–140 | **~$160–220** |
 | Paper | ~$40–45 | ~$40–45 |
-| **Everything** | ~$320–395 | **~$420–590** before shipping and tax |
+| **Everything** | ~$320–395 | **~$395–510** before shipping and tax |
 
 Hardware went up mostly because the alpha now needs four magnet sizes, M2 screws, Ø2 rod and extension springs on top of what v1.1 had. Most of each pack is left over after two books.
 
 ## 5. Cost of one finished book
 
-Replaces the "Per-unit cost (preliminary)" table in §8 of the [concept doc](01-concept-evaluation-and-roadmap.md). Unit prices are from the packs above, at alpha quantities; buying per-size bags in hundreds would take the hardware down by a third or more.
+Replaces the "Per-unit cost (preliminary)" table in §8 of the [concept doc](01-concept-evaluation-and-roadmap.md). Hardware unit prices are assortment-kit prices (the Amazon kits of the first v2.0 list); buying per-size bags in hundreds takes them down further (§6). The prototype packs in §4 are bought for one or two books, so most of each pack is left over; their price per book built is not the product's unit cost.
 
 ### Materials
 
@@ -279,13 +314,62 @@ At $20/h that is **$35–52**. With practice, an electric screwdriver and a few 
 
 None of this is decided; it's the case for revisiting the price and the fastening before the Founder's Edition.
 
+## 6. Cutting the hardware cost: what was tried
+
+*2026-12-09. Each idea was checked against the model, the design rules and current pack prices. Nothing below changes the model yet.*
+
+**Short answer: build the prototype from the current model.** The money is in buying hardware in bulk and in assembly time, not in redesigning parts. The three design ideas worth trying go on the rigs as A/B tests, where finding out costs almost nothing.
+
+### Buying in bulk, no design change
+
+At 100+ books, buying each size in hundreds or thousands roughly halves the hardware:
+
+| Item | Alpha packs (§5) | Bulk, per book | Basis |
+|---|---|---|---|
+| Magnets (10) | $0.80–1.30 | $0.20–0.40 | 1,000-packs at about 1–4¢ each |
+| Ø3 pins (15) | $0.65–1.30 | $0.50–1.00 | Packs of 100 at about $0.10 each (304 stainless); less in 500s |
+| Ø2 rod (1 per book) | $1.00–1.40 | $0.60–1.00 | 10 × 450 mm rods for about $10; one 450 mm rod covers a book's Ø2 parts |
+| Ø6 axle | $1.20–2.40 | $0.30–1.50 | $0.30–0.50 in aluminium if the A/B test passes; $0.80–1.50 in steel bought by the metre |
+| Small Ø2 pins (3) | $0.25–0.40 | $0.10–0.20 | |
+| Balls (10) | $0.30–0.60 | $0.05–0.10 | |
+| Springs (22) | $0.90–2.60 | $0.70–1.50 | Catalogue sizes in 100s; the stubborn item (see spring sizes below) |
+| Inserts (11) | $0.75–1.10 | $0.30–0.45 | $0 if thread-forming screws pass the C3 test |
+| Screws (60) | $1.50–2.80 | $0.60–0.90 | Boxes of 1,000 |
+| Glue | $0.30–0.50 | $0.30–0.50 | |
+| **Hardware** | **$8–14** | **~$4–7** | |
+
+Industrial suppliers are no cheaper at these sizes: a stainless 3 × 10 mm dowel is over $2 each from industrial stock, against about $0.10 in a hobby pack. Stay with hobby and marketplace sellers, and buy one batch per size so the parts stay consistent.
+
+### Design ideas: verdicts
+
+| Idea | Saves per book | Verdict | Why |
+|---|---|---|---|
+| **Standard pin lengths.** Today the 15 Ø3 pins come in about 9 lengths, and 9 of them are cut from longer stock (plus 5 Ø2 cuts) | ~10 min of cutting and deburring (~$3) | **Do it at the first CAD revision after the rigs** | The rigs will move bore depths anyway. Then set each pin to a stock length (ISO 8734: 8, 10, 12, 14, 16, 20, 22…) and leave only the cover-hinge rod, door pin and axle to cut. Changing six modules now, before anything is measured, would just be redone |
+| **Thread-forming M3 screws instead of the 11 heat-set inserts** (tray bosses get a Ø2.5 pilot instead of the Ø4 insert bore) | $0.30–0.90 and 5–8 min | **A/B on coupon C3** | The face plate goes in once, after the bench test, and comes out only for repair. A printed thread survives a handful of refits. Pass if an M3 still holds after 5 remove-and-refit cycles in a Ø7 PLA boss |
+| **Aluminium Ø6 reel axle** instead of stainless | $0.50–2.00 | **A/B on the reel rig** | The axle carries ~3 N along its length and almost nothing across it, turning slowly by hand: no job for ground stainless. Run the reels a few hundred turns on each and compare drag and wear |
+| **Printed compass drive pins** (part of the PLA+ hubs and cam) instead of 4 cut steel pins | 4 cuts (~3 min), ~$0.10 | **A/B on the compass rig, low priority** | In normal play they only drag free-turning wheels. Whether a forced backward twist ever loads them depends on the cam lifting the lever out first, and the model notes that this lift-out was never checked with geometry. Test with a firm twist both ways |
+| **Fewer spring sizes.** Now 22 springs in about 17 sizes | Makes bulk buying possible | **Do it after the rigs** | Once each spring is chosen by feel, pick the nearest of ~5–6 standard sizes. The 8 detents should share one |
+| Printed flexures instead of ball-and-spring detents (8 sets) | ~$0.80 and ~8 min | **No** | Design rule 6: a plastic spring under constant preload relaxes, worst in a hot delivery truck. The plug return fingers are flexures only because they carry no preload |
+| Two short pins instead of the 239 mm cover-hinge rod | ~$1 | **No** | The rod shares the cover's load across 11 knuckles with 1.2 mm walls; two pins would load two knuckles. Bulk rod saves the same dollar |
+| More snap fits, glue, or merged parts in place of the other 60 screws | up to ~15 min | **No, for now** | Checked for D44: every remaining screw holds a mechanism to the face plate or sits on a lock's load path. Fewer would mean redesigning those mounts, a v2 project |
+
+### What it adds up to
+
+| | Now (§5, with practice) | Bulk buying, plus the three A/B ideas passing and standard pins |
+|---|---|---|
+| Hardware | $8–14 | ~$4–7 |
+| Labour | $25–30 | ~$20–25 (about 15 min less) |
+| **True unit cost** | **$55–76** | **~$46–65** |
+
+Bulk buying is about half of that saving and needs no decision. The rest depends on rig results.
+
 ## Buy first vs. later
 
-**Before the coupons print:** calipers, all four magnet sizes (one seller for the 4×2 and 3×1.5), the dowel kit, the insert kit, one Ø6 shaft, a Ø2 rod, and both screw kits (coupon C3 pull-tests M3 and M2 in printed pilots). Also filament samples, and slice the tray to check §3's weights.
+**Hardware: order it all at once** from the sellers in §4, since each seller's order is one shipment. The coupons need the magnets, pins, inserts and screws first (C3 pull-tests M3 and M2 in printed pilots); the springs and balls are for the rigs. Before the coupons print you also need the calipers and the filament samples, and slice the tray to check §3's weights.
 
-**Before the mechanism rigs:** both spring kits, the Ø3 balls, the Ø3 pins and rod, the M2 nuts and washers, the rest of the filament.
+**Before the mechanism rigs:** the rest of the filament.
 
-**Before the integrated alpha:** wax seals, ribbon, paper. Decide how the tray fixes to the back cover.
+**Before the integrated alpha:** ribbon and paper. Decide how the tray fixes to the back cover.
 
 ---
-*v2.0, 2026-12-09: rebuilt from the 3D CAD model (D42): new magnet sizes, Ø2 hinges, all-Ø3 balls, 22 springs including one extension spring, 60 screws (73 before the leaf's back plate was snap-fitted, D44), PLA+ and bronze PETG, ~1.13 kg of filament per book, and a new per-book cost. v1.1, 2026-12-08: hardware brought in line with D30–D41. When the coupon and rig results are in, update the sizes here and in `cad/book/layout.py`.*
+*v2.0, 2026-12-09: rebuilt from the 3D CAD model (D42): new magnet sizes, Ø2 hinges, all-Ø3 balls, 22 springs including one extension spring, 60 screws (73 before the leaf's back plate was snap-fitted, D44), PLA+ and bronze PETG, ~1.13 kg of filament per book, and a new per-book cost; §6 weighs ways to cut the hardware cost. v1.1, 2026-12-08: hardware brought in line with D30–D41. When the coupon and rig results are in, update the sizes here and in `cad/book/layout.py`.*

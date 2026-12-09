@@ -55,9 +55,9 @@ PLUG_D, PLUG_H, PMAG_D, PMAG_H = L.PLUG["cup_d"], L.PLUG["h"], L.PLUG["magnet_d"
 LIFT = L.PLUG["travel"]
 BORE_D = PLUG_D + 2 * L.CLEAR      # 6.5, in the frame and in the bar
 PLUGS = [L.magnet_xy(6 + k) for k in range(3)]
-TMAG_D, TMAG_H = 3.0, 1.5          # tile magnets Ø3 x 1.5 (plug magnets stay 4 x 2)
+TMAG_D, TMAG_H = 3.0, 2.0          # tile magnets Ø3 x 2 (D45; were 3 x 1.5); plug magnets stay 4 x 2
 TMAG_Z1 = 51.3                     # as high as the 0.8 cap under the 0.3 paper recess allows
-TMAG_Z0 = TMAG_Z1 - TMAG_H         # 49.8
+TMAG_Z0 = TMAG_Z1 - TMAG_H         # 49.3: 0.9 mm of tile under the pocket
 CAP_Z1 = Z_TILE1 - RECESS          # 52.1
 
 TRAVEL = L.DRAW_TRAVEL
@@ -452,7 +452,7 @@ def build() -> kit.Module:
         if t >= 6:
             mx, my = L.magnet_xy(t)
             P.append(Part(f"leaf_tile{t}_magnet", zcyl(mx, my, TMAG_Z0, TMAG_Z1, TMAG_D), node=node, color=C["magnet"],
-                          name=f"Tile {t} magnet 3x1.5", material="N52 magnet", role="hardware", metal=True,
+                          name=f"Tile {t} magnet 3x2", material="neodymium magnet", role="hardware", metal=True,
                           touches=(f"leaf_tile{t}",)))
             P.append(Part(f"leaf_tile{t}_cap", zcyl(mx, my, TMAG_Z1, CAP_Z1, TMAG_D), node=node, color=C["ivory"],
                           name=f"Tile {t} magnet cap", material="PLA, glued", touches=(f"leaf_tile{t}", f"leaf_tile{t}_magnet")))
@@ -566,10 +566,12 @@ NOTES = [
     "DEVIATION: the leaf stack is 0.8 back + 1.4 bar channel + 2.7 plug space + 0.8 floor + 0.2 clearance + 4.0 tile "
     "= 9.9 mm (leaf top 52.5, tile top 52.4); layout's 2.6 plug space is 0.1 short because a 2.4 plug lifting 1.7 "
     "must clear a bar that it fully engages (2.4 + 1.7 = 4.1 = 1.4 + 2.7). The DRAW bar is 1.2 thick in its 1.4 channel.",
-    "DEVIATION: tile magnets are Ø3 x 1.5 (plug magnets stay 4 x 2), set as high as the 0.8 cap under the 0.3 paper "
-    "recess allows (Z 49.8..51.3). Magnet centre to plug-magnet centre: 5.85 mm before the lift, 4.15 mm when lifted. By "
-    "a dipole estimate the seated pull is roughly 0.7 N and the pull at the start of the lift roughly 0.2 N; both are "
-    "estimates for the rig to measure.",
+    "DEVIATION: tile magnets are Ø3 x 2 (D45, were Ø3 x 1.5 for D42; plug magnets stay 4 x 2), capped under 0.8 mm "
+    "of PLA below the 0.3 paper recess (Z 49.3..51.3), with 0.9 mm of tile under the pocket and at least 7 mm to any "
+    "tile edge. Magnet centre to plug-magnet centre: 5.60 mm before the lift, 3.90 mm when lifted. By a dipole "
+    "estimate, if both tile and plug magnets are N35 (the likely grade of unlabelled magnets) the seated pull is roughly "
+    "0.75 N and the pull at the start of the lift roughly 0.23 N, about what the 3 x 1.5 N52 pair gave; if both are N52, "
+    "roughly 1.1 N and 0.35 N. Both are estimates for the rig to measure; the gap is tuned there.",
     "DEVIATION: the plug return fingers are separate PETG flexures (0.8 x 1.4 x 11 mm beam, root glued in a slot in "
     "the frame), not frame material: the frame is PLA (design rule 6) and a rigid finger above the plug leaves no room "
     "for the lift. Each tip sits in a notch in its cup's rim, flush with the cup top, so it stays under the floor when "
@@ -787,8 +789,17 @@ def selftest():
     res.append(("tile 6-8 and plug magnets sit on layout.magnet_xy (error mm)", ok, ", ".join(det)))
     tc = (TMAG_Z0 + TMAG_Z1) / 2
     pc = Z_BACK1 + PLUG_H - PMAG_H / 2
-    res.append(("tile magnet (Ø3x1.5) to plug magnet (4x2) centre distance, unlifted / lifted", True,
+    res.append(("tile magnet (Ø3x2) to plug magnet (4x2) centre distance, unlifted / lifted", True,
                 f"{tc - pc:.2f} / {tc - pc - LIFT:.2f} mm (tile magnet Z {TMAG_Z0:.2f}..{TMAG_Z1:.2f})"))
+    thin = []
+    for t in (6, 7, 8):
+        mx, my = L.magnet_xy(t)
+        ring = zcyl(mx, my, TMAG_Z0 - 0.8, CAP_Z1, TMAG_D + 1.6).cut(zcyl(mx, my, TMAG_Z0, CAP_Z1 + 1, TMAG_D))
+        miss = ring.volume - vol(ring, P[f"leaf_tile{t}"].shape)
+        if miss > 0.01:
+            thin.append((t, round(miss, 3)))
+    res.append(("tile magnet pockets (Ø3 x 2) keep >= 0.8 mm of tile round and under them", not thin,
+                f"floor {TMAG_Z0 - Z_TILE0:.2f} mm; short walls {thin}"))
     # 12. fasteners: against the real face plate (with these face_cuts) and the real compartments, standard poses
     import compartments as CP
     Cm = CP.build()
