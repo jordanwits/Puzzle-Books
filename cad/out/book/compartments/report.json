@@ -1,0 +1,560 @@
+{
+ "module": "compartments",
+ "parts": [
+  {
+   "id": "comp_tail_drawer",
+   "node": "tail_drawer",
+   "role": "printed",
+   "bbox": [
+    10.0,
+    3.0,
+    4.25,
+    150.0,
+    71.3,
+    39.75
+   ],
+   "volume_mm3": 38787.1
+  },
+  {
+   "id": "comp_tail_striker",
+   "node": "tail_drawer",
+   "role": "hardware",
+   "bbox": [
+    58.5,
+    67.5,
+    28.25,
+    61.5,
+    70.5,
+    38.5
+   ],
+   "volume_mm3": 72.5
+  },
+  {
+   "id": "comp_tail_rail_l",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    5.5,
+    5.5,
+    14.0,
+    10.75,
+    71.5,
+    30.0
+   ],
+   "volume_mm3": 4617.9
+  },
+  {
+   "id": "comp_tail_ball_l",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    7.55,
+    6.5,
+    24.5,
+    10.55,
+    9.5,
+    27.5
+   ],
+   "volume_mm3": 14.1
+  },
+  {
+   "id": "comp_tail_ball_spring_l",
+   "node": "fixed",
+   "role": "spring",
+   "bbox": [
+    5.37,
+    6.6,
+    24.6,
+    7.73,
+    9.4,
+    27.4
+   ],
+   "volume_mm3": 1.2
+  },
+  {
+   "id": "comp_tail_rail_r",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    149.25,
+    5.5,
+    14.0,
+    154.5,
+    71.5,
+    30.0
+   ],
+   "volume_mm3": 4617.9
+  },
+  {
+   "id": "comp_tail_ball_r",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    149.45,
+    6.5,
+    24.5,
+    152.45,
+    9.5,
+    27.5
+   ],
+   "volume_mm3": 14.1
+  },
+  {
+   "id": "comp_tail_ball_spring_r",
+   "node": "fixed",
+   "role": "spring",
+   "bbox": [
+    152.27,
+    6.6,
+    24.6,
+    154.63,
+    9.4,
+    27.4
+   ],
+   "volume_mm3": 1.2
+  },
+  {
+   "id": "comp_tail_tube",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    75.0,
+    73.5,
+    4.0,
+    85.0,
+    104.0,
+    15.5
+   ],
+   "volume_mm3": 1631.4
+  },
+  {
+   "id": "comp_tail_plunger",
+   "node": "comp_tail_plunger",
+   "role": "printed",
+   "bbox": [
+    76.45,
+    71.0,
+    5.95,
+    83.55,
+    99.5,
+    14.05
+   ],
+   "volume_mm3": 992.2
+  },
+  {
+   "id": "comp_tail_spring",
+   "node": "comp_tail_spring",
+   "role": "spring",
+   "bbox": [
+    78.2,
+    72.75,
+    8.2,
+    81.8,
+    102.75,
+    11.8
+   ],
+   "volume_mm3": 19.1
+  },
+  {
+   "id": "comp_spine_drawer",
+   "node": "spine_drawer",
+   "role": "printed",
+   "bbox": [
+    5.75,
+    87.0,
+    4.25,
+    31.75,
+    237.0,
+    38.25
+   ],
+   "volume_mm3": 22236.7
+  },
+  {
+   "id": "comp_spine_striker",
+   "node": "spine_drawer",
+   "role": "hardware",
+   "bbox": [
+    21.5,
+    138.5,
+    28.5,
+    31.5,
+    141.5,
+    31.5
+   ],
+   "volume_mm3": 70.7
+  },
+  {
+   "id": "comp_spine_seat",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    9.5,
+    73.5,
+    4.0,
+    21.5,
+    78.0,
+    27.0
+   ],
+   "volume_mm3": 432.0
+  },
+  {
+   "id": "comp_spine_guide",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    14.0,
+    73.5,
+    19.5,
+    17.0,
+    99.0,
+    22.5
+   ],
+   "volume_mm3": 180.2
+  },
+  {
+   "id": "comp_spine_spring",
+   "node": "comp_spine_spring",
+   "role": "spring",
+   "bbox": [
+    12.3,
+    74.7,
+    17.8,
+    18.7,
+    101.3,
+    24.2
+   ],
+   "volume_mm3": 51.5
+  },
+  {
+   "id": "comp_door",
+   "node": "comp_door",
+   "role": "printed",
+   "bbox": [
+    143.5,
+    99.1,
+    5.0,
+    157.0,
+    210.0,
+    37.0
+   ],
+   "volume_mm3": 9331.6
+  },
+  {
+   "id": "comp_door_striker",
+   "node": "comp_door",
+   "role": "hardware",
+   "bbox": [
+    144.5,
+    202.5,
+    27.0,
+    147.5,
+    205.5,
+    37.0
+   ],
+   "volume_mm3": 70.7
+  },
+  {
+   "id": "comp_hinge_pin",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    154.0,
+    100.5,
+    4.0,
+    156.0,
+    102.5,
+    40.0
+   ],
+   "volume_mm3": 113.1
+  },
+  {
+   "id": "comp_hinge_pad_top",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    152.0,
+    100.0,
+    37.25,
+    154.5,
+    103.5,
+    40.0
+   ],
+   "volume_mm3": 22.4
+  },
+  {
+   "id": "comp_hinge_pad_bot",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    152.0,
+    100.0,
+    4.0,
+    154.5,
+    103.5,
+    4.75
+   ],
+   "volume_mm3": 6.1
+  },
+  {
+   "id": "comp_door_housing",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    141.0,
+    199.3,
+    4.0,
+    154.25,
+    207.7,
+    13.0
+   ],
+   "volume_mm3": 679.8
+  },
+  {
+   "id": "comp_door_plunger",
+   "node": "comp_door_plunger",
+   "role": "printed",
+   "bbox": [
+    148.55,
+    200.75,
+    5.75,
+    154.5,
+    206.25,
+    11.25
+   ],
+   "volume_mm3": 78.5
+  },
+  {
+   "id": "comp_door_spring",
+   "node": "comp_door_spring",
+   "role": "spring",
+   "bbox": [
+    142.0,
+    200.8,
+    5.8,
+    148.75,
+    206.2,
+    11.2
+   ],
+   "volume_mm3": 9.9
+  },
+  {
+   "id": "comp_obj_disc_outer",
+   "node": "tail_drawer",
+   "role": "object",
+   "bbox": [
+    14.0,
+    7.0,
+    5.45,
+    70.0,
+    63.0,
+    10.85
+   ],
+   "volume_mm3": 5680.4
+  },
+  {
+   "id": "comp_obj_disc_inner",
+   "node": "tail_drawer",
+   "role": "object",
+   "bbox": [
+    22.0,
+    15.0,
+    7.85,
+    62.0,
+    55.0,
+    10.25
+   ],
+   "volume_mm3": 2226.9
+  },
+  {
+   "id": "comp_obj_disc_paper_outer",
+   "node": "tail_drawer",
+   "role": "paper",
+   "bbox": [
+    14.5,
+    7.5,
+    7.55,
+    69.5,
+    62.5,
+    7.8
+   ],
+   "volume_mm3": 263.9
+  },
+  {
+   "id": "comp_obj_disc_paper_inner",
+   "node": "tail_drawer",
+   "role": "paper",
+   "bbox": [
+    22.5,
+    15.5,
+    9.55,
+    61.5,
+    54.5,
+    9.8
+   ],
+   "volume_mm3": 185.6
+  },
+  {
+   "id": "comp_obj_letter",
+   "node": "tail_drawer",
+   "role": "paper",
+   "bbox": [
+    74.0,
+    8.0,
+    5.45,
+    146.0,
+    47.0,
+    6.85
+   ],
+   "volume_mm3": 3926.9
+  },
+  {
+   "id": "comp_obj_letter_seal",
+   "node": "tail_drawer",
+   "role": "object",
+   "bbox": [
+    102.0,
+    23.5,
+    6.85,
+    118.0,
+    39.5,
+    8.65
+   ],
+   "volume_mm3": 353.4
+  },
+  {
+   "id": "comp_obj_chart",
+   "node": "tail_drawer",
+   "role": "paper",
+   "bbox": [
+    74.0,
+    49.0,
+    5.75,
+    146.0,
+    67.0,
+    23.75
+   ],
+   "volume_mm3": 12666.9
+  },
+  {
+   "id": "comp_obj_chart_tie",
+   "node": "tail_drawer",
+   "role": "object",
+   "bbox": [
+    108.0,
+    48.7,
+    5.45,
+    112.0,
+    67.3,
+    24.05
+   ],
+   "volume_mm3": 69.0
+  },
+  {
+   "id": "comp_obj_key",
+   "node": "fixed",
+   "role": "object",
+   "bbox": [
+    131.0,
+    108.0,
+    4.0,
+    153.0,
+    168.0,
+    8.0
+   ],
+   "volume_mm3": 1169.9
+  },
+  {
+   "id": "comp_obj_note",
+   "node": "fixed",
+   "role": "paper",
+   "bbox": [
+    134.0,
+    172.0,
+    4.0,
+    150.0,
+    196.0,
+    5.0
+   ],
+   "volume_mm3": 383.0
+  },
+  {
+   "id": "comp_obj_medallion",
+   "node": "spine_drawer",
+   "role": "object",
+   "bbox": [
+    13.5,
+    201.0,
+    6.25,
+    17.5,
+    231.0,
+    36.25
+   ],
+   "volume_mm3": 2485.6
+  },
+  {
+   "id": "comp_obj_final_letter",
+   "node": "spine_drawer",
+   "role": "paper",
+   "bbox": [
+    9.5,
+    106.0,
+    5.75,
+    21.5,
+    196.0,
+    17.75
+   ],
+   "volume_mm3": 6715.2
+  },
+  {
+   "id": "comp_obj_final_letter_tie",
+   "node": "spine_drawer",
+   "role": "object",
+   "bbox": [
+    9.2,
+    149.0,
+    5.45,
+    21.8,
+    153.0,
+    18.05
+   ],
+   "volume_mm3": 46.4
+  }
+ ],
+ "invalid": [],
+ "outside_envelope": [],
+ "poses": {
+  "rest": [],
+  "p1_free": [],
+  "leaf_open": [],
+  "p2_open": [],
+  "p4_open": [],
+  "p5_key_in": [],
+  "p5_open": [],
+  "p6_press_blind": [],
+  "p6_open": [],
+  "tail_pop": [],
+  "tail_out": [],
+  "tail_out_taken": [],
+  "spine_pop": [],
+  "spine_half": [],
+  "spine_out": [],
+  "door_crack": [],
+  "door_half": [],
+  "door_open": [],
+  "door_open_taken": [],
+  "all_open": []
+ },
+ "notes": [
+  "FLAW: layout puts the door hinge (DOOR_HINGE x 155.75) on the centre of a 2.5 mm wall, so a \u00d83 pin would stand 0.25 mm proud of the fore edge and the door could not wrap any material round it. FIX: the hinge axis is at x 155.0 with a \u00d82 steel pin (\u00d82.4 bore, 0.8 mm skin to the page edge, \u00d84.8 barrel bulging into the cavity); the door rides on its own node comp_door about that axis, and node `door` is unused.",
+  "REQUEST: layout should move DOOR_HINGE to x 155.0 and call it a \u00d82 pin, so node `door` matches comp_door; nothing else changes (the door striker stays at x 146, y 204).",
+  "FLAW: an outward door hinged inside the wall thickness sweeps its hinge end back through the fixed wall past 90 degrees, so a plain rounded end cannot open 100 degrees. FIX: the swept volume of the door's hinge end (plus 0.25 clearance) is cut from the fore wall's end and the cavity end wall (tray_cuts), which leaves a gap at the fore edge next to the hinge (see selftest for its size).",
+  "DEVIATION: the hinge pin is pressed into the wall strips above (Z 37.25..40) and below (Z 4..4.75) the door opening plus two small glued pads (pin Z 4..40, captive between floor and face plate), not into the floor, to stay inside the envelope.",
+  "DEVIATION: the tail drawer's front panel runs up to Z 39.75 (the tub stops at 34.25 as layout says) and the tail wall is open to the face plate, because the tail striker stands to Z 38.5 and would otherwise hit the wall above a 34.5 opening; the seam then sits on the tray/face-plate joint.",
+  "DEVIATION: the spine drawer's front panel is widened to x 31.75 so the striker leaves through the panel's own opening instead of a visible notch in the head page edge.",
+  "DEVIATION: the tail striker's pillar stands 0.3 mm proud of the drawer's rear face (y 71.3), because the pin at y 69 leaves only 0.5 mm of skin behind it at y 71.",
+  "DEVIATION: plungers ride on clamped stretch nodes (the only clamped motion kit offers); the hidden part inside each tube stretches, the visible nose moves exactly with the compartment for the spring's stroke and then stops. Collision checks see them at rest; selftest checks them extended.",
+  "REQUEST: shell, apply Module.tray_cuts: tail opening X 9.75..150.25 Z 4..40, plunger hole in the tail-zone wall, head opening X 5.5..32 Z 4..38.5, striker slot in the spine partition Y 138..234.5 Z 28..32, hinge relief, hinge-pin holes.",
+  "The soft stop of the tail drawer is a \u00d83 steel ball in each rail riding in a track in the drawer side; the track ends in a 27-degree ramp just past 60 mm, so the drawer stops at 60 and pulls free with a firmer tug.",
+  "The spine drawer has no runners of its own: the channel walls (tray side wall and partition) guide it with 0.25 clearance each side."
+ ]
+}

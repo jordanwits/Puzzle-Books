@@ -1,0 +1,474 @@
+{
+ "module": "reels",
+ "parts": [
+  {
+   "id": "reels_axle",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    34.0,
+    207.0,
+    26.4,
+    115.4,
+    213.0,
+    32.4
+   ],
+   "volume_mm3": 2301.5
+  },
+  {
+   "id": "reels_block_l",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    34.0,
+    190.5,
+    12.0,
+    42.5,
+    229.5,
+    40.0
+   ],
+   "volume_mm3": 2422.1
+  },
+  {
+   "id": "reels_block_r",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    110.5,
+    190.5,
+    12.0,
+    117.5,
+    229.5,
+    40.0
+   ],
+   "volume_mm3": 2336.3
+  },
+  {
+   "id": "reels_rail",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    37.0,
+    204.0,
+    12.0,
+    112.4,
+    216.0,
+    19.15
+   ],
+   "volume_mm3": 4366.8
+  },
+  {
+   "id": "reels_hub0",
+   "node": "reel0",
+   "role": "printed",
+   "bbox": [
+    37.4,
+    200.0,
+    19.52,
+    52.2,
+    220.0,
+    39.28
+   ],
+   "volume_mm3": 3051.9
+  },
+  {
+   "id": "reels_ring0",
+   "node": "reel0",
+   "role": "printed",
+   "bbox": [
+    43.8,
+    197.38,
+    17.4,
+    52.2,
+    222.62,
+    41.4
+   ],
+   "volume_mm3": 1885.9
+  },
+  {
+   "id": "reels_ball0",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    39.2,
+    208.5,
+    17.27,
+    42.2,
+    211.5,
+    20.27
+   ],
+   "volume_mm3": 14.1
+  },
+  {
+   "id": "reels_detent_spring0",
+   "node": "fixed",
+   "role": "spring",
+   "bbox": [
+    39.3,
+    208.6,
+    13.02,
+    42.1,
+    211.4,
+    17.44
+   ],
+   "volume_mm3": 4.4
+  },
+  {
+   "id": "reels_hub1",
+   "node": "reel1",
+   "role": "printed",
+   "bbox": [
+    52.4,
+    200.0,
+    19.52,
+    67.2,
+    220.0,
+    39.28
+   ],
+   "volume_mm3": 3051.9
+  },
+  {
+   "id": "reels_ring1",
+   "node": "reel1",
+   "role": "printed",
+   "bbox": [
+    58.8,
+    197.38,
+    17.4,
+    67.2,
+    222.62,
+    41.4
+   ],
+   "volume_mm3": 1885.9
+  },
+  {
+   "id": "reels_ball1",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    54.2,
+    208.5,
+    17.27,
+    57.2,
+    211.5,
+    20.27
+   ],
+   "volume_mm3": 14.1
+  },
+  {
+   "id": "reels_detent_spring1",
+   "node": "fixed",
+   "role": "spring",
+   "bbox": [
+    54.3,
+    208.6,
+    13.02,
+    57.1,
+    211.4,
+    17.44
+   ],
+   "volume_mm3": 4.4
+  },
+  {
+   "id": "reels_hub2",
+   "node": "reel2",
+   "role": "printed",
+   "bbox": [
+    67.4,
+    200.0,
+    19.52,
+    82.2,
+    220.0,
+    39.28
+   ],
+   "volume_mm3": 3051.9
+  },
+  {
+   "id": "reels_ring2",
+   "node": "reel2",
+   "role": "printed",
+   "bbox": [
+    73.8,
+    197.38,
+    17.4,
+    82.2,
+    222.62,
+    41.4
+   ],
+   "volume_mm3": 1885.9
+  },
+  {
+   "id": "reels_ball2",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    69.2,
+    208.5,
+    17.27,
+    72.2,
+    211.5,
+    20.27
+   ],
+   "volume_mm3": 14.1
+  },
+  {
+   "id": "reels_detent_spring2",
+   "node": "fixed",
+   "role": "spring",
+   "bbox": [
+    69.3,
+    208.6,
+    13.02,
+    72.1,
+    211.4,
+    17.44
+   ],
+   "volume_mm3": 4.4
+  },
+  {
+   "id": "reels_hub3",
+   "node": "reel3",
+   "role": "printed",
+   "bbox": [
+    82.4,
+    200.0,
+    19.52,
+    97.2,
+    220.0,
+    39.28
+   ],
+   "volume_mm3": 3051.9
+  },
+  {
+   "id": "reels_ring3",
+   "node": "reel3",
+   "role": "printed",
+   "bbox": [
+    88.8,
+    197.38,
+    17.4,
+    97.2,
+    222.62,
+    41.4
+   ],
+   "volume_mm3": 1885.9
+  },
+  {
+   "id": "reels_ball3",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    84.2,
+    208.5,
+    17.27,
+    87.2,
+    211.5,
+    20.27
+   ],
+   "volume_mm3": 14.1
+  },
+  {
+   "id": "reels_detent_spring3",
+   "node": "fixed",
+   "role": "spring",
+   "bbox": [
+    84.3,
+    208.6,
+    13.02,
+    87.1,
+    211.4,
+    17.44
+   ],
+   "volume_mm3": 4.4
+  },
+  {
+   "id": "reels_hub4",
+   "node": "reel4",
+   "role": "printed",
+   "bbox": [
+    97.4,
+    200.0,
+    19.52,
+    112.2,
+    220.0,
+    39.28
+   ],
+   "volume_mm3": 3051.9
+  },
+  {
+   "id": "reels_ring4",
+   "node": "reel4",
+   "role": "printed",
+   "bbox": [
+    103.8,
+    197.38,
+    17.4,
+    112.2,
+    222.62,
+    41.4
+   ],
+   "volume_mm3": 1885.9
+  },
+  {
+   "id": "reels_ball4",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    99.2,
+    208.5,
+    17.27,
+    102.2,
+    211.5,
+    20.27
+   ],
+   "volume_mm3": 14.1
+  },
+  {
+   "id": "reels_detent_spring4",
+   "node": "fixed",
+   "role": "spring",
+   "bbox": [
+    99.3,
+    208.6,
+    13.02,
+    102.1,
+    211.4,
+    17.44
+   ],
+   "volume_mm3": 4.4
+  },
+  {
+   "id": "reels_bar",
+   "node": "reel_bar",
+   "role": "printed",
+   "bbox": [
+    34.25,
+    192.5,
+    26.5,
+    133.25,
+    204.29,
+    36.0
+   ],
+   "volume_mm3": 2201.7
+  },
+  {
+   "id": "reels_bar_spring",
+   "node": "reels_bar_spring",
+   "role": "spring",
+   "bbox": [
+    115.17,
+    192.75,
+    26.75,
+    122.23,
+    196.25,
+    30.25
+   ],
+   "volume_mm3": 10.7
+  },
+  {
+   "id": "reels_pawl",
+   "node": "door_pawl",
+   "role": "printed",
+   "bbox": [
+    116.5,
+    200.25,
+    24.75,
+    149.75,
+    206.5,
+    39.75
+   ],
+   "volume_mm3": 579.8
+  },
+  {
+   "id": "reels_pawl_pin",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    118.0,
+    202.0,
+    26.5,
+    121.0,
+    205.0,
+    39.5
+   ],
+   "volume_mm3": 91.9
+  },
+  {
+   "id": "reels_hanger",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    116.0,
+    200.25,
+    15.0,
+    127.5,
+    214.25,
+    40.0
+   ],
+   "volume_mm3": 1311.4
+  },
+  {
+   "id": "reels_pawl_spring",
+   "node": "reels_pawl_spring",
+   "role": "spring",
+   "bbox": [
+    124.5,
+    204.82,
+    29.25,
+    127.0,
+    208.68,
+    31.75
+   ],
+   "volume_mm3": 3.2
+  },
+  {
+   "id": "reels_bar_stop",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    137.25,
+    196.25,
+    30.0,
+    142.25,
+    200.75,
+    40.0
+   ],
+   "volume_mm3": 215.4
+  }
+ ],
+ "invalid": [],
+ "outside_envelope": [],
+ "poses": {
+  "rest": [],
+  "p1_free": [],
+  "leaf_open": [],
+  "p2_open": [],
+  "p4_open": [],
+  "p5_key_in": [],
+  "p5_open": [],
+  "p6_press_blind": [],
+  "p6_open": [],
+  "reels_bar_1mm": [],
+  "reels_bar_2mm": [],
+  "reels_bar_3mm": [],
+  "reels_solved_bar0": [],
+  "reels_scrambled": []
+ },
+ "notes": [
+  "FLAW: the spec puts a 14 mm letter ring on a hub at 15 mm pitch, which leaves 1 mm between rings, so neither the bar tabs nor the detent balls can reach the hub (a ring is a closed annulus, and a bar threaded inside the rings would have to pass through every hub). FIX: each hub carries a \u00d820 flange (4.35 mm, keyway and ten detent notches) and a 2.25 mm tab slot beside its ring, so the letter ring is 8.4 mm wide (faces 7.8 x 8.4 mm) and a dark flange shows between rings in the window.",
+  "FLAW: a bell crank driven straight by the bar end needs an input arm about 18 mm below the pivot to turn 4 mm of bar travel into a 4 mm hook release without swinging the hook into the door cavity's head wall (Y 210), and the partition window gives only ~7 mm. FIX: the bar end carries a cam (slope 0.52, 2.4 mm rise) that lifts a follower nub 12 mm out along the pawl arm, so the pivot can sit 28 mm from the hook and the hook swings only ~8.6 deg.",
+  "DEVIATION: with layout's REEL_Z 29.4 and a 24 mm decagon the ring tops sit at Z 41.4, 1.1 mm below the face (not 0.5 mm); a corner passing the top reaches Z 42.02.",
+  "DEVIATION: layout's comment says TARGET REGIA is faces 7, 1, 2, 4, 0, but 'I' is RING[3]; the model follows RING.index (faces 7, 1, 2, 3, 0), as layout.POSES does.",
+  "DEVIATION: the hub stack takes the bar spring's ~3 N axially: each hub's ring-seat end bears on the next hub's core (R 3.2-6) and the last on the right bearing block, giving about 4 N.mm of drag against a detent of about 14 N.mm.",
+  "DEVIATION: the letter ring is a light press fit on the hub's ten-tooth spline (modelled size-for-size); it is re-coded by pulling it off and turning it, because nothing else can hold it axially without blocking the tab.",
+  "DEVIATION: the spring opens the lock, so after solving the reels are held by the tabs in the keyways. Reset: with the door open press the pawl's hook toward the tail (the cam drives the bar back), roll any reel, let go, then close the door, which re-latches over the hook's ramp.",
+  "DEVIATION: the bar's left end leaves its guide slot in the left bearing block after 2.75 mm of travel (the slot cannot be longer: the envelope ends at X 34 and tab 1 starts at X 37.45); past that the tabs in the keyways guide that end. To re-enter on reset, the bar end has a 1 mm x 45 deg lead-in chamfer all round and the slot's +X mouth a matching 1 mm chamfer, so an end up to 2.25 mm off line is still caught.",
+  "DEVIATION: the detent balls ride 0.82 mm outward between clicks; the model shows them seated, so poses with a reel between letters show the ball inside the flange (selftest poses the ball for those angles).",
+  "REQUEST: compartments: the door striker's tab must stay below Z 31.0 and must not reach -X of X 143.5 near the pin, because the pawl's hook finger hangs to Z 31.25 just +X of the pin and its arm passes over the pin at Z 37.25 (met by compartments.py as built: tab X 143.5..154.5, Y 200..208, Z 26..31).",
+  "REQUEST: compartments: keep the door cavity clear of X 137..142.5, Y 196..201, Z 30..40 (bar stop) and of the pawl's swept area, Y 201..209.5 near the head end wall (met as built; the selftest swings the real door 0..100 deg past the released pawl).",
+  "DEVIATION (fastening): every hanging part is held by screws down through the face plate, countersunk flush with the instrument face, into a pilot hole in the part (M3: \u00d83.4 through, 90 deg countersink \u00d86.4, \u00d82.5 pilot; M2: \u00d82.4, \u00d84.0, \u00d81.6 pilot); returned as face_cuts. Left bearing block M3 at (39.5, 193.0) and (37.5, 227.0); right bearing block M3 at (115.0, 193.0) and (115.0, 227.0); pawl hanger M3 at (123.5, 203.0) and (125.0, 211.5); bar stop M2 at (139.75, 198.5). The 3 mm bearing blocks were too thin for a pilot, so each carries two pads under the face plate (Z 36.25..40, over the bar and beyond the window's head edge); the bar stop grew to X 137.25..142.25.",
+  "DEVIATION (service override, design rule 3): with the back skin off, push a \u00d81.5 x 30 mm steel pin up through the \u00d82 hole in the tray floor at (125.0, 203.5) (returned as a tray_cut); a guide in the pawl hanger (Z 15..24.25) leads it to a 45 deg fin under the pawl arm, and pushing until the tip meets the arm (tip at Z 26.6, 26.6 mm above the floor's outside) swings the pawl past its release angle whatever the reels show, and the door springs open. The pin never touches the reels or the bar.",
+  "REQUEST: shell: continue the \u00d82 override hole at (125.0, 203.5) through the back panel / clip-on skin under the back-cover label.",
+  "Print note: the pawl prints flat but its hook finger hangs from the upper arm and needs a support under it."
+ ]
+}

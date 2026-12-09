@@ -1,0 +1,1177 @@
+{
+ "module": "leaf",
+ "parts": [
+  {
+   "id": "leaf_back",
+   "node": "leaf",
+   "role": "printed",
+   "bbox": [
+    15.0,
+    3.0,
+    42.5,
+    157.0,
+    237.0,
+    43.3
+   ],
+   "volume_mm3": 25732.7
+  },
+  {
+   "id": "leaf_frame",
+   "node": "leaf",
+   "role": "printed",
+   "bbox": [
+    10.5,
+    3.0,
+    43.3,
+    157.0,
+    237.0,
+    52.5
+   ],
+   "volume_mm3": 203178.7
+  },
+  {
+   "id": "leaf_floor",
+   "node": "leaf",
+   "role": "printed",
+   "bbox": [
+    16.25,
+    66.25,
+    47.4,
+    152.5,
+    197.75,
+    48.2
+   ],
+   "volume_mm3": 14319.0
+  },
+  {
+   "id": "leaf_rail",
+   "node": "leaf",
+   "role": "printed",
+   "bbox": [
+    146.65,
+    61.75,
+    48.2,
+    152.75,
+    202.25,
+    52.5
+   ],
+   "volume_mm3": 3505.1
+  },
+  {
+   "id": "leaf_tile1",
+   "node": "tile1",
+   "role": "printed",
+   "bbox": [
+    60.65,
+    153.65,
+    48.4,
+    104.2,
+    197.2,
+    52.4
+   ],
+   "volume_mm3": 6823.4
+  },
+  {
+   "id": "leaf_paper1",
+   "node": "tile1",
+   "role": "paper",
+   "bbox": [
+    61.85,
+    154.85,
+    52.1,
+    102.15,
+    195.15,
+    52.4
+   ],
+   "volume_mm3": 487.2
+  },
+  {
+   "id": "leaf_tile2",
+   "node": "tile2",
+   "role": "printed",
+   "bbox": [
+    103.65,
+    153.65,
+    48.4,
+    147.2,
+    197.2,
+    52.4
+   ],
+   "volume_mm3": 6823.4
+  },
+  {
+   "id": "leaf_paper2",
+   "node": "tile2",
+   "role": "paper",
+   "bbox": [
+    104.85,
+    154.85,
+    52.1,
+    145.15,
+    195.15,
+    52.4
+   ],
+   "volume_mm3": 487.2
+  },
+  {
+   "id": "leaf_tile3",
+   "node": "tile3",
+   "role": "printed",
+   "bbox": [
+    17.65,
+    110.65,
+    48.4,
+    61.2,
+    154.2,
+    52.4
+   ],
+   "volume_mm3": 6823.4
+  },
+  {
+   "id": "leaf_paper3",
+   "node": "tile3",
+   "role": "paper",
+   "bbox": [
+    18.85,
+    111.85,
+    52.1,
+    59.15,
+    152.15,
+    52.4
+   ],
+   "volume_mm3": 487.2
+  },
+  {
+   "id": "leaf_tile4",
+   "node": "tile4",
+   "role": "printed",
+   "bbox": [
+    60.65,
+    110.65,
+    48.4,
+    104.2,
+    154.2,
+    52.4
+   ],
+   "volume_mm3": 6823.4
+  },
+  {
+   "id": "leaf_paper4",
+   "node": "tile4",
+   "role": "paper",
+   "bbox": [
+    61.85,
+    111.85,
+    52.1,
+    102.15,
+    152.15,
+    52.4
+   ],
+   "volume_mm3": 487.2
+  },
+  {
+   "id": "leaf_tile5",
+   "node": "tile5",
+   "role": "printed",
+   "bbox": [
+    103.65,
+    110.65,
+    48.4,
+    147.2,
+    154.2,
+    52.4
+   ],
+   "volume_mm3": 6823.4
+  },
+  {
+   "id": "leaf_paper5",
+   "node": "tile5",
+   "role": "paper",
+   "bbox": [
+    104.85,
+    111.85,
+    52.1,
+    145.15,
+    152.15,
+    52.4
+   ],
+   "volume_mm3": 487.2
+  },
+  {
+   "id": "leaf_tile6",
+   "node": "tile6",
+   "role": "printed",
+   "bbox": [
+    17.65,
+    67.65,
+    48.4,
+    61.2,
+    111.2,
+    52.4
+   ],
+   "volume_mm3": 6807.1
+  },
+  {
+   "id": "leaf_paper6",
+   "node": "tile6",
+   "role": "paper",
+   "bbox": [
+    18.85,
+    68.85,
+    52.1,
+    59.15,
+    109.15,
+    52.4
+   ],
+   "volume_mm3": 487.2
+  },
+  {
+   "id": "leaf_tile6_magnet",
+   "node": "tile6",
+   "role": "hardware",
+   "bbox": [
+    26.0,
+    87.5,
+    49.8,
+    29.0,
+    90.5,
+    51.3
+   ],
+   "volume_mm3": 10.6
+  },
+  {
+   "id": "leaf_tile6_cap",
+   "node": "tile6",
+   "role": "printed",
+   "bbox": [
+    26.0,
+    87.5,
+    51.3,
+    29.0,
+    90.5,
+    52.1
+   ],
+   "volume_mm3": 5.7
+  },
+  {
+   "id": "leaf_tile7",
+   "node": "tile7",
+   "role": "printed",
+   "bbox": [
+    60.65,
+    67.65,
+    48.4,
+    104.2,
+    111.2,
+    52.4
+   ],
+   "volume_mm3": 6807.1
+  },
+  {
+   "id": "leaf_paper7",
+   "node": "tile7",
+   "role": "paper",
+   "bbox": [
+    61.85,
+    68.85,
+    52.1,
+    102.15,
+    109.15,
+    52.4
+   ],
+   "volume_mm3": 487.2
+  },
+  {
+   "id": "leaf_tile7_magnet",
+   "node": "tile7",
+   "role": "hardware",
+   "bbox": [
+    81.2,
+    74.6,
+    49.8,
+    84.2,
+    77.6,
+    51.3
+   ],
+   "volume_mm3": 10.6
+  },
+  {
+   "id": "leaf_tile7_cap",
+   "node": "tile7",
+   "role": "printed",
+   "bbox": [
+    81.2,
+    74.6,
+    51.3,
+    84.2,
+    77.6,
+    52.1
+   ],
+   "volume_mm3": 5.7
+  },
+  {
+   "id": "leaf_tile8",
+   "node": "tile8",
+   "role": "printed",
+   "bbox": [
+    103.65,
+    67.65,
+    48.4,
+    147.2,
+    111.2,
+    52.4
+   ],
+   "volume_mm3": 6807.1
+  },
+  {
+   "id": "leaf_paper8",
+   "node": "tile8",
+   "role": "paper",
+   "bbox": [
+    104.85,
+    68.85,
+    52.1,
+    145.15,
+    109.15,
+    52.4
+   ],
+   "volume_mm3": 487.2
+  },
+  {
+   "id": "leaf_tile8_magnet",
+   "node": "tile8",
+   "role": "hardware",
+   "bbox": [
+    136.4,
+    100.4,
+    49.8,
+    139.4,
+    103.4,
+    51.3
+   ],
+   "volume_mm3": 10.6
+  },
+  {
+   "id": "leaf_tile8_cap",
+   "node": "tile8",
+   "role": "printed",
+   "bbox": [
+    136.4,
+    100.4,
+    51.3,
+    139.4,
+    103.4,
+    52.1
+   ],
+   "volume_mm3": 5.7
+  },
+  {
+   "id": "leaf_plug0_cup",
+   "node": "plug0",
+   "role": "printed",
+   "bbox": [
+    24.5,
+    86.0,
+    43.3,
+    30.5,
+    92.0,
+    45.7
+   ],
+   "volume_mm3": 41.3
+  },
+  {
+   "id": "leaf_plug0_magnet",
+   "node": "plug0",
+   "role": "hardware",
+   "bbox": [
+    25.5,
+    87.0,
+    43.7,
+    29.5,
+    91.0,
+    45.7
+   ],
+   "volume_mm3": 25.1
+  },
+  {
+   "id": "leaf_finger0",
+   "node": "plug0",
+   "role": "spring",
+   "bbox": [
+    29.6,
+    88.3,
+    44.7,
+    40.5,
+    89.7,
+    45.7
+   ],
+   "volume_mm3": 12.8
+  },
+  {
+   "id": "leaf_plug1_cup",
+   "node": "plug1",
+   "role": "printed",
+   "bbox": [
+    79.7,
+    73.1,
+    43.3,
+    85.7,
+    79.1,
+    45.7
+   ],
+   "volume_mm3": 41.3
+  },
+  {
+   "id": "leaf_plug1_magnet",
+   "node": "plug1",
+   "role": "hardware",
+   "bbox": [
+    80.7,
+    74.1,
+    43.7,
+    84.7,
+    78.1,
+    45.7
+   ],
+   "volume_mm3": 25.1
+  },
+  {
+   "id": "leaf_finger1",
+   "node": "plug1",
+   "role": "spring",
+   "bbox": [
+    84.8,
+    75.4,
+    44.7,
+    95.7,
+    76.8,
+    45.7
+   ],
+   "volume_mm3": 12.8
+  },
+  {
+   "id": "leaf_plug2_cup",
+   "node": "plug2",
+   "role": "printed",
+   "bbox": [
+    134.9,
+    98.9,
+    43.3,
+    140.9,
+    104.9,
+    45.7
+   ],
+   "volume_mm3": 41.3
+  },
+  {
+   "id": "leaf_plug2_magnet",
+   "node": "plug2",
+   "role": "hardware",
+   "bbox": [
+    135.9,
+    99.9,
+    43.7,
+    139.9,
+    103.9,
+    45.7
+   ],
+   "volume_mm3": 25.1
+  },
+  {
+   "id": "leaf_finger2",
+   "node": "plug2",
+   "role": "spring",
+   "bbox": [
+    140.0,
+    101.2,
+    44.7,
+    150.9,
+    102.6,
+    45.7
+   ],
+   "volume_mm3": 12.8
+  },
+  {
+   "id": "leaf_draw_bar",
+   "node": "draw",
+   "role": "printed",
+   "bbox": [
+    22.0,
+    37.0,
+    43.3,
+    143.5,
+    108.0,
+    52.4
+   ],
+   "volume_mm3": 9200.2
+  },
+  {
+   "id": "leaf_draw_hook",
+   "node": "draw",
+   "role": "printed",
+   "bbox": [
+    82.7,
+    44.0,
+    42.65,
+    87.3,
+    53.5,
+    48.4
+   ],
+   "volume_mm3": 189.6
+  },
+  {
+   "id": "leaf_draw_spring",
+   "node": "leaf_draw_spring",
+   "role": "spring",
+   "bbox": [
+    107.3,
+    46.75,
+    44.8,
+    110.7,
+    60.25,
+    48.2
+   ],
+   "volume_mm3": 14.3
+  },
+  {
+   "id": "leaf_keeper_guide",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    73.8,
+    47.3,
+    42.5,
+    95.8,
+    62.3,
+    47.5
+   ],
+   "volume_mm3": 806.7
+  },
+  {
+   "id": "leaf_keeper_slide",
+   "node": "leaf_keeper",
+   "role": "printed",
+   "bbox": [
+    79.6,
+    48.8,
+    42.5,
+    90.4,
+    55.8,
+    50.7
+   ],
+   "volume_mm3": 218.8
+  },
+  {
+   "id": "leaf_keeper_pin",
+   "node": "leaf_keeper",
+   "role": "hardware",
+   "bbox": [
+    80.6,
+    50.0,
+    46.5,
+    89.4,
+    53.0,
+    49.5
+   ],
+   "volume_mm3": 62.2
+  },
+  {
+   "id": "leaf_keeper_spring",
+   "node": "leaf_keeper_spring",
+   "role": "spring",
+   "bbox": [
+    83.9,
+    55.67,
+    42.6,
+    86.1,
+    61.13,
+    44.8
+   ],
+   "volume_mm3": 1.5
+  },
+  {
+   "id": "leaf_gutter",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    3.0,
+    3.0,
+    42.5,
+    17.9,
+    237.0,
+    52.5
+   ],
+   "volume_mm3": 19441.1
+  },
+  {
+   "id": "leaf_hinge_pin0",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    13.5,
+    3.3,
+    48.0,
+    16.5,
+    15.0,
+    51.0
+   ],
+   "volume_mm3": 82.7
+  },
+  {
+   "id": "leaf_hinge_pin1",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    13.5,
+    225.0,
+    48.0,
+    16.5,
+    236.7,
+    51.0
+   ],
+   "volume_mm3": 82.7
+  },
+  {
+   "id": "leaf_closure_magnet0",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    147.0,
+    17.0,
+    48.7,
+    153.0,
+    23.0,
+    51.7
+   ],
+   "volume_mm3": 84.8
+  },
+  {
+   "id": "leaf_closure_cap0",
+   "node": "leaf",
+   "role": "printed",
+   "bbox": [
+    147.0,
+    17.0,
+    51.7,
+    153.0,
+    23.0,
+    52.5
+   ],
+   "volume_mm3": 22.6
+  },
+  {
+   "id": "leaf_closure_magnet1",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    147.0,
+    217.0,
+    48.7,
+    153.0,
+    223.0,
+    51.7
+   ],
+   "volume_mm3": 84.8
+  },
+  {
+   "id": "leaf_closure_cap1",
+   "node": "leaf",
+   "role": "printed",
+   "bbox": [
+    147.0,
+    217.0,
+    51.7,
+    153.0,
+    223.0,
+    52.5
+   ],
+   "volume_mm3": 22.6
+  },
+  {
+   "id": "leaf_gutter_screw0",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    5.8,
+    9.3,
+    40.0,
+    11.8,
+    15.3,
+    46.0
+   ],
+   "volume_mm3": 56.5
+  },
+  {
+   "id": "leaf_gutter_screw1",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    5.8,
+    42.0,
+    40.0,
+    11.8,
+    48.0,
+    46.0
+   ],
+   "volume_mm3": 56.5
+  },
+  {
+   "id": "leaf_gutter_screw2",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    5.8,
+    82.0,
+    40.0,
+    11.8,
+    88.0,
+    46.0
+   ],
+   "volume_mm3": 56.5
+  },
+  {
+   "id": "leaf_gutter_screw3",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    5.8,
+    122.0,
+    40.0,
+    11.8,
+    128.0,
+    46.0
+   ],
+   "volume_mm3": 56.5
+  },
+  {
+   "id": "leaf_gutter_screw4",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    5.8,
+    162.0,
+    40.0,
+    11.8,
+    168.0,
+    46.0
+   ],
+   "volume_mm3": 56.5
+  },
+  {
+   "id": "leaf_gutter_screw5",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    5.8,
+    202.0,
+    40.0,
+    11.8,
+    208.0,
+    46.0
+   ],
+   "volume_mm3": 56.5
+  },
+  {
+   "id": "leaf_gutter_screw6",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    5.8,
+    224.7,
+    40.0,
+    11.8,
+    230.7,
+    46.0
+   ],
+   "volume_mm3": 56.5
+  },
+  {
+   "id": "leaf_guide_screw0",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    73.6,
+    47.0,
+    40.0,
+    79.6,
+    53.0,
+    46.0
+   ],
+   "volume_mm3": 56.5
+  },
+  {
+   "id": "leaf_guide_screw1",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    73.6,
+    56.0,
+    40.0,
+    79.6,
+    62.0,
+    46.0
+   ],
+   "volume_mm3": 56.5
+  },
+  {
+   "id": "leaf_guide_screw2",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    90.2,
+    47.0,
+    40.0,
+    96.2,
+    53.0,
+    46.0
+   ],
+   "volume_mm3": 56.5
+  },
+  {
+   "id": "leaf_guide_screw3",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    90.2,
+    56.0,
+    40.0,
+    96.2,
+    62.0,
+    46.0
+   ],
+   "volume_mm3": 56.5
+  },
+  {
+   "id": "leaf_layer_screw0",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    18.2,
+    83.2,
+    42.5,
+    21.8,
+    86.8,
+    46.5
+   ],
+   "volume_mm3": 15.1
+  },
+  {
+   "id": "leaf_layer_screw1",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    18.2,
+    128.2,
+    42.5,
+    21.8,
+    131.8,
+    46.5
+   ],
+   "volume_mm3": 15.1
+  },
+  {
+   "id": "leaf_layer_screw2",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    80.2,
+    128.2,
+    42.5,
+    83.8,
+    131.8,
+    46.5
+   ],
+   "volume_mm3": 15.1
+  },
+  {
+   "id": "leaf_layer_screw3",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    123.2,
+    128.2,
+    42.5,
+    126.8,
+    131.8,
+    46.5
+   ],
+   "volume_mm3": 15.1
+  },
+  {
+   "id": "leaf_layer_screw4",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    18.2,
+    178.2,
+    42.5,
+    21.8,
+    181.8,
+    46.5
+   ],
+   "volume_mm3": 15.1
+  },
+  {
+   "id": "leaf_layer_screw5",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    80.2,
+    183.2,
+    42.5,
+    83.8,
+    186.8,
+    46.5
+   ],
+   "volume_mm3": 15.1
+  },
+  {
+   "id": "leaf_layer_screw6",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    123.2,
+    183.2,
+    42.5,
+    126.8,
+    186.8,
+    46.5
+   ],
+   "volume_mm3": 15.1
+  },
+  {
+   "id": "leaf_layer_screw7",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    38.2,
+    18.2,
+    42.5,
+    41.8,
+    21.8,
+    48.5
+   ],
+   "volume_mm3": 21.4
+  },
+  {
+   "id": "leaf_layer_screw8",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    123.2,
+    18.2,
+    42.5,
+    126.8,
+    21.8,
+    48.5
+   ],
+   "volume_mm3": 21.4
+  },
+  {
+   "id": "leaf_layer_screw9",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    28.2,
+    43.2,
+    42.5,
+    31.8,
+    46.8,
+    48.5
+   ],
+   "volume_mm3": 21.4
+  },
+  {
+   "id": "leaf_layer_screw10",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    128.2,
+    43.2,
+    42.5,
+    131.8,
+    46.8,
+    48.5
+   ],
+   "volume_mm3": 21.4
+  },
+  {
+   "id": "leaf_layer_screw11",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    38.2,
+    213.2,
+    42.5,
+    41.8,
+    216.8,
+    48.5
+   ],
+   "volume_mm3": 21.4
+  },
+  {
+   "id": "leaf_layer_screw12",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    80.2,
+    223.2,
+    42.5,
+    83.8,
+    226.8,
+    48.5
+   ],
+   "volume_mm3": 21.4
+  },
+  {
+   "id": "leaf_layer_screw13",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    123.2,
+    213.2,
+    42.5,
+    126.8,
+    216.8,
+    48.5
+   ],
+   "volume_mm3": 21.4
+  },
+  {
+   "id": "leaf_layer_screw14",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    152.7,
+    38.2,
+    42.5,
+    156.3,
+    41.8,
+    48.5
+   ],
+   "volume_mm3": 21.4
+  },
+  {
+   "id": "leaf_layer_screw15",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    152.7,
+    128.2,
+    42.5,
+    156.3,
+    131.8,
+    48.5
+   ],
+   "volume_mm3": 21.4
+  },
+  {
+   "id": "leaf_layer_screw16",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    152.7,
+    223.2,
+    42.5,
+    156.3,
+    226.8,
+    48.5
+   ],
+   "volume_mm3": 21.4
+  },
+  {
+   "id": "leaf_rail_screw0",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    148.7,
+    68.2,
+    42.5,
+    152.3,
+    71.8,
+    50.5
+   ],
+   "volume_mm3": 27.7
+  },
+  {
+   "id": "leaf_rail_screw1",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    148.7,
+    108.2,
+    42.5,
+    152.3,
+    111.8,
+    50.5
+   ],
+   "volume_mm3": 27.7
+  },
+  {
+   "id": "leaf_rail_screw2",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    148.7,
+    148.2,
+    42.5,
+    152.3,
+    151.8,
+    50.5
+   ],
+   "volume_mm3": 27.7
+  },
+  {
+   "id": "leaf_rail_screw3",
+   "node": "leaf",
+   "role": "hardware",
+   "bbox": [
+    148.7,
+    188.2,
+    42.5,
+    152.3,
+    191.8,
+    50.5
+   ],
+   "volume_mm3": 27.7
+  }
+ ],
+ "invalid": [],
+ "outside_envelope": [],
+ "poses": {
+  "rest": [],
+  "p1_free": [],
+  "leaf_open": [],
+  "p2_open": [],
+  "p4_open": [],
+  "p5_key_in": [],
+  "p5_open": [],
+  "p6_press_blind": [],
+  "p6_open": [],
+  "p1_tile1_half": [],
+  "p1_tile1_moved": [],
+  "p1_tile3_half": [],
+  "p1_tile4_half": [],
+  "p1_tile2_half": [],
+  "p1_plugs_up": [],
+  "p1_draw_half": [],
+  "p1_relatch_scrambled": [],
+  "p1_leaf_30": [],
+  "p1_leaf_90": [],
+  "p1_leaf_open_drawn": []
+ },
+ "notes": [
+  "DEVIATION: hinge rebuilt about the lowered LEAF_AXIS (X 15, Z 49.5). Two straight \u00d83 steel pins (Y 3.3..15.0 and 225.0..236.7) are pressed into ring blocks on the gutter rail (ring R 2.9 to Z 52.4 on a stem to the face plate) and turn in \u00d83.4 bores in the leaf's end knuckles (Y 3..9, 231..237); each pin goes in through a \u00d83.4 hole in the leaf's head or tail edge, which is closed with a glued plug. The leaf is notched round each block (radius 3.2, and X < 17.5). Its spine-side edge is rounded R 4.5 about the axis: anything further out on the spine side would swing down into the face plate. Nothing of the module stands above Z 52.5 when closed.",
+  "DEVIATION: leaf open angle hi = 136 deg (Module.vars), so the standard poses use leaf = hi. It is set by the cover: at 136 the leaf's top face is 0.40 mm from the open cover's hinge barrels, the cover and the spine (measured against shell.py with the cover at 199); at 136.5 that gap would be 0.30. The leaf leans back like a reading stand with Harrow's note toward the player.",
+  "DEVIATION: open stop: the gutter rail's upper face lies in the plane of the leaf's top face at 136 deg, so the opened leaf rests on it along the full length (Y 3..237). The contact band is 3.7 mm wide, centred about 6.3 mm from the axis. It carries the leaf's weight (about 1.5 N at about 70 mm, so roughly 17 N in all) and any push on the open leaf at about 23:1: a 10 N push at the fore edge puts about 230 N on the rail face (about 0.3 MPa over the band) and the same 230 N back through the two pins (about 6 MPa bearing in the PETG blocks and the PLA knuckles). The rail must be screwed or glued to the face plate along its length. These loads are estimates; not rig-tested.",
+  "DEVIATION: the leaf stack is 0.8 back + 1.4 bar channel + 2.7 plug space + 0.8 floor + 0.2 clearance + 4.0 tile = 9.9 mm (leaf top 52.5, tile top 52.4); layout's 2.6 plug space is 0.1 short because a 2.4 plug lifting 1.7 must clear a bar that it fully engages (2.4 + 1.7 = 4.1 = 1.4 + 2.7). The DRAW bar is 1.2 thick in its 1.4 channel.",
+  "DEVIATION: tile magnets are \u00d83 x 1.5 (plug magnets stay 4 x 2), set as high as the 0.8 cap under the 0.3 paper recess allows (Z 49.8..51.3). Magnet centre to plug-magnet centre: 5.85 mm before the lift, 4.15 mm when lifted. By a dipole estimate the seated pull is roughly 0.7 N and the pull at the start of the lift roughly 0.2 N; both are estimates for the rig to measure.",
+  "DEVIATION: the plug return fingers are separate PETG flexures (0.8 x 1.4 x 11 mm beam, root glued in a slot in the frame), not frame material: the frame is PLA (design rule 6) and a rigid finger above the plug leaves no room for the lift. Each tip sits in a notch in its cup's rim, flush with the cup top, so it stays under the floor when lifted and keeps the cup from turning. Modelled as a spring part riding with its plug.",
+  "DEVIATION: latch (D37): the DRAW bar carries a PETG hook block (printed on its side, glued into a seat in the tab) whose lip reaches 2 mm past the centreline of a \u00d83 steel striker; release travel 7 mm. The striker now sits on a sprung PETG slide (node leaf_keeper, variable keeper 0..3.8 mm along +Y), held down by the lips of a fixed guide on the face plate and pushed toward the hook against two front stops by a light steel spring. Closing the leaf, the lip's 40 deg underside ramps the striker aside (up to 3.5 mm) instead of the bar, so the leaf latches whatever the tiles are doing and design rule 1 holds. The lip top rises 5 deg toward its tip, so a pull on a latched leaf presses the striker down and toward its stops, square to nothing the slide can do: it cannot be back-driven.",
+  "DEVIATION: service override: the old D41 pin from the back cannot reach this keeper (the tail drawer is under it). The leaf's override is instead a card carrying three magnets, laid on the map over the three marked spots: it lifts the three plugs and frees DRAW, with no hole anywhere.",
+  "DEVIATION: tiles have V tongues (45 deg, 0.85 proud, 0.8 tip) on +X/+Y and grooves (0.7 deep, 0.15 normal clearance) on -X/-Y; tongues stop 1.1 mm short of the corners so a sliding tongue never meets a crossing one. The fore-edge rail (X 146.65..152.75) is the removable one: rows load by sliding in along -X.",
+  "DEVIATION: fastening (all countersunk, all heads flush). Gutter rail: 7 x M3x6 up from the face plate's underside at X 8.8, Y 12.3, 45, 85, 125, 165, 205, 227.7 (the end two sit under the hinge blocks and take the pins' pull), into \u00d82.5 pilots in the PETG rail; the face plate gets \u00d83.4 holes with \u00d86.4 countersinks flush at Z 40 (face_cuts), over the open spine channel and tail zone, clear of the tray wall top and the spine partition. Keeper guide: 4 x M3x6 the same way at (76.6, 50), (76.6, 59), (93.2, 50), (93.2, 59), into its side walls (widened to X 73.8..79.35 and 90.65..95.8, raised to Z 47.5; the DRAW rails moved out to X 64..70 and 100..106 to make room). Leaf layers: the back plate is screwed into the frame by 17 x M2 countersunk from the back (\u00d82.4 holes, \u00d83.8 countersinks flush at Z 42.5, \u00d81.6 pilots in the frame): M2x4 under the bed at (20, 85), (20, 130), (82, 130), (125, 130), (20, 180), (82, 185), (125, 185); M2x6 round the rim at (40, 20), (125, 20), (30, 45), (130, 45), (40, 215), (82, 225), (125, 215), (154.5, 40), (154.5, 130), (154.5, 225); all clear of the DRAW bar's travel, the plug bores and fingers, the keeper pocket, the closure magnets and the hinge notches. The floor is captive (it slides in under the bed walls' 1.35 mm overhang and runs under the rail). The removable fore-edge rail is held by 4 x M2x8 from the back at X 150.5, Y 70, 110, 150, 190, through the back plate, frame and floor into \u00d81.6 pilots in the rail: invisible when the book is closed, and under Harrow's back-of-leaf note sheet when it is open, so for service that sheet is a replaceable sticker.",
+  "REQUEST: layout: the 11 face-plate screws (gutter rail and keeper guide) necessarily occupy Z 40..42.5 inside the face plate, so check.py reports them OUTSIDE ENVELOPE; please add two leaf envelope boxes (x0, y0, z0, x1, y1, z1): (5.5, 9.0, 40.0, 12.1, 231.0, 42.5) for the rail screws and (73.3, 46.7, 40.0, 96.5, 62.3, 42.5) for the guide screws. They touch nothing but the face plate's own countersinks (selftest), and nothing of them is below Z 40.",
+  "DEVIATION: printing: the frame prints top face down (channel, bores and pockets open upward). The DRAW bar prints flat; the hook block, keeper slide and guide print on their sides or flat without supports. Tiles print face up."
+ ]
+}

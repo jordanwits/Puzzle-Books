@@ -1,0 +1,217 @@
+{
+ "module": "shell",
+ "parts": [
+  {
+   "id": "shell_back",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    -0.0,
+    -0.0,
+    0.0,
+    160.0,
+    240.0,
+    56.0
+   ],
+   "volume_mm3": 60040.9
+  },
+  {
+   "id": "shell_skin",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    18.25,
+    23.25,
+    0.0,
+    141.75,
+    216.75,
+    2.5
+   ],
+   "volume_mm3": 57890.7
+  },
+  {
+   "id": "shell_tray",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    3.0,
+    3.0,
+    2.5,
+    157.0,
+    237.0,
+    40.0
+   ],
+   "volume_mm3": 146538.9
+  },
+  {
+   "id": "shell_face",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    3.0,
+    3.0,
+    40.0,
+    157.0,
+    237.0,
+    42.5
+   ],
+   "volume_mm3": 72342.7
+  },
+  {
+   "id": "shell_cover",
+   "node": "shell_cover",
+   "role": "printed",
+   "bbox": [
+    0.0,
+    -0.0,
+    51.2,
+    160.0,
+    240.0,
+    56.0
+   ],
+   "volume_mm3": 108998.7
+  },
+  {
+   "id": "shell_cover_gilt",
+   "node": "shell_cover",
+   "role": "printed",
+   "bbox": [
+    9.0,
+    5.0,
+    55.4,
+    155.0,
+    235.0,
+    56.0
+   ],
+   "volume_mm3": 872.9
+  },
+  {
+   "id": "shell_rod",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    1.4,
+    0.5,
+    52.6,
+    3.4,
+    239.5,
+    54.6
+   ],
+   "volume_mm3": 750.8
+  },
+  {
+   "id": "shell_onlay",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    0.6,
+    8.25,
+    4.25,
+    2.6,
+    231.75,
+    43.75
+   ],
+   "volume_mm3": 8843.0
+  },
+  {
+   "id": "shell_onlay_gilt",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    0.0,
+    8.25,
+    4.25,
+    0.6,
+    231.75,
+    43.75
+   ],
+   "volume_mm3": 673.2
+  },
+  {
+   "id": "shell_cover_magnet0",
+   "node": "shell_cover",
+   "role": "hardware",
+   "bbox": [
+    147.0,
+    17.0,
+    53.3,
+    153.0,
+    23.0,
+    55.3
+   ],
+   "volume_mm3": 56.5
+  },
+  {
+   "id": "shell_cover_cap0",
+   "node": "shell_cover",
+   "role": "printed",
+   "bbox": [
+    145.5,
+    15.5,
+    55.4,
+    154.5,
+    24.5,
+    56.0
+   ],
+   "volume_mm3": 38.2
+  },
+  {
+   "id": "shell_cover_magnet1",
+   "node": "shell_cover",
+   "role": "hardware",
+   "bbox": [
+    147.0,
+    217.0,
+    53.3,
+    153.0,
+    223.0,
+    55.3
+   ],
+   "volume_mm3": 56.5
+  },
+  {
+   "id": "shell_cover_cap1",
+   "node": "shell_cover",
+   "role": "printed",
+   "bbox": [
+    145.5,
+    215.5,
+    55.4,
+    154.5,
+    224.5,
+    56.0
+   ],
+   "volume_mm3": 38.2
+  }
+ ],
+ "invalid": [],
+ "outside_envelope": [],
+ "poses": {
+  "rest": [],
+  "p1_free": [],
+  "leaf_open": [],
+  "p2_open": [],
+  "p4_open": [],
+  "p5_key_in": [],
+  "p5_open": [],
+  "p6_press_blind": [],
+  "p6_open": [],
+  "cover_30": [],
+  "cover_90": [],
+  "cover_150": [],
+  "cover_180": [],
+  "cover_199": []
+ },
+ "notes": [
+  "FLAW: layout puts a \u00d83 cover rod at COVER_AXIS (1.75, 54.25), 1.75 mm from both the spine's outer face and the cover's top, so the wall outside the rod is 0.25 mm; worse, the space a hinge can use near the spine is bounded by the outer faces and by the leaf's swept 10 mm quarter-round (R10 about LEAF_AXIS), and the largest circle that fits there has R 2.4, too small for any \u00d83 rod with 1.2 mm walls. FIX: the hinge is a \u00d82 steel rod at (X 2.4, Z 53.6), the centre of that largest circle, with R 2.4 knuckle barrels (cover holes \u00d82.4 running, 1.2 mm walls; spine holes \u00d82.0 press-fit in the two end knuckles, \u00d82.4 elsewhere), 6 spine and 5 cover knuckles, barrels 0.25 mm clear of the leaf's quarter-round sweep.",
+  "DEVIATION: because of the hinge fix the cover parts ride on node 'shell_cover' (revolute about (2.4, Y, 53.6), axis -Y, driven by the same 'cover' variable 0..199) instead of layout's 'cover' node. The rest pose is unchanged; at 199 deg the cover's fore edge sits 0.6 mm above the table instead of 1.6 mm.",
+  "DEVIATION: the spine wall's top is not a flat Z 52.25: at 199 deg the cover's outer face swings below its own axis past the spine's outer corner (this happens about layout's axis too), so the wall top is cut 0.25 mm clear of the cover's 199 deg top face and of the knuckle circle; it falls from Z 51.0 at the inner face to Z 50.0 at the outer face, which reads as the joint groove of a real binding.",
+  "REQUEST: leaf: keep the gutter rail and every leaf part 0.2 mm outside a R 2.4 circle about X 2.4, Z 53.6 (the hinge barrels reach X 4.53 at Z 52.5 and dip to Z 51.2, inside the leaf envelope's X 3..5 corner). If the leaf's open position is meant to lie on the open cover, use the 'shell_cover' axis for it.",
+  "FLAW: D20 makes the spine onlay 3 mm thick, but the spine wall (SPINE_WALL) is only 3 mm, so a recess for it would leave no wall. FIX: the onlay is a 1.0 mm green plate with 0.6 mm raised gilt bands and rim (printed face up, one filament swap) in a 1.6 mm recess (Y 8..232, Z 4..44), so the bands sit flush with the spine face and 1.4 mm of wall remains; it clips in with three \u00d82.5 x 1.0 press pegs.",
+  "FLAW: CLOSURE_MAGNETS asks for 6x3 mm magnets capped into the cover underside, but the cover is 3.5 mm including its 0.6 mm relief (2.9 mm of field), and a 3 mm magnet plus a 0.8 mm cap plus a 0.8 mm skin needs 4.6 mm. FIX: 6x2 mm N52 magnets in \u00d86.2 pockets entered from the top, sitting on a 0.8 mm floor at the underside, closed by a glued \u00d89 gilt cap that reads as a corner boss of the border; the magnet's pull toward the leaf loads the printed floor, never the glued cap (D38 still holds: capped in, not printed in). Pull is about two thirds of a 6x3.",
+  "DEVIATION: the cover field is Z 52.5..55.4 and the gilt border (double rule) and caps are the 0.6 mm relief on top, so the book stays 56 mm; the knuckle barrels rise to Z 56 as a raised joint along the spine edge.",
+  "DEVIATION: screw bosses (M3 heat-set, \u00d87 with \u00d84 x 8 hole, countersunk \u00d83.4 holes in the face plate) only fit at 11 places that clear every module's envelope: along the door partition (X 125.8), in the band Y 182..190 between the rock shaft and the reels, and in the fore-edge corners outside the door cavity. The tail zone and the spine drawer strip are wholly claimed by envelopes, so the face plate's tail and spine-side edges rest on the walls unscrewed; if they lift, a tongue on the face plate under the tail wall is the next step.",
+  "DEVIATION: the tray prints floor-down without supports except at its long horizontal openings: the tail-drawer opening (140 mm), the door opening (110 mm) and the striker slot (97 mm) are bridges and need support or a sacrificial bridge layer. The cover prints face up with support under its knuckle barrels.",
+  "REQUEST: every module whose lock has a service override (design rule 3) should give its pin hole through the tray floor as a tray_cut inside the back service opening (X 20..140, Y 25..215); the skin covers it."
+ ]
+}

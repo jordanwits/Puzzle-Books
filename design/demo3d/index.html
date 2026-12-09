@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Missing Professor — 3D Demo</title>
+<meta name="claude:search" content="An interactive 3D simulation of The Missing Professor, a mechanical escape-room puzzle book. The real CAD parts of every lock are loaded and moved by the game: slide the map tiles, pull DRAW, turn the compass dial, roll the letter reels, swing the star cap aside, turn the key and press the meridian slider. A mechanism panel makes the body see-through, cuts sections, explodes the groups and flies the camera to each lock so you can watch it work from the inside.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=IM+Fell+English:ital@0;1&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1F3B2D;--gold:#C9A44C;--ivory:#E9DFC6;--ink:#2E2318;--bronze:#7B5A33;--paper:#EFE6D0;--red:#8C2B24}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#1b120b;color:#EDE3CB;font-family:'IM Fell English',Georgia,serif;font-size:17px;line-height:1.4;overflow:hidden}
+.app{display:flex;height:100vh}
+.view{position:relative;flex:1;min-width:0;background:#1b120b}
+#c{display:block;width:100%;height:100%;outline:none;touch-action:none}
+#c:focus-visible{box-shadow:inset 0 0 0 3px #2b6cb0}
+#tip{position:absolute;pointer-events:none;background:#F4EEDFf0;color:#2E2318;border-radius:6px;padding:5px 9px;font-size:14px;line-height:1.25;box-shadow:0 4px 14px #0007;display:none;max-width:280px;z-index:5}
+#tip b{font-family:Cinzel,Georgia,serif;font-size:12px;letter-spacing:.5px;display:block}
+#tip i{color:#6B5E4C}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:italic;font-size:22px;color:#EDE3CB;background:#1b120b;z-index:6;text-align:center;padding:20px}
+.keys{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);background:#1b120bcc;border-radius:6px;padding:5px 9px;font-size:13px;line-height:1.35;color:#d8ccb0;text-shadow:0 1px 3px #000,0 0 8px #000;pointer-events:none}
+.panel{width:380px;flex-shrink:0;background:#F4EEDF;color:#2E2318;padding:16px 18px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+.panel>*{flex-shrink:0}
+.panel h1{font-style:italic;font-weight:400;font-size:28px;margin:0;color:var(--green);line-height:1.1}
+.eyebrow{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:12px;letter-spacing:2.5px;color:var(--bronze)}
+#status{background:#EAE1CA;border-left:4px solid var(--gold);padding:10px 12px;min-height:66px;border-radius:0 6px 6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:13px;letter-spacing:1px;background:var(--green);color:#F1E6C8;border:none;border-radius:6px;padding:10px 12px;min-height:44px;cursor:pointer}
+button:hover{background:#2a4d3c}
+button:disabled{opacity:.4;cursor:default}
+button.ghost{background:#EAE1CA;color:var(--green)}
+button.ghost:hover{background:#dfd3b4}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
+#inv button{background:#EAE1CA;color:#2E2318;font-family:'IM Fell English',Georgia,serif;font-weight:400;font-size:16px;letter-spacing:0;text-align:left}
+#inv button:hover{background:#dfd3b4}
+#inv:empty::after{content:"Nothing yet.";font-style:italic;color:#6B5E4C}
+#hintText{font-size:16px;color:#3F362B}
+.small{font-size:14px;color:#6B5E4C}
+.ghostKey{position:fixed;z-index:80;pointer-events:none;transform:translate(-50%,-30%)}
+details.mp{background:#1F3B2D;border-radius:8px;padding:8px 10px;color:#D9D2BF;font-size:14px}
+details.mp>summary{cursor:pointer;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:13px;letter-spacing:1.5px;color:#C9A44C;padding:4px 0;list-style:none}
+details.mp>summary::before{content:"▸ ";}
+details.mp[open]>summary::before{content:"▾ ";}
+.mpb{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.mpb h3{margin:0;font-family:Cinzel,Georgia,serif;font-size:11px;letter-spacing:1.5px;color:#C9A44C;font-weight:700}
+.grp{display:grid;grid-template-columns:1fr auto auto;gap:4px 6px;align-items:center}
+.grp button{min-height:26px;padding:3px 6px;font-size:10px}
+.grp label{font-size:14px}
+.mpb select{font-family:'IM Fell English',Georgia,serif;font-size:14px;background:#2c4a3b;color:#EDE3CB;border:1px solid #47685a;border-radius:4px;padding:2px 4px}
+.mpb button{min-height:32px;padding:6px 8px;font-size:10.5px;letter-spacing:.5px;background:#2c4a3b;color:#D9D2BF}
+.mpb button:hover{background:#365846}
+.mpb button[aria-pressed=true]{background:#C9A44C;color:#1F3B2D}
+.presets{display:flex;flex-wrap:wrap;gap:4px}
+.presets button{flex:1 1 30%}
+.mpb input[type=range]{width:100%;accent-color:#C9A44C}
+.readout{font-size:13px;color:#B9C4B4;line-height:1.35;margin:0;padding-left:16px}
+.readout li.cur{color:#EEDFB0}
+.note{font-size:12.5px;line-height:1.3;color:#B9C4B4}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.show{display:flex}
+.sheet{background:var(--paper);color:#2c241c;max-width:680px;width:100%;max-height:94vh;overflow:auto;border-radius:6px;padding:26px 30px;box-shadow:0 20px 60px #000a;position:relative}
+.sheet h2{font-style:italic;font-weight:400;font-size:30px;margin:0 0 10px;color:var(--green)}
+.hand{font-family:'Petit Formal Script',cursive;font-size:19px;line-height:1.75;color:#1d1710}
+.sheet .close{position:absolute;right:12px;top:12px}
+.sheet svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.cipher{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:34px;letter-spacing:12px;text-align:center;margin:10px 0}
+@media (max-width:900px){body{overflow:auto}.app{flex-direction:column;height:auto}.view{height:70vh;flex:none}.panel{width:100%}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="app">
+<div class="view" id="view">
+ <canvas id="c" tabindex="0" aria-label="The book in 3D. Drag a part of the book to operate it; drag elsewhere to turn the view. Keyboard: Enter opens the cover, arrow keys slide tiles or turn the dial, D pulls DRAW, 1 to 5 then up and down roll a reel, C swings the cap, K uses the keyhole, [ and ] move the slider, P presses it, T takes what is in an open compartment."></canvas>
+ <div id="tip" role="status"></div>
+ <div id="loading">Unwrapping the parcel…</div>
+ <div class="keys" id="keys">Drag a part of the book to work it. Drag the desk to turn the view, right-drag to pan, wheel to zoom.<br>Keys (click the view first): Enter opens · arrows slide tiles / turn the dial · D pulls DRAW · 1–5 then ↑↓ roll a reel · C cap · K key · [ ] slider · P press · T take</div>
+</div>
+
+<aside class="panel">
+ <div><div class="eyebrow">LOCKED CHAPTERS · VOLUME I</div><h1>The Missing Professor</h1></div>
+ <div id="status" aria-live="polite"></div>
+ <div class="row"><span class="eyebrow">TIME</span> <span id="time">0:00</span></div>
+ <div><div class="eyebrow" style="margin-bottom:6px">YOU ARE HOLDING</div><div id="inv" class="row"></div></div>
+ <div class="row"><button id="btnLeaf" disabled>Turn the map leaf</button></div>
+ <div><div class="row"><button id="btnHint" class="ghost">Hint</button><span class="small" id="hintCount"></span></div><div id="hintText"></div></div>
+ <details class="mp" id="mech" open><summary>Mechanism</summary><div class="mpb">
+  <div><h3>FLY TO</h3><div class="presets" id="presets"></div></div>
+  <div class="row"><button id="btnBody" aria-pressed="false">See-through body</button><button id="btnAll">Show all</button></div>
+  <div><h3>GROUPS</h3><div class="grp" id="groups"></div><div class="note" id="hidNote" style="margin-top:6px"></div></div>
+  <div><h3>SECTION CUT</h3>
+   <div class="row"><label><input type="checkbox" id="secOn"> Cut</label>
+    <select id="secAxis" aria-label="Cut across"><option value="x">across X (spine → fore edge)</option><option value="y" selected>across Y (tail → head)</option><option value="z">across Z (height)</option></select>
+    <label><input type="checkbox" id="secFlip"> flip</label></div>
+   <input type="range" id="secPos" min="0" max="1000" value="500" aria-label="Cut position"><div class="note" id="secNote"></div></div>
+  <div><h3>EXPLODE</h3><input type="range" id="explode" min="0" max="1000" value="0" aria-label="Explode the groups"></div>
+  <div><h3>THE LOCKS RIGHT NOW</h3><ul class="readout" id="readout"></ul></div>
+  <div class="note">Hover a part to see its name and material. Puzzle 3 has no hidden mechanism: the cipher disc in your list is the tool.</div>
+ </div></details>
+ <div class="row"><button id="btnSound" class="ghost" aria-pressed="true">Sound: on</button><button id="btnReset" class="ghost">Reset the book</button></div>
+ <p class="small" style="margin:0">A simulation of the design, not the finished object. The parts are the CAD model; every lock follows its planned mechanism, so wrong moves fail the way they would in the real book.</p>
+</aside>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet"><button class="close ghost" id="mClose">Close</button><div id="mBody"></div></div></div>
+
+<!-- artwork painted onto the model (rendered to canvases at load; text is drawn separately with the page fonts) -->
+<div id="art" hidden aria-hidden="true">
+<svg id="artMap" viewBox="0 0 126 126">
+ <rect width="126" height="126" fill="#EDE3CB"/>
+ <path d="M0 30 C14 26 22 34 34 28 C44 23 48 14 58 0" fill="none" stroke="#9fb2b0" stroke-width="2.2"/>
+ <path d="M0 52 C20 56 30 48 48 52" fill="none" stroke="#b9a47e" stroke-width="1.2"/>
+ <path d="M126 80 C112 78 106 86 100 96" fill="none" stroke="#b9a47e" stroke-width="1.2"/>
+ <g fill="#9a9a72" opacity=".8"><circle cx="20" cy="10" r="2.2"/><circle cx="25" cy="13" r="2"/><circle cx="17" cy="15" r="1.8"/><circle cx="112" cy="44" r="2.2"/><circle cx="117" cy="49" r="2"/><circle cx="109" cy="50" r="1.8"/><circle cx="66" cy="92" r="2"/><circle cx="71" cy="95" r="1.8"/></g>
+ <g transform="translate(63,63)"><circle r="11" fill="none" stroke="#3a2f25" stroke-width=".5"/><path d="M0 -10 L2 -2 L10 0 L2 2 L0 10 L-2 2 L-10 0 L-2 -2 Z" fill="#3a2f25"/><path d="M0 -10 L2 -2 L0 0 Z M10 0 L2 2 L0 0 Z M0 10 L-2 2 L0 0 Z M-10 0 L-2 -2 L0 0 Z" fill="#EDE3CB"/><text y="-13" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="5" fill="#3a2f25">N</text></g>
+ <polyline points="12,88 92,8 92,106 30,106" fill="none" stroke="#8C2B24" stroke-width="1.2" stroke-dasharray="3 2"/>
+ <path d="M54.5 45.5 L51.6 51.2 L48.8 48.4 Z" fill="#8C2B24"/><path d="M92 60 L88.5 54 L95.5 54 Z" fill="#8C2B24"/><path d="M58 106 L64 102.5 L64 109.5 Z" fill="#8C2B24"/>
+ <g fill="#3a2f25"><rect x="8" y="85" width="8" height="7"/><path d="M8 85 L12 81 L16 85 Z"/><rect x="11.4" y="77" width="1.2" height="5"/><rect x="89" y="101" width="6" height="7"/><path d="M89 101 L92 97 L95 101 Z"/><path d="M24 108 A6 6 0 0 1 36 108 Z"/><rect x="22.5" y="108" width="15" height="3"/></g>
+ <circle cx="92" cy="8" r="3" fill="#EDE3CB" stroke="#3a2f25" stroke-width=".8"/>
+ <g font-family="'IM Fell English',serif" font-style="italic" font-size="4.4" fill="#3a2f25"><text x="12" y="99" text-anchor="middle">Chapel</text><text x="80" y="12" text-anchor="end">Old Well</text><text x="98" y="112">Bell Tower</text><text x="30" y="118" text-anchor="middle">Observatory</text></g>
+ <text x="44" y="124" font-family="'Petit Formal Script',cursive" font-size="4.2" fill="#8C2B24">my walk, 13 Nov.</text>
+</svg>
+<svg id="artLeafBack" viewBox="0 0 146.5 234">
+ <!-- x = 157 - X (0 at the leaf's fore edge, the left side when the leaf is open); the sheet is 142 wide, the last 4.5 is the hinge edge -->
+ <rect width="146.5" height="234" fill="#C7AE86"/>
+ <g transform="translate(-6,-5)">
+ <rect x="16" y="16" width="122" height="136" fill="#EFE6D0" stroke="#221C16" stroke-width=".5"/>
+ <g fill="none" stroke="#2b2118" stroke-linecap="round">
+ <circle cx="77" cy="60" r="24" stroke-width="0.7"></circle>
+ <circle cx="77" cy="60" r="20.5" stroke-width="0.35"></circle>
+ <line x1="77" y1="36" x2="77" y2="40.5" stroke-width="0.6"></line>
+ <line x1="86.18" y1="37.83" x2="85.5" y2="39.49" stroke-width="0.4"></line>
+ <line x1="93.97" y1="43.03" x2="91.85" y2="45.15" stroke-width="0.4"></line>
+ <line x1="99.17" y1="50.82" x2="97.51" y2="51.5" stroke-width="0.4"></line>
+ <line x1="101" y1="60" x2="96.5" y2="60" stroke-width="0.6"></line>
+ <line x1="99.17" y1="69.18" x2="97.51" y2="68.5" stroke-width="0.4"></line>
+ <line x1="93.97" y1="76.97" x2="91.85" y2="74.85" stroke-width="0.4"></line>
+ <line x1="86.18" y1="82.17" x2="85.5" y2="80.51" stroke-width="0.4"></line>
+ <line x1="77" y1="84" x2="77" y2="79.5" stroke-width="0.6"></line>
+ <line x1="67.82" y1="82.17" x2="68.5" y2="80.51" stroke-width="0.4"></line>
+ <line x1="60.03" y1="76.97" x2="62.15" y2="74.85" stroke-width="0.4"></line>
+ <line x1="54.83" y1="69.18" x2="56.49" y2="68.5" stroke-width="0.4"></line>
+ <line x1="53" y1="60" x2="57.5" y2="60" stroke-width="0.6"></line>
+ <line x1="54.83" y1="50.82" x2="56.49" y2="51.5" stroke-width="0.4"></line>
+ <line x1="60.03" y1="43.03" x2="62.15" y2="45.15" stroke-width="0.4"></line>
+ <line x1="67.82" y1="37.83" x2="68.5" y2="39.49" stroke-width="0.4"></line>
+ <circle cx="77" cy="60" r="3.2" stroke-width="0.5"></circle>
+ </g>
+ <path d="M77 45 L74.6 57.6 L79.4 57.6 Z M92 60 L79.4 57.6 L79.4 62.4 Z M77 75 L79.4 62.4 L74.6 62.4 Z M62 60 L74.6 62.4 L74.6 57.6 Z" fill="none" stroke="#2b2118" stroke-width="0.45"></path>
+ <path d="M37.92 114.46 A9 9 0 1 1 46.79 112.89" fill="none" stroke="#2b2118" stroke-width="0.7" stroke-linecap="round"></path>
+ <path d="M45.59 113.9 L46.62 111.08 L48.55 113.37 Z" fill="#2b2118"></path>
+ <circle cx="41" cy="106" r="1.1" fill="#2b2118"></circle>
+ <line x1="30" y1="138" x2="52" y2="138" stroke="#2b2118" stroke-width="0.4" stroke-dasharray="1 1"></line>
+ <path d="M80.08 114.46 A9 9 0 1 0 71.21 112.89" fill="none" stroke="#2b2118" stroke-width="0.7" stroke-linecap="round"></path>
+ <path d="M72.41 113.9 L69.45 113.37 L71.38 111.08 Z" fill="#2b2118"></path>
+ <circle cx="77" cy="106" r="1.1" fill="#2b2118"></circle>
+ <line x1="66" y1="138" x2="88" y2="138" stroke="#2b2118" stroke-width="0.4" stroke-dasharray="1 1"></line>
+ <path d="M109.92 114.46 A9 9 0 1 1 118.79 112.89" fill="none" stroke="#2b2118" stroke-width="0.7" stroke-linecap="round"></path>
+ <path d="M117.59 113.9 L118.62 111.08 L120.55 113.37 Z" fill="#2b2118"></path>
+ <circle cx="113" cy="106" r="1.1" fill="#2b2118"></circle>
+ <line x1="102" y1="138" x2="124" y2="138" stroke="#2b2118" stroke-width="0.4" stroke-dasharray="1 1"></line>
+ </g>
+ <text x="71" y="22" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.6" fill="#2b2118">To work the dial —</text>
+ <text x="71" y="28" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="4.5" fill="#2b2118">N</text>
+ <text x="35" y="118" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.4" fill="#2b2118">right,</text>
+ <text x="35" y="124.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.4" fill="#2b2118">three turns</text>
+ <text x="71" y="118" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.4" fill="#2b2118">left,</text>
+ <text x="71" y="124.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.4" fill="#2b2118">once past</text>
+ <text x="107" y="118" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.4" fill="#2b2118">right,</text>
+ <text x="107" y="124.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.4" fill="#2b2118">to the last</text>
+ <text x="35" y="88.5" text-anchor="middle" font-family="'IM Fell English', serif" font-style="italic" font-size="4.6" fill="#2b2118">i.</text>
+ <text x="71" y="88.5" text-anchor="middle" font-family="'IM Fell English', serif" font-style="italic" font-size="4.6" fill="#2b2118">ii.</text>
+ <text x="107" y="88.5" text-anchor="middle" font-family="'IM Fell English', serif" font-style="italic" font-size="4.6" fill="#2b2118">iii.</text>
+ <!-- Harrow's note, laid out round the latch window. The window is a real hole through the leaf's back
+      (X 72..97, Y 27.5..62.55 in the model = x 60..85, y 174.45..209.5 here, where x runs from the fore edge). -->
+ <text x="12" y="157" text-anchor="start" font-family="'Petit Formal Script', cursive" font-size="6.2" fill="#1d1710">My dial keeps the bearings of my</text>
+ <text x="12" y="167.5" text-anchor="start" font-family="'Petit Formal Script', cursive" font-size="6.2" fill="#1d1710">last walk to the Observatory.</text>
+ <rect x="58" y="172.5" width="29" height="39" fill="none" stroke="#2b2118" stroke-width="0.5"/>
+ <rect x="59" y="173.5" width="27" height="37" fill="none" stroke="#2b2118" stroke-width="0.2"/>
+ <text x="30" y="177.5" font-family="'IM Fell English', serif" font-style="italic" font-size="4.6" fill="#2b2118" text-anchor="middle">i.</text>
+ <text x="30" y="186.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="6.2" fill="#1d1710">Three turns</text>
+ <text x="30" y="196.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="6.2" fill="#1d1710">right to</text>
+ <text x="30" y="206.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="6.2" fill="#1d1710">the first.</text>
+ <text x="113" y="177.5" font-family="'IM Fell English', serif" font-style="italic" font-size="4.6" fill="#2b2118" text-anchor="middle">ii.</text>
+ <text x="113" y="186.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="6.2" fill="#1d1710">Left, once</text>
+ <text x="113" y="196.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="6.2" fill="#1d1710">past it, to</text>
+ <text x="113" y="206.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="6.2" fill="#1d1710">the second.</text>
+ <text x="72.5" y="218" font-family="'IM Fell English', serif" font-style="italic" font-size="4.6" fill="#2b2118" text-anchor="middle">iii.</text>
+ <text x="72.5" y="227.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="6.2" fill="#1d1710">Right to the last.</text>
+</svg>
+<svg id="artCoverBack" viewBox="0 0 160 240">
+ <defs><filter id="marb" x="0" y="0" width="1" height="1"><feTurbulence type="turbulence" baseFrequency="0.035 0.09" numOctaves="3" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+ <rect width="160" height="240" fill="#1F3B2D"/><rect x="3" y="3" width="154" height="234" fill="#2A4A3A"/>
+ <g filter="url(#marb)"><rect x="-20" y="14" width="200" height="9" fill="#C7AE86"/><rect x="-20" y="38" width="200" height="5" fill="#8C2B24"/><rect x="-20" y="60" width="200" height="11" fill="#7B5A33"/><rect x="-20" y="86" width="200" height="6" fill="#E9DFC6"/><rect x="-20" y="108" width="200" height="10" fill="#C7AE86"/><rect x="-20" y="132" width="200" height="5" fill="#8C2B24"/><rect x="-20" y="154" width="200" height="12" fill="#7B5A33"/><rect x="-20" y="182" width="200" height="6" fill="#E9DFC6"/><rect x="-20" y="204" width="200" height="10" fill="#C7AE86"/></g>
+ <rect x="40" y="24" width="80" height="54" fill="#EFE6D0" stroke="#221C16" stroke-width=".6"/><rect x="43" y="27" width="74" height="48" fill="none" stroke="#221C16" stroke-width=".3"/>
+ <text x="80" y="38" text-anchor="middle" font-family="Cinzel,serif" font-size="4" letter-spacing=".6" fill="#221C16">EX LIBRIS</text>
+ <text x="80" y="50" text-anchor="middle" font-family="'IM Fell English',serif" font-style="italic" font-size="7.5" fill="#221C16">Wrenfield College</text>
+ <text x="80" y="59" text-anchor="middle" font-family="'IM Fell English',serif" font-size="5" fill="#221C16">Observatory Library</text>
+ <text x="80" y="69" text-anchor="middle" font-family="'Petit Formal Script',cursive" font-size="4" fill="#3a2f25">E. Harrow, 1899</text>
+ <g id="pocketJournal"><rect x="34" y="112" width="92" height="104" fill="#1F3B2D" stroke="#C9A44C" stroke-width=".8"/><rect x="38" y="116" width="84" height="96" fill="none" stroke="#C9A44C" stroke-width=".4"/>
+  <text x="80" y="132" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="6" fill="#C9A44C">FIELD JOURNAL</text>
+  <text x="80" y="142" text-anchor="middle" font-family="'IM Fell English',serif" font-style="italic" font-size="5.5" fill="#C9A44C">E. Harrow</text></g>
+ <path d="M20 150 L140 150 L140 228 L20 228 Z" fill="#E9DFC6" stroke="#b9ab8a" stroke-width=".5"/>
+ <path d="M20 150 L80 168 L140 150" fill="none" stroke="#b9ab8a" stroke-width=".6"/>
+ <g id="pocketLabel"><text x="80" y="200" text-anchor="middle" font-family="'IM Fell English',serif" font-style="italic" font-size="6" fill="#5c5246">Begin with my journal.</text></g>
+</svg>
+<svg id="artDial" viewBox="-32 -32 64 64">
+ <defs><radialGradient id="dzr" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#A27C4A"/><stop offset="1" stop-color="#5E4224"/></radialGradient></defs>
+ <circle r="32" fill="url(#dzr)"/>
+ <g transform="scale(1.0667)">
+  <g fill="#E9D7A4" opacity=".9"><path d="M0 26 L4 4 L0 0 L-4 4 Z"/><path d="M-26 0 L-4 -4 L0 0 L-4 4 Z"/><path d="M26 0 L4 -4 L0 0 L4 4 Z"/><path d="M16 -16 L3 -1 L1 -3 Z"/><path d="M-16 -16 L-1 -3 L-3 -1 Z"/><path d="M16 16 L1 3 L3 1 Z"/><path d="M-16 16 L-3 1 L-1 3 Z"/></g>
+  <g><circle cx="7.85" cy="-18.94" r="5.2" fill="#3d2a14" opacity=".5"/><circle cx="18.94" cy="7.85" r="5.2" fill="#3d2a14" opacity=".5"/><circle cx="-7.85" cy="18.94" r="5.2" fill="#3d2a14" opacity=".5"/><circle cx="-18.94" cy="-7.85" r="5.2" fill="#3d2a14" opacity=".5"/><g fill="none" stroke="#D9B983" stroke-width=".35" opacity=".7"><circle cx="7.85" cy="-18.94" r="5.2"/><circle cx="18.94" cy="7.85" r="5.2"/><circle cx="-7.85" cy="18.94" r="5.2"/><circle cx="-18.94" cy="-7.85" r="5.2"/></g></g>
+  <path d="M0 -31 L5 -4 L0 0 L-5 -4 Z" fill="#C9A44C" stroke="#2E2318" stroke-width=".4"/>
+  <path d="M0 -32.5 L3 -27 L-3 -27 Z" fill="#8C2B24"/>
+ </g>
+</svg>
+<svg id="artCap" viewBox="-6.5 -6.5 13 13">
+ <defs><radialGradient id="gcap" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#EBD28A"/><stop offset="1" stop-color="#A8832F"/></radialGradient></defs>
+ <circle r="6.5" fill="url(#gcap)"/><path d="M0 -4.8 L1.2 -1.2 L4.8 0 L1.2 1.2 L0 4.8 L-1.2 1.2 L-4.8 0 L-1.2 -1.2 Z" fill="#7B5A33"/>
+</svg>
+<div id="artCover"><svg width="400" height="600" viewBox="0 0 160 240" role="img" aria-label="Front cover, variant A: double gold border with orbit corners, series line with keyhole, italic title, Leo emblem with radiating meteors over the observatory dome, volume line, blind-stamped stars"><defs><linearGradient id="GF" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="160" y2="240"><stop offset="0" stop-color="#E6C878"></stop><stop offset="0.5" stop-color="#C9A44C"></stop><stop offset="1" stop-color="#A8832F"></stop></linearGradient><pattern id="WGF" width="1.0" height="1.0" patternUnits="userSpaceOnUse"><path d="M0 0.25 H0.5 M0.5 0.75 H1.0" stroke="#28493B" stroke-width="0.22"></path><path d="M0.25 0.5 V1.0 M0.75 0 V0.5" stroke="#1A3327" stroke-width="0.22"></path></pattern></defs><rect width="160" height="240" fill="#1F3B2D"></rect><rect width="160" height="240" fill="url(#WGF)" opacity="0.7"></rect><rect x="7" y="7" width="146" height="226" rx="0" fill="none" stroke="url(#GF)" stroke-width="1.0"></rect><rect x="10" y="10" width="140" height="220" rx="0" fill="none" stroke="url(#GF)" stroke-width="0.8"></rect><path d="M19.00,10.00 L18.95,10.94 L18.80,11.87 L18.56,12.78 L18.22,13.66 L17.79,14.50 L17.28,15.29 L16.69,16.02 L16.02,16.69 L15.29,17.28 L14.50,17.79 L13.66,18.22 L12.78,18.56 L11.87,18.80 L10.94,18.95 L10.00,19.00" fill="none" stroke="url(#GF)" stroke-width="0.8"></path><circle cx="16.36" cy="16.36" r="1.3" fill="url(#GF)"></circle><path d="M150.00,19.00 L149.06,18.95 L148.13,18.80 L147.22,18.56 L146.34,18.22 L145.50,17.79 L144.71,17.28 L143.98,16.69 L143.31,16.02 L142.72,15.29 L142.21,14.50 L141.78,13.66 L141.44,12.78 L141.20,11.87 L141.05,10.94 L141.00,10.00" fill="none" stroke="url(#GF)" stroke-width="0.8"></path><circle cx="143.64" cy="16.36" r="1.3" fill="url(#GF)"></circle><path d="M141.00,230.00 L141.05,229.06 L141.20,228.13 L141.44,227.22 L141.78,226.34 L142.21,225.50 L142.72,224.71 L143.31,223.98 L143.98,223.31 L144.71,222.72 L145.50,222.21 L146.34,221.78 L147.22,221.44 L148.13,221.20 L149.06,221.05 L150.00,221.00" fill="none" stroke="url(#GF)" stroke-width="0.8"></path><circle cx="143.64" cy="223.64" r="1.3" fill="url(#GF)"></circle><path d="M10.00,221.00 L10.94,221.05 L11.87,221.20 L12.78,221.44 L13.66,221.78 L14.50,222.21 L15.29,222.72 L16.02,223.31 L16.69,223.98 L17.28,224.71 L17.79,225.50 L18.22,226.34 L18.56,227.22 L18.80,228.13 L18.95,229.06 L19.00,230.00" fill="none" stroke="url(#GF)" stroke-width="0.8"></path><circle cx="16.36" cy="223.64" r="1.3" fill="url(#GF)"></circle><text x="80" y="30" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="6.5" letter-spacing="1.2" fill="url(#GF)">LOCKED CHAPTERS</text><g stroke="url(#GF)" stroke-width="0.8"><line x1="50" y1="38" x2="74" y2="38"></line><line x1="86" y1="38" x2="110" y2="38"></line></g><circle cx="80" cy="36.6" r="1.9" fill="url(#GF)"></circle><path d="M78.6 37.4 L81.4 37.4 L82.2 41.4 L77.8 41.4 Z" fill="url(#GF)"></path><text x="80" y="66" text-anchor="middle" font-family="'IM Fell English', serif" font-style="italic" font-size="21" letter-spacing="0" fill="url(#GF)">The Missing</text><text x="80" y="89" text-anchor="middle" font-family="'IM Fell English', serif" font-style="italic" font-size="21" letter-spacing="0" fill="url(#GF)">Professor</text><circle cx="80" cy="150" r="34" fill="none" stroke="url(#GF)" stroke-width="1"></circle><circle cx="80" cy="150" r="31" fill="none" stroke="url(#GF)" stroke-width="0.8"></circle><line x1="69.54" y1="155.22" x2="70.36" y2="147.02" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><line x1="70.36" y1="147.02" x2="72.82" y2="140.46" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><line x1="72.82" y1="140.46" x2="70.36" y2="134.72" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><line x1="70.36" y1="134.72" x2="65.44" y2="133.08" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><line x1="65.44" y1="133.08" x2="62.16" y2="137.18" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><line x1="72.82" y1="140.46" x2="87.58" y2="143.74" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><line x1="87.58" y1="143.74" x2="97.42" y2="148.66" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><line x1="97.42" y1="148.66" x2="88.40" y2="151.94" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><line x1="88.40" y1="151.94" x2="69.54" y2="155.22" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><line x1="87.58" y1="143.74" x2="88.40" y2="151.94" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><path d="M69.54,152.02 L70.32,154.44 L72.74,155.22 L70.32,156.00 L69.54,158.42 L68.76,156.00 L66.34,155.22 L68.76,154.44 Z" fill="url(#GF)"></path><circle cx="70.36" cy="147.02" r="1.2" fill="url(#GF)"></circle><circle cx="72.82" cy="140.46" r="1.4" fill="url(#GF)"></circle><circle cx="70.36" cy="134.72" r="1.2" fill="url(#GF)"></circle><circle cx="65.44" cy="133.08" r="1.2" fill="url(#GF)"></circle><circle cx="62.16" cy="137.18" r="1.2" fill="url(#GF)"></circle><circle cx="87.58" cy="143.74" r="1.2" fill="url(#GF)"></circle><circle cx="97.42" cy="148.66" r="1.4" fill="url(#GF)"></circle><circle cx="88.40" cy="151.94" r="1.2" fill="url(#GF)"></circle><path d="M74 172 A6 6 0 0 1 86 172 Z" fill="url(#GF)"></path><rect x="72.5" y="172" width="15" height="3" fill="url(#GF)"></rect><line x1="81.6" y1="166.8" x2="80.6" y2="171.4" stroke="#1F3B2D" stroke-width="1.2"></line><line x1="61" y1="172" x2="99" y2="172" stroke="url(#GF)" stroke-width="0.8"></line><line x1="72.87" y1="128.04" x2="73.31" y2="123.06" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><circle cx="73.31" cy="123.06" r="1.1" fill="url(#GF)"></circle><line x1="77.00" y1="129.34" x2="81.00" y2="122.41" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><circle cx="81.00" cy="122.41" r="1.1" fill="url(#GF)"></circle><line x1="80.19" y1="132.26" x2="91.66" y2="124.23" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><circle cx="91.66" cy="124.23" r="1.1" fill="url(#GF)"></circle><line x1="63.34" y1="143.00" x2="52.08" y2="149.50" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><circle cx="52.08" cy="149.50" r="1.1" fill="url(#GF)"></circle><text x="80" y="204" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="6.5" letter-spacing="2" fill="url(#GF)">VOLUME · I</text><circle cx="72" cy="213" r="1.0" fill="url(#GF)"></circle><circle cx="80" cy="213" r="1.2" fill="url(#GF)"></circle><circle cx="88" cy="213" r="1.0" fill="url(#GF)"></circle><circle cx="44.89" cy="129.47" r="0.70" fill="#13281E"></circle><circle cx="21.78" cy="15.82" r="0.70" fill="#13281E"></circle><circle cx="146.42" cy="113.64" r="0.70" fill="#13281E"></circle><circle cx="76.83" cy="149.76" r="0.70" fill="#13281E"></circle><circle cx="53.37" cy="19.64" r="0.70" fill="#13281E"></circle><circle cx="130.76" cy="165.82" r="0.70" fill="#13281E"></circle><circle cx="65.93" cy="184.39" r="0.70" fill="#13281E"></circle><circle cx="138.37" cy="201.08" r="1.12" fill="#13281E"></circle><circle cx="142.37" cy="106.34" r="0.70" fill="#13281E"></circle><circle cx="53.34" cy="121.55" r="0.70" fill="#13281E"></circle><circle cx="104.39" cy="211.79" r="0.70" fill="#13281E"></circle><circle cx="145.79" cy="156.65" r="0.70" fill="#13281E"></circle><circle cx="128.33" cy="219.43" r="0.70" fill="#13281E"></circle><circle cx="89.26" cy="165.76" r="0.70" fill="#13281E"></circle><circle cx="124.44" cy="135.74" r="0.70" fill="#13281E"></circle><circle cx="21.50" cy="195.74" r="0.70" fill="#13281E"></circle><circle cx="24.86" cy="184.33" r="0.70" fill="#13281E"></circle><circle cx="116.02" cy="199.77" r="1.12" fill="#13281E"></circle><circle cx="80.73" cy="226.68" r="0.70" fill="#13281E"></circle><circle cx="23.31" cy="141.35" r="1.12" fill="#13281E"></circle><circle cx="39.45" cy="100.30" r="0.70" fill="#13281E"></circle><circle cx="33.93" cy="22.08" r="0.70" fill="#13281E"></circle><circle cx="55.05" cy="218.15" r="0.70" fill="#13281E"></circle><circle cx="63.62" cy="111.53" r="0.70" fill="#13281E"></circle><circle cx="99.28" cy="140.47" r="0.70" fill="#13281E"></circle><circle cx="96.10" cy="214.29" r="0.70" fill="#13281E"></circle><circle cx="70.78" cy="167.15" r="0.70" fill="#13281E"></circle><circle cx="14.54" cy="101.86" r="0.70" fill="#13281E"></circle><circle cx="15.69" cy="144.78" r="0.70" fill="#13281E"></circle><circle cx="21.05" cy="147.25" r="0.70" fill="#13281E"></circle><circle cx="15.97" cy="25.96" r="0.70" fill="#13281E"></circle><circle cx="142.08" cy="66.74" r="0.70" fill="#13281E"></circle><circle cx="116.48" cy="18.76" r="0.70" fill="#13281E"></circle><circle cx="42.82" cy="185.01" r="0.70" fill="#13281E"></circle><circle cx="38.11" cy="106.14" r="0.70" fill="#13281E"></circle><circle cx="26.65" cy="81.90" r="0.70" fill="#13281E"></circle><circle cx="124.69" cy="106.82" r="0.70" fill="#13281E"></circle><circle cx="29.20" cy="126.34" r="0.70" fill="#13281E"></circle><circle cx="121.11" cy="192.43" r="0.70" fill="#13281E"></circle><circle cx="50.33" cy="185.75" r="0.70" fill="#13281E"></circle><circle cx="59.41" cy="102.22" r="0.70" fill="#13281E"></circle><circle cx="67.88" cy="210.01" r="0.70" fill="#13281E"></circle><circle cx="13.62" cy="214.86" r="0.70" fill="#13281E"></circle><circle cx="140.32" cy="211.46" r="0.70" fill="#13281E"></circle><circle cx="112.90" cy="192.05" r="0.70" fill="#13281E"></circle><circle cx="19.04" cy="206.37" r="0.70" fill="#13281E"></circle><circle cx="133.56" cy="136.47" r="1.12" fill="#13281E"></circle><circle cx="53.19" cy="154.86" r="0.70" fill="#13281E"></circle><circle cx="46.83" cy="197.40" r="0.70" fill="#13281E"></circle><circle cx="39.44" cy="127.41" r="0.70" fill="#13281E"></circle><circle cx="35.95" cy="182.42" r="0.70" fill="#13281E"></circle><circle cx="128.58" cy="23.69" r="0.70" fill="#13281E"></circle><circle cx="48.99" cy="125.83" r="0.70" fill="#13281E"></circle><circle cx="30.00" cy="39.67" r="1.12" fill="#13281E"></circle><circle cx="143.61" cy="195.85" r="1.12" fill="#13281E"></circle><circle cx="96.47" cy="105.36" r="0.70" fill="#13281E"></circle><circle cx="69.35" cy="161.54" r="0.70" fill="#13281E"></circle><circle cx="69.94" cy="104.13" r="0.70" fill="#13281E"></circle><circle cx="138.49" cy="93.09" r="0.70" fill="#13281E"></circle><circle cx="121.97" cy="154.73" r="0.70" fill="#13281E"></circle><circle cx="13.66" cy="43.71" r="0.70" fill="#13281E"></circle><circle cx="18.94" cy="32.64" r="1.12" fill="#13281E"></circle><circle cx="16.15" cy="193.09" r="1.12" fill="#13281E"></circle><circle cx="126.09" cy="157.14" r="0.70" fill="#13281E"></circle><circle cx="140.62" cy="136.92" r="0.70" fill="#13281E"></circle><circle cx="17.86" cy="177.23" r="0.70" fill="#13281E"></circle><circle cx="113.36" cy="213.00" r="1.12" fill="#13281E"></circle><circle cx="80.04" cy="221.23" r="0.70" fill="#13281E"></circle><circle cx="25.85" cy="173.11" r="0.70" fill="#13281E"></circle><circle cx="82.31" cy="107.81" r="0.70" fill="#13281E"></circle></svg></div>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const $=s=>document.querySelector(s), V3=THREE.Vector3, D2R=Math.PI/180;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+
+/* =====================================================================================
+   GAME: ported from design/demo/index.src.html. Same state, rules, wording and hints.
+   ===================================================================================== */
+const PTS=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+const RING="AEGILNORST", TARGET="REGIA", OUT="ABCDEFGHIJKLMNOPQRSTUVWXYZ", INNER="QXMRLBZVEKOWJGTAYDNSHCPFIU";
+const LOST=170, GATE={a:270,b:350,c:65}, TOL=11.5, REG_DEC=12;
+const MAG={6:1,7:1,8:1};                       // the three bottom-row tiles carry a magnet
+/* mapping from game state to model variables (fixed by the brief) */
+const TILE_PITCH=43, MM_PER_DEG=1.8, PLUNGER_BLIND=3;
+const LEAF_OVER="The map leaf lies over it. Open the leaf first.";
+let S, soundOn=true, actx=null, DRAWF=0, KEYF=0, REELV=[0,0,0,0,0];
+const LIVE={tile:null,draw:false,dial:false,reel:[0,0,0,0,0],reelOn:-1,cap:null,key:false};
+const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function snd(kind){ if(!soundOn) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();
+  const P={tick:[1800,.02,.05],slide:[240,.07,.08],thud:[90,.16,.25],clunk:[130,.3,.4],chime:[880,.9,.2]}[kind]||[600,.05,.1];
+  o.type=kind==="chime"?"sine":"triangle"; o.frequency.setValueAtTime(P[0],t); if(kind==="clunk"||kind==="thud") o.frequency.exponentialRampToValueAtTime(50,t+P[1]);
+  g.gain.setValueAtTime(P[2],t); g.gain.exponentialRampToValueAtTime(.001,t+P[1]); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+P[1]+.02);}catch(e){} }
+
+function scramble(){ let a=[0,1,2,3,4,5,6,7,8],g=0,prev=-1;
+  for(let i=0;i<140;i++){ const n=[g-3,g+3,g%3?g-1:-1,g%3<2?g+1:-1].filter(p=>p>=0&&p<9&&p!==prev); const p=n[Math.floor(Math.random()*n.length)]; a[g]=a[p];a[p]=0;prev=g;g=p; }
+  return (a[6]===6&&a[7]===7&&a[8]===8)?scramble():a; }
+function fresh(){ return {coverOpen:false,journalTaken:false,leafSolved:false,leafUnlocked:false,leafOpen:false,tiles:scramble(),dial:{a:0,b:60,c:-80},drawerOpen:false,drawerTaken:false,
+  reels:[8,9,1,4,4],barIn:false,doorOpen:false,drawerPulled:false,spinePulled:false,doorTaken:false,capOpen:false,keyIn:false,keyTurned:false,dec:0,pressDown:false,spineOpen:false,spineTaken:false,inv:[],hint:{},t0:null,tEnd:null,disc:9,page:0}; }
+function stage(){ return !S.coverOpen?0:!S.leafSolved?1:!S.drawerOpen?2:!S.doorOpen?3:!S.keyTurned?4:!S.spineOpen?5:6; }
+function say(m){ $("#status").textContent=m; }
+function give(id){ if(!S.inv.includes(id)){ S.inv.push(id); renderInv(); } }
+function gatesAligned(){ const n=x=>((x%360)+360)%360, off=(v,t)=>{ const d=Math.abs(n(v)-t); return Math.min(d,360-d); };
+  return [off(S.dial.a,GATE.a)<=TOL,off(S.dial.b,GATE.b)<=TOL,off(S.dial.c,GATE.c)<=TOL]; }
+function plugsUp(){ return [6,7,8].map(p=>S.tiles[p]===p); }
+function drawFree(){ return plugsUp().every(Boolean); }
+
+/* render: the side panel, then the model's variables */
+function render(){ renderPanel(); syncVars(); }
+function renderPanel(){
+  $("#btnLeaf").disabled=!S.leafOpen; $("#btnLeaf").textContent=S.leafOpen?"Turn back to the map":"Turn the map leaf (drag DRAW down)";
+  renderHint(); renderReadout(); if(READY) paintCoverBack(); }
+const ITEMS={journal:"Field journal",letter:"Sealed letter",chart:"Star chart",disc:"Cipher disc",key:"Brass key",note:"Note from the door",final:"Harrow’s last letter",medal:"Society medallion"};
+function renderInv(){ const box=$("#inv"); box.innerHTML=""; S.inv.forEach(id=>{ const b=document.createElement("button"); b.textContent=ITEMS[id]; b.onclick=()=>{ if(!b.dataset.dragged) show(id); }; if(id==="key") carryKey(b); box.appendChild(b); }); }
+const KEYSVG=`<svg viewBox="-10 -11 20 66" width="30" height="99"><g fill="#A27C4A" stroke="#2a1f13" stroke-width=".5"><path d="M0 -10 L2 -2.5 L9 0 L2 2.5 L0 10 L-2 2.5 L-9 0 L-2 -2.5 Z"/><circle r="4.5"/><rect x="-1.6" y="8" width="3.2" height="46"/><rect x="1.6" y="44" width="6" height="3"/><rect x="1.6" y="50" width="4.5" height="3"/></g></svg>`;
+function carryKey(b){ b.style.touchAction="none"; b.style.cursor="grab"; b.title="Drag the key to where it belongs"; let p0=null, ghost=null;
+  const drop=()=>{ if(ghost){ ghost.remove(); ghost=null; } p0=null; };
+  b.addEventListener("pointerdown",e=>{ p0=[e.clientX,e.clientY]; b.setPointerCapture(e.pointerId); });
+  b.addEventListener("pointermove",e=>{ if(!p0) return;
+    if(!ghost&&Math.hypot(e.clientX-p0[0],e.clientY-p0[1])>6){ ghost=document.createElement("div"); ghost.className="ghostKey"; ghost.innerHTML=KEYSVG; document.body.appendChild(ghost); }
+    if(ghost){ ghost.style.left=e.clientX+"px"; ghost.style.top=e.clientY+"px"; } });
+  b.addEventListener("pointerup",e=>{ if(!p0) return; const carried=!!ghost; drop(); if(!carried) return;
+    b.dataset.dragged="1"; setTimeout(()=>{ delete b.dataset.dragged; },80);
+    const t=document.elementFromPoint(e.clientX,e.clientY);
+    if(t===canvas) dropKey(e.clientX,e.clientY); else say("Nothing here takes the key."); });
+  b.addEventListener("pointercancel",drop); }
+const HINTS={0:["Open the book: click its cover."],
+ 1:["Take the field journal from the pocket inside the cover and read it. The brass DRAW tab only slides when the map’s bottom row is right.","The top-left corner of the map is the missing piece. The compass star belongs in the centre.","Bottom row, left to right: the Observatory, the dashed path with its arrow, the Bell Tower. Then drag DRAW down its slot."],
+ 2:["Read the note on the back of the map leaf. Her last walk is the red dashed line on the map.","Compare the arrow on each leg of the walk with the map’s compass star: three bearings, in walking order.","Turn right three full turns and stop at NE. Turn left, pass NE once, and stop at S. Turn right and stop at W."],
+ 3:["Look at everything from the drawer: the letter, the star chart and the cipher disc. The journal helps too.","The heart of the Lion is the star Regulus. Turn the disc until its inner A sits under the outer R.","The cipher AMLZI reads REGIA. Set the five reels to R, E, G, I, A."],
+ 4:["Read the note that came with the key.","The needle is the compass. Look closely at the gold cap in its centre.","Drag the gold cap aside, round the pin at its edge. Drag the brass key from your list onto the keyhole, then drag its bow round a quarter turn."],
+ 5:["The freed slider measures something shown on the star chart.","How high does Regulus sit on the chart’s scale?","Drag the slider to +12, then click it to press it in."],
+ 6:["You have solved the book."]};
+function renderHint(){ const st=stage(), lv=S.hint[st]||0, list=HINTS[st]; $("#hintText").textContent=lv?list.slice(0,lv).join(" "):"";
+  $("#hintCount").textContent=lv?`${Math.min(lv,list.length)} of ${list.length} shown`:""; $("#btnHint").disabled=lv>=list.length; }
+/* the 2D demo's mechanism-view captions, as live text */
+function renderReadout(){ const st=stage(), up=plugsUp(), n=up.filter(Boolean).length, al=gatesAligned().filter(Boolean).length;
+  const nr=S.reels.filter((k,i)=>RING[k]===TARGET[i]).length, down=S.pressDown||S.spineOpen;
+  const items=[
+   [st<=1,`1 Map: plugs lifted ${n} of 3`+(S.leafOpen?". The leaf is open.":S.leafUnlocked?". The hook is off its keeper.":n===3?". DRAW is free.":".")],
+   [st===2,`2 Compass: lined up under the lever ${al} of 3`+(S.drawerOpen?". The drawer catch is pulled.":".")],
+   [st===3,`4 Reels: notches lined up ${nr} of 5`+(S.doorOpen?". The bar has slid; the door is free.":S.barIn?". The bar is going through.":".")],
+   [st===4,"5 Key: "+(S.keyTurned?"Bolt withdrawn. The slider is free.":S.keyIn?"Key seated on the rotor. The bolt holds the slider.":S.capOpen?"Keyhole open. The bolt holds the slider.":"The cap covers the keyhole. The bolt holds the slider.")],
+   [st>=5,`6 Meridian: slider at ${S.dec>0?"+":S.dec<0?"−":""}${Math.abs(S.dec)}°. `+(!S.keyTurned?"Held by the bolt from puzzle 5.":S.spineOpen?"The pin went through and tipped the rock shaft.":down?"The pin drops into a shallow hole.":"It presses in at any click.")]];
+  $("#readout").innerHTML=""; items.forEach(([cur,t])=>{ const li=document.createElement("li"); li.textContent=t; if(cur) li.className="cur"; $("#readout").appendChild(li); }); }
+
+/* ---------- puzzle 1: sliding map + magnetic lock ---------- */
+function moveTile(id){ if(S.leafOpen||!S.coverOpen) return; const p=S.tiles.indexOf(id), g=S.tiles.indexOf(0);
+  const adj=(Math.abs(p-g)===3)||(Math.abs(p-g)===1&&Math.floor(p/3)===Math.floor(g/3));
+  if(!adj||S.leafUnlocked) return;
+  S.tiles[g]=id; S.tiles[p]=0; snd("slide"); render();
+  if(MAG[id]&&g===id){ setTimeout(()=>snd("tick"),130); say("That tile settles into its square with a faint click."); } }
+function pullDraw(){ if(S.leafUnlocked||!S.coverOpen) return; DRAWF=0;
+  if(!drawFree()){ snd("thud"); DRAWF=.3/hiOf("draw"); syncVars(); setTimeout(()=>{ if(!S.leafUnlocked){ DRAWF=0; syncVars(); } },160); say("The DRAW tab gives a hair’s width and stops. Something behind the bottom row of the map is blocking it."); return; }
+  S.leafUnlocked=true; S.leafSolved=true; snd("clunk"); render();
+  const whole=S.tiles.every((v,i)=>v===i);
+  say(whole?"The tab slides and a latch lets go. The map leaf swings open.":"The tab slides and a latch lets go. The leaf opens, though the map above the bottom row is still in pieces. You can turn back and finish it.");
+  setTimeout(()=>{ S.leafOpen=true; render(); },450); }
+
+/* ---------- puzzle 2: drive cam (a, fixed to the dial) + two floating wheels (b, c) ---------- */
+const m360=x=>((x%360)+360)%360;
+function wheelsAligned(b,c){ const off=(v,t)=>{ const d=Math.abs(m360(v)-t); return Math.min(d,360-d); }; return off(b,GATE.b)<=TOL&&off(c,GATE.c)<=TOL; }
+/* the release as the compass engineers specified it: with both wheel gates under the fence, the cam ramp lets the lever down from 246.5,
+   then the lever drags the slide (0 until 257.88, 5 at 270); 0 at every other dial angle */
+function leverAt(a,b,c){ const d=m360(a); if(!wheelsAligned(b,c)||d>270+1e-6) return 0; return clamp(1.5*(d-246.5),0,hiOf("lever")||11.4785); }
+function slideAt(a,b,c){ const d=m360(a); if(!wheelsAligned(b,c)||d>270+1e-6||d<246.5) return 0; const r=(15+d-270)*D2R; return clamp(2.2200-3.3958/Math.cos(r)+23.4954*Math.tan(r),0,hiOf("slide")||5); }
+function setA(v){ const d=S.dial, before=Math.round(d.a/22.5);
+  /* chassis stop: with the lever down the slide sits on its stop, so the dial cannot go clockwise past W */
+  if(v>d.a){ const next=d.a+m360(270-d.a), b2=Math.min(Math.max(d.b,next-LOST),next+LOST), c2=Math.min(Math.max(d.c,b2-LOST),b2+LOST); if(v>next&&wheelsAligned(b2,c2)) v=next; }
+  d.a=v; d.b=Math.min(Math.max(d.b,d.a-LOST),d.a+LOST); d.c=Math.min(Math.max(d.c,d.b-LOST),d.b+LOST);
+  if(Math.round(d.a/22.5)!==before) snd("tick");
+  /* the slide's hook clears the drawer's pin at about 2 mm */
+  if(!S.drawerOpen&&slideAt(d.a,d.b,d.c)>=2){ S.drawerOpen=true; snd("clunk"); say("Both gates line up, the lever drops into the cam’s notch, and the last click of the dial pulls the catch. A drawer springs out of the bottom edge of the pages."); } }
+function settle(){ setA(Math.round(S.dial.a/22.5)*22.5); render(); }
+function stepDial(n){ if(!S.leafOpen) return; setA(S.dial.a+n*22.5); settle(); }
+
+/* ---------- puzzle 4: reels ---------- */
+const REELS_HELD="The locking bar has gone through the reels and holds them. They turn again when the lock is reset.";
+function spin(i,d){ if(S.barIn){ say(REELS_HELD); return; } S.reels[i]=(S.reels[i]+d+10)%10; REELV[i]+=d; snd("tick"); render();
+  if(!S.barIn && S.reels.map(k=>RING[k]).join("")===TARGET){ S.barIn=true; render(); if(!READY) openDoor(); } }
+/* the door opens once the bar has swung the pawl about halfway (checked as the model moves) */
+function openDoor(){ if(S.doorOpen) return; S.doorOpen=true; snd("clunk"); say("The locking bar slides. A section of the page edge swings out on the right: a hidden compartment."); render(); }
+
+/* ---------- puzzle 5: cap, keyhole, key ---------- */
+function toggleCap(){ if(S.keyIn){ say("The key is in the way."); return; } S.capOpen=!S.capOpen; snd("slide"); render(); say(S.capOpen?"The gold cap pivots aside. Beneath it is a keyhole.":"The cap swings back over the keyhole."); }
+function insertKey(){ if(!S.capOpen||S.keyIn||!S.inv.includes("key")) return; S.keyIn=true; if(READY){ cur.key_lift=hiOf("key_lift"); } snd("slide"); say("The brass key slides down into the centre of the compass. Its bit meets the wards and seats. Now turn it."); render(); }
+function turnKey(){ if(!S.keyIn||S.keyTurned) return; KEYF=0; S.keyTurned=true; snd("clunk"); say("A quarter turn. Something withdraws inside, and the meridian slider is no longer rigid. It slides, and it can be pressed in."); render(); }
+function useKeyhole(){ if(!S.capOpen) return;
+  if(!S.inv.includes("key")){ say("A keyhole. You have nothing that fits it."); snd("thud"); return; }
+  if(!S.keyIn){ insertKey(); return; }
+  turnKey(); }
+function keyholeClick(){ if(!S.capOpen) return;
+  if(!S.inv.includes("key")){ say("A keyhole. You have nothing that fits it."); snd("thud"); }
+  else if(!S.keyIn) say("Bring the key to the keyhole: drag it here from your list.");
+  else if(!S.keyTurned) say("The key is seated. Twist it: drag its bow round a quarter turn."); }
+
+/* ---------- puzzle 6: meridian ---------- */
+function press(){ if(!S.keyTurned){ snd("thud"); say("The meridian slider is rigid. Something holds it from inside."); return; }
+  if(S.spineOpen) return;
+  if(S.dec===REG_DEC){ if(S.pressDown) return; S.pressDown=true; render(); if(!READY) openSpine(); }
+  else { S.pressDown=true; snd("tick"); say("The slider presses in with a soft click and springs back. Nothing happens here."); render(); setTimeout(()=>{ S.pressDown=false; render(); },380); } }
+/* the spine drawer pops once the pin has tipped the rock shaft past about 3.6 degrees (checked as the model moves) */
+function openSpine(){ if(S.spineOpen) return; S.spineOpen=true; S.tEnd=Date.now(); snd("clunk"); setTimeout(()=>snd("chime"),350); say("The slider presses in, and this time something gives beneath it. A spring pushes a drawer out of the head of the spine."); render(); }
+function checkThresholds(){ if(!READY) return;
+  if(S.barIn&&!S.doorOpen&&(VALS.door_pawl??0)>=(hiOf("door_pawl")||8.6)/2-1e-6) openDoor();
+  if(S.pressDown&&S.dec===REG_DEC&&!S.spineOpen&&(VALS.rock??0)>=3.6) openSpine(); }
+/* jump every animation to its end, letting thresholds fire (tests, and solveTo) */
+function settleAll(){ if(!READY) return; for(let i=0;i<4;i++){ snapVars(); applyPose(); checkThresholds(); } }
+function decRange(){ const d=DATA&&DATA.vars.slider; return d?[Math.ceil(d.lo/MM_PER_DEG),Math.floor(d.hi/MM_PER_DEG)]:[-20,30]; }
+function stepSlider(n){ if(!S.keyTurned||S.spineOpen){ if(!S.keyTurned){ snd("thud"); say("The meridian slider is rigid. Something holds it from inside."); } return; }
+  const [a,b]=decRange(); S.dec=clamp(S.dec+2*n,a,b); snd("tick"); render(); }
+
+/* ---------- compartments ---------- */
+function takeJournal(){ if(!S.coverOpen) return; if(!S.journalTaken){ S.journalTaken=true; give("journal"); render(); say("You take the field journal from its pocket. It stays in your list on the right."); } show("journal"); }
+function takeTail(){ if(!S.drawerOpen||S.drawerTaken) return; S.drawerTaken=true; S.drawerPulled=true; ["letter","chart","disc"].forEach(give); render(); say("You take a wax-sealed letter, a rolled star chart and a two-ring cipher disc. Open them from the list on the right."); }
+function takeDoor(){ if(!S.doorOpen||S.doorTaken) return; S.doorTaken=true; ["key","note"].forEach(give); render(); say("Inside: a brass key with a compass-star bow, and a folded note."); }
+function takeSpine(){ if(!S.spineOpen||S.spineTaken) return; S.spineTaken=true; S.spinePulled=true; ["final","medal"].forEach(give); render(); show("final"); }
+
+/* ---------- documents ---------- */
+function chartSVG(){ let g=""; for(let d=0;d<=30;d+=2){ const y=210-d*6, M=d%10===0; g+=`<line x1="${M?44:50}" y1="${y}" x2="388" y2="${y}" stroke="${M?"#b9ab8a":"#ddd2b6"}" stroke-width="${M?1:.6}"/>`+(M?`<text x="40" y="${y+3.5}" text-anchor="end" font-family="Cinzel,serif" font-size="10" fill="#5c5246">+${d}°</text>`:""); }
+  const st={Regulus:[150,138,4.6],Eta:[153.4,104,3],Algieba:[163.6,76.8,3.6],Adhafera:[153.4,53,2.6],Rasalas:[133,46.2,2.6],Epsilon:[119.4,63.2,3],Zosma:[224.8,90.4,3],Denebola:[265.6,110.8,3.6],Chertan:[228.2,124.4,2.6]};
+  const L=[["Regulus","Eta"],["Eta","Algieba"],["Algieba","Adhafera"],["Adhafera","Rasalas"],["Rasalas","Epsilon"],["Algieba","Zosma"],["Zosma","Denebola"],["Denebola","Chertan"],["Chertan","Regulus"],["Zosma","Chertan"]];
+  return `<svg viewBox="0 0 400 240" width="620" role="img" aria-label="Star chart of the constellation Leo on a declination scale from 0 to plus 30 degrees with lines every 2 degrees. The star Regulus is circled in red and sits on the first fine line above plus 10 degrees."><rect width="400" height="240" fill="#EFE6D0" stroke="#cdbf9f"/>${g}
+  ${L.map(([a,b])=>`<line x1="${st[a][0]}" y1="${st[a][1]}" x2="${st[b][0]}" y2="${st[b][1]}" stroke="#221C16" stroke-width="1.1"/>`).join("")}
+  ${Object.values(st).map(s=>`<circle cx="${s[0]}" cy="${s[1]}" r="${s[2]}" fill="#221C16"/>`).join("")}
+  <circle cx="150" cy="138" r="11" fill="none" stroke="#8C2B24" stroke-width="1.6"/>
+  <text x="66" y="160" font-family="'Petit Formal Script',cursive" font-size="9" fill="#8C2B24">Regulus</text>
+  <text x="330" y="40" text-anchor="middle" font-family="'IM Fell English',serif" font-style="italic" font-size="17" fill="#221C16">Leo</text>
+  <text x="216" y="232" text-anchor="middle" font-family="Cinzel,serif" font-size="8" letter-spacing="1" fill="#5c5246">DECLINATION · FINE LINES EVERY 2°</text></svg>`; }
+function discSVG(){ const step=360/26; let o="",n="";
+  for(let i=0;i<26;i++){ const a=i*step; o+=`<text transform="rotate(${a}) translate(0,-25)" text-anchor="middle" dominant-baseline="central" font-family="Cinzel,serif" font-weight="700" font-size="4.6" fill="#221C16">${OUT[i]}</text>`;
+    n+=`<text transform="rotate(${a}) translate(0,-17.8)" text-anchor="middle" dominant-baseline="central" font-family="'IM Fell English',serif" font-size="4.2" fill="#221C16">${INNER[i]}</text>`; }
+  return `<svg viewBox="-32 -32 64 64" width="440" role="img" aria-label="Cipher disc. Outer paper ring A to Z; inner ring a scrambled alphabet that turns."><circle r="30" fill="#6b4c2a"/><circle r="29.3" fill="none" stroke="#C9A44C" stroke-width=".5"/><circle r="25.1" fill="none" stroke="#E9DFC6" stroke-width="6.4"/><circle r="21.6" fill="#E9DFC6"/><circle r="21.75" fill="none" stroke="#6b4c2a" stroke-width=".5"/>${o}<g id="discIn" style="transition:transform .25s" transform="rotate(${S.disc*step})">${n}<circle r="13.6" fill="none" stroke="#b9ab8a" stroke-width=".3"/><path d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z" fill="#7B5A33"/></g><circle r="1.4" fill="#C9A44C"/></svg>`; }
+const PAGES=[
+ `<p class="hand">Field Journal of E. Harrow<br>Wrenfield Observatory, 1899</p><p class="hand">If this book has reached you, then I could not. Begin with my survey. I tore it so that Ashcombe’s men could not read it; mend it, and my instruments will answer you.</p>`,
+ `<p class="hand">13 November. Sky clear by ten. All Europe waits on the Leonids, and Lord Ashcombe has invited the newspapers up to my roof to watch his meteor storm.</p><p class="hand">I walked up from the Chapel as I always do: by the Old Well, down past the Bell Tower, and so to the Observatory.</p>`,
+ `<p class="hand">14 November, two o’clock. Seven meteors, where thousands were promised. The gentlemen of the press have gone home laughing.</p><p class="hand">They say the sky lied. The sky does not lie. I know why the storm did not come, and I have the proof.</p>`,
+ `<p class="hand">Regulus rose a little after one: Cor Leonis, the heart of the Lion, the little king. I have always set my instruments by him, and I trust him still.</p><p class="hand">Trust no one at Ashcombe Hall.</p>`];
+function show(id){ const b=$("#mBody"); let h="";
+  if(id==="journal") h=`<h2>Field journal</h2>${PAGES[S.page]}<div class="row" style="justify-content:space-between;margin-top:10px"><button id="pgPrev" ${S.page===0?"disabled":""}>Previous page</button><span class="small">Page ${S.page+1} of ${PAGES.length}</span><button id="pgNext" ${S.page===PAGES.length-1?"disabled":""}>Next page</button></div>`;
+  if(id==="letter") h=`<h2>The sealed letter</h2><p class="hand">To my Assistant. If you have come this far, you have the wheel and the chart. Set the A of my wheel beneath the initial of the Lion’s heart, and read outward from the letters below.</p><p class="cipher">AMLZI</p><p class="hand">Give that word to my reels. E. H.</p>`;
+  if(id==="chart") h=`<h2>Star chart</h2>${chartSVG()}`;
+  if(id==="disc") h=`<h2>Cipher disc</h2>${discSVG()}<div class="row" style="justify-content:center;margin-top:12px"><button id="dL">◀ Turn inner ring left</button><button id="dR">Turn inner ring right ▶</button></div><p class="small" style="text-align:center">Find a cipher letter on the inner ring; the letter outside it is its meaning. Arrow keys also turn the ring.</p>`;
+  if(id==="note") h=`<h2>The note from the door</h2><p class="hand" style="font-size:22px">Where the needle points, the lock is kept.</p>`;
+  if(id==="key") h=`<h2>Brass key</h2><p>A warded brass key, about 80 mm long. Its bow is shaped like a compass star. Drag it from your list to where it belongs.</p>`;
+  if(id==="final"){ const ms=(S.tEnd||Date.now())-(S.t0||Date.now()), m=Math.floor(ms/60000), s=Math.floor(ms/1000)%60;
+    h=`<h2>Harrow’s last letter</h2><p class="hand">My dear Assistant. You have done what the Fellows of Wrenfield could not. I am alive, and writing from an observatory a long way from Ashcombe’s reach.</p><p class="hand">The storm failed because Jupiter had pulled the meteor stream aside. Ashcombe meant to publish my proof as his own and to bury me with the blame. So I took the proof, and left you the trail.</p><p class="hand">Keep the medallion. It belongs to the Society of the Hidden Shelf, who hide one another’s work in books. They will find you. E. H.</p><p style="text-align:center;margin-top:14px"><b>Solved in ${m} min ${String(s).padStart(2,"0")} s.</b> The medallion is in your list.</p>`; }
+  if(id==="medal") h=`<h2>Society medallion</h2><svg viewBox="0 0 360 360" width="260" role="img" aria-label="Bronze medallion with a closed book, a keyhole and a star"><circle cx="180" cy="180" r="170" fill="#7B5A33"/><circle cx="180" cy="180" r="152" fill="none" stroke="#E6C878" stroke-width="6"/><rect x="116" y="150" width="128" height="136" rx="6" fill="none" stroke="#F1DFA8" stroke-width="10"/><line x1="116" y1="176" x2="244" y2="176" stroke="#F1DFA8" stroke-width="8"/><circle cx="180" cy="222" r="13" fill="#F1DFA8"/><path d="M171 230 L189 230 L194 262 L166 262 Z" fill="#F1DFA8"/><path d="M180 50 L190 90 L230 102 L190 114 L180 154 L170 114 L130 102 L170 90 Z" fill="#F1DFA8"/></svg><p style="text-align:center">One of six. Its back shows a single filled sixth of a hexagon.</p>`;
+  b.innerHTML=h; b.dataset.id=id; $("#modal").classList.add("show"); $("#mClose").focus();
+  if(id==="journal"){ $("#pgPrev").onclick=()=>{ S.page--; show("journal"); }; $("#pgNext").onclick=()=>{ S.page++; show("journal"); }; }
+  if(id==="disc"){ $("#dL").onclick=()=>turnDisc(-1); $("#dR").onclick=()=>turnDisc(1); } }
+function turnDisc(d){ S.disc+=d; snd("tick"); const g=$("#discIn"); if(g) g.setAttribute("transform",`rotate(${S.disc*360/26})`); }
+function hide(){ $("#modal").classList.remove("show"); }
+
+function openCover(){ if(S.coverOpen) return; S.coverOpen=true; S.t0=Date.now(); snd("slide"); render(); if(READY) autoFly=setTimeout(()=>{ autoFly=null; fly("book"); },1400);
+  say("Inside the cover: marbled paper, a college bookplate, and a pocket holding a field journal. Over the pages lies a locked leaf, a map cut into sliding tiles."); }
+function turnLeafBack(){ if(!S.leafOpen) return; S.leafOpen=false; S.leafUnlocked=false; snd("slide"); render(); say("You turn back to the map. The leaf clicks shut and DRAW springs home. Drag DRAW down to open it again."); }
+function reset(){ S=fresh(); REELV=S.reels.slice(); DRAWF=0; KEYF=0; Object.assign(LIVE,{tile:null,draw:false,dial:false,reel:[0,0,0,0,0],reelOn:-1,cap:null,key:false});
+  renderInv(); render(); snapVars(); hide(); $("#time").textContent="0:00"; if(READY) fly("book");
+  say("A parcel, weeks after Professor Harrow vanished. Inside: one of her bound journals, locked shut with her own instruments."); }
+/* scripted walkthrough for testing: plays the book forward through the game's own functions until stage n (1..6; 7 = the ending) */
+function solveTiles(){ const start=S.tiles.join(""), goal="012345678", prev=new Map([[start,null]]), q=[start]; let qi=0;
+  while(qi<q.length){ const c=q[qi++]; if(c===goal) break; const g=c.indexOf("0"); for(const p of [g-3,g+3,g%3?g-1:-1,g%3<2?g+1:-1]){ if(p<0||p>8) continue; const a=c.split(""); a[g]=a[p]; a[p]="0"; const n=a.join(""); if(!prev.has(n)){ prev.set(n,[c,+c[p]]); q.push(n); } } }
+  const moves=[]; for(let k=goal; prev.get(k); k=prev.get(k)[0]) moves.unshift(prev.get(k)[1]); moves.forEach(moveTile); return moves.length; }
+function solveTo(n){ const turn=deg=>{ const k=Math.round(deg/22.5); for(let i=0;i<Math.abs(k);i++) stepDial(Math.sign(k)); }, m=x=>((x%360)+360)%360;
+  if(n>=1&&!S.coverOpen) openCover();
+  if(n>=2&&!S.leafSolved){ takeJournal(); hide(); solveTiles(); pullDraw(); }
+  if(n>=2&&!S.leafOpen){ if(!S.leafUnlocked) pullDraw(); S.leafOpen=true; render(); }
+  if(n>=3&&!S.drawerOpen){ turn(3*360+m(45-S.dial.a)); turn(-(360+m(S.dial.a-180))); turn(m(270-S.dial.a)); }
+  if(n>=3) takeTail();
+  if(n>=4&&!S.barIn) for(let i=0;i<5;i++) while(RING[S.reels[i]]!==TARGET[i]) spin(i,1);
+  if(n>=4) settleAll();
+  if(n>=4) takeDoor();
+  if(n>=5){ if(!S.capOpen) toggleCap(); insertKey(); turnKey(); }
+  if(n>=6&&!S.spineOpen){ S.dec=REG_DEC; render(); press(); settleAll(); }
+  if(n>=7){ takeSpine(); }
+  return stage(); }
+function tick(){ if(S.t0){ const ms=(S.tEnd||Date.now())-S.t0; $("#time").textContent=Math.floor(ms/60000)+":"+String(Math.floor(ms/1000)%60).padStart(2,"0"); } }
+
+/* =====================================================================================
+   MODEL: data, variables and kinematic nodes. Everything below reads the exported data;
+   nothing knows a part's shape.
+   ===================================================================================== */
+let DATA=null, READY=false, NODES={}, VARS={}, RELS=[], cur={}, tgt={}, VALS={}, NM={};
+const PARTS=[], DECALS=[], PART_BY_ID={}, VAR_BOX={}, EXOFF={};
+let poseDirty=true, dirty=true;
+function hiOf(v){ const d=DATA&&DATA.vars[v]; return d?+d.hi:0; }
+function canSet(v){ const d=DATA&&DATA.vars[v]; return d&&!d.relation&&!VREL[v]; }
+/* how far a sprung compartment pops on release: the standard pose's value (the spring stroke); it goes to hi only when drawn out */
+function popOf(v,pose){ const p=DATA.poses&&DATA.poses[pose]; return p&&p[v]!=null?+p[v]:hiOf(v); }
+/* motion relations given by the CAD engineers; used only where book.json carries no relation of its own */
+const VREL={}, VREL_DEF={
+  lever:v=>leverAt(v.dial??0,v.wheel1??0,v.wheel2??0),
+  slide:v=>slideAt(v.dial??0,v.wheel1??0,v.wheel2??0),
+  door_pawl:v=>clamp(Math.asin(clamp((4.26993+0.517528*(v.reel_bar??0))/13.65471,-1,1))/D2R-19.0657,0,hiOf("door_pawl")||8.6),
+  rock:v=>S.dec===REG_DEC?clamp(((v.plunger??0)-2.8)*1.6752,0,hiOf("rock")||7.036):0};
+/* set a variable's target; now=true jumps there (live dragging) */
+function setT(v,x,now){ if(!canSet(v)) return; const d=DATA.vars[v]; x=clamp(x,d.lo??-1e12,d.hi??1e12);
+  if(tgt[v]!==x){ tgt[v]=x; poseDirty=true; } if((now||REDUCED||d.unit==="flag")&&cur[v]!==x){ cur[v]=x; poseDirty=true; } }
+function snapVars(){ for(const v in tgt) cur[v]=tgt[v]; poseDirty=true; }
+function syncVars(){ if(!READY) return; const H=hiOf;
+  setT("cover",S.coverOpen?H("cover"):0); setT("leaf",S.leafOpen?H("leaf"):0);
+  S.tiles.forEach((id,pos)=>{ if(!id) return; let dx=TILE_PITCH*((pos%3)-(id%3)), dy=-TILE_PITCH*(Math.floor(pos/3)-Math.floor(id/3)), now=false;
+    const L=LIVE.tile; if(L&&L.id===id&&L.dir){ dx+=L.dir[0]*L.d; dy+=L.dir[1]*L.d; now=true; }
+    setT(`tile${id}_dx`,dx,now); setT(`tile${id}_dy`,dy,now); });
+  plugsUp().forEach((u,k)=>setT(`plug${k}`,u?H(`plug${k}`):0));
+  setT("draw",(S.leafUnlocked?1:DRAWF)*H("draw"),LIVE.draw);
+  setT("dial",S.dial.a,LIVE.dial); setT("wheel1",S.dial.b,LIVE.dial); setT("wheel2",S.dial.c,LIVE.dial);
+  setT("tail_drawer",S.drawerOpen?(S.drawerPulled?H("tail_drawer"):popOf("tail_drawer","p2_open")):0);
+  for(let i=0;i<5;i++) setT(`reel${i}`,36*REELV[i]+LIVE.reel[i],LIVE.reelOn===i);
+  setT("reel_bar",S.barIn?H("reel_bar"):0); setT("door",S.doorOpen?H("door"):0);
+  setT("cap",LIVE.cap!=null?LIVE.cap:S.capOpen?H("cap"):0,LIVE.cap!=null);
+  setT("key_present",S.keyIn?1:0); setT("key_lift",0);
+  const kf=S.keyTurned?1:KEYF; setT("key_turn",kf*H("key_turn"),LIVE.key); setT("bolt",kf*H("bolt"),LIVE.key);
+  setT("slider",MM_PER_DEG*S.dec);
+  const down=S.pressDown||S.spineOpen; setT("plunger",!down?0:(S.spineOpen||S.dec===REG_DEC)?H("plunger"):Math.min(PLUNGER_BLIND,H("plunger")));
+  setT("spine_drawer",S.spineOpen?(S.spinePulled?H("spine_drawer"):popOf("spine_drawer","p6_open")):0);
+  setT("tail_taken",S.drawerTaken?1:0); setT("door_taken",S.doorTaken?1:0); setT("spine_taken",S.spineTaken?1:0); }
+/* smooth approach to the targets; big moves (cover, leaf, compartments) are slower */
+const RATE={cover:3.4,leaf:3.4,tail_drawer:3.2,door:3.2,spine_drawer:2.6,key_lift:4,dial:18,wheel1:18,wheel2:18,lever:8,slide:8};
+function stepVars(dt){ let moving=false; for(const v in tgt){ const a=cur[v]??0, b=tgt[v]; if(a===b) continue;
+    const k=RATE[v]||(v.startsWith("tile")?16:v.startsWith("reel")&&v!=="reel_bar"?18:10); let n=a+(b-a)*(1-Math.exp(-k*dt)); if(Math.abs(b-n)<.005) n=b; cur[v]=n; moving=true; }
+  return moving; }
+
+/* --- relation expressions: a tiny parser (no eval, so it runs under a strict content security policy) --- */
+const FN={sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,atan2:Math.atan2,sqrt:Math.sqrt,min:Math.min,max:Math.max,abs:Math.abs,
+  floor:Math.floor,ceil:Math.ceil,round:Math.round,exp:Math.exp,log:Math.log,sign:Math.sign,hypot:Math.hypot,radians:x=>x*D2R,degrees:x=>x/D2R,clamp:(x,a,b)=>clamp(x,a,b)};
+function compileExpr(src){ const toks=src.replace(/math\./g,"").match(/\d*\.?\d+(?:[eE][-+]?\d+)?|[A-Za-z_]\w*|\*\*|\S/g)||[]; let i=0;
+  const peek=()=>toks[i], eat=t=>{ if(toks[i]!==t) throw new Error(`expected ${t} in "${src}"`); i++; };
+  function expr(){ let f=term(); while(peek()==="+"||peek()==="-"){ const op=toks[i++], a=f, b=term(); f=op==="+"?e=>a(e)+b(e):e=>a(e)-b(e); } return f; }
+  function term(){ let f=unary(); while(peek()==="*"||peek()==="/"||peek()==="%"){ const op=toks[i++], a=f, b=unary(); f=op==="*"?e=>a(e)*b(e):op==="/"?e=>a(e)/b(e):e=>a(e)%b(e); } return f; }
+  function unary(){ if(peek()==="-"){ i++; const a=unary(); return e=>-a(e); } if(peek()==="+"){ i++; return unary(); } return power(); }
+  function power(){ const a=primary(); if(peek()==="**"||peek()==="^"){ i++; const b=unary(); return e=>Math.pow(a(e),b(e)); } return a; }
+  function primary(){ const t=toks[i++]; if(t==null) throw new Error(`unexpected end of "${src}"`);
+    if(t==="("){ const a=expr(); eat(")"); return a; }
+    if(/^[\d.]/.test(t)){ const v=parseFloat(t); return ()=>v; }
+    if(/^[A-Za-z_]/.test(t)){ if(peek()==="("){ i++; const args=[]; if(peek()!==")"){ args.push(expr()); while(peek()===","){ i++; args.push(expr()); } } eat(")"); const fn=FN[t]; if(!fn) throw new Error(`unknown function ${t}`); return e=>fn(...args.map(a=>a(e))); }
+      if(t==="pi") return ()=>Math.PI; if(t==="e") return ()=>Math.E; return e=>+(e[t]??0); }
+    throw new Error(`unexpected "${t}" in "${src}"`); }
+  const f=expr(); if(i<toks.length) throw new Error(`trailing "${toks[i]}" in "${src}"`); return f; }
+function evalVars(over){ const v={...cur,...(over||{})}; for(const k in VREL) v[k]=VREL[k](v); for(let pass=0;pass<Math.max(1,RELS.length);pass++) for(const [name,fn] of RELS){ try{ v[name]=fn(v); }catch(e){ v[name]=0; } } return v; }
+
+/* --- node transforms: own motion in the rest frame, then the parent's motion on top --- */
+function localMatrix(n,vals){ const m=new THREE.Matrix4(); const val=n.var?+(vals[n.var]??0):0; if(!val&&n.kind!=="stretch") return m;
+  const o=new V3(...(n.origin||[0,0,0])), a=new V3(...(n.axis||[0,0,1])).normalize(), s=n.scale??1;
+  if(n.kind==="revolute"){ m.makeTranslation(-o.x,-o.y,-o.z).premultiply(new THREE.Matrix4().makeRotationAxis(a,s*val*D2R)).premultiply(new THREE.Matrix4().makeTranslation(o.x,o.y,o.z)); }
+  else if(n.kind==="prismatic"){ m.makeTranslation(a.x*s*val,a.y*s*val,a.z*s*val); }
+  else if(n.kind==="stretch"){ const f=1+s*clamp(val,n.lo??-1e12,n.hi??1e12), k=f-1;
+    const S=new THREE.Matrix4().set(1+k*a.x*a.x,k*a.x*a.y,k*a.x*a.z,0, k*a.y*a.x,1+k*a.y*a.y,k*a.y*a.z,0, k*a.z*a.x,k*a.z*a.y,1+k*a.z*a.z,0, 0,0,0,1);
+    m.makeTranslation(-o.x,-o.y,-o.z).premultiply(S).premultiply(new THREE.Matrix4().makeTranslation(o.x,o.y,o.z)); }
+  return m; }
+function computeNodes(vals){ const M={}, busy={};
+  const get=id=>{ if(M[id]) return M[id]; const n=NODES[id]; if(!n||busy[id]) return new THREE.Matrix4(); busy[id]=1;
+    const m=localMatrix(n,vals); if(n.parent) m.premultiply(get(n.parent)); return (M[id]=m); };
+  for(const id in NODES) get(id); return M; }
+const ID4=new THREE.Matrix4();
+function exM(group){ return new THREE.Matrix4().makeTranslation(0,0,EXOFF[group]||0); }
+
+/* =====================================================================================
+   VIEW: three.js scene
+   ===================================================================================== */
+const canvas=$("#c"), view=$("#view");
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05; renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.localClippingEnabled=true;
+const scene=new THREE.Scene(); scene.background=new THREE.Color("#1b120b");
+const pmrem=new THREE.PMREMGenerator(renderer); scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+const camera=new THREE.PerspectiveCamera(32,1,2,8000); camera.position.set(0,430,330);
+/* the book: data is in mm with Z up; three.js has Y up. Head (+Y) away from the player, centred on the origin. */
+const root=new THREE.Group(); root.rotation.x=-Math.PI/2; root.position.set(-80,0,120); scene.add(root); root.updateMatrixWorld(true);
+const hemi=new THREE.HemisphereLight(0xfff1dc,0x3a2614,.55); scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff0d8,2.4); sun.position.set(-260,520,300); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-340,right:340,top:340,bottom:-340,near:50,far:1600}); sun.shadow.bias=-0.0004; sun.shadow.normalBias=.4; scene.add(sun);
+const fill=new THREE.DirectionalLight(0xd8e4ff,.5); fill.position.set(300,200,-200); scene.add(fill);
+/* the desk */
+function woodCanvas(){ const c=document.createElement("canvas"); c.width=1024; c.height=1024; const g=c.getContext("2d"); const cols=["#5a3d24","#553921","#5e4127","#523720"]; let x=0, i=0;
+  while(x<1024){ const w=80+((i*53)%60); g.fillStyle=cols[i%4]; g.fillRect(x,0,w,1024); g.fillStyle="#00000030"; g.fillRect(x+w-3,0,3,1024); x+=w; i++; }
+  for(let k=0;k<900;k++){ g.strokeStyle=`rgba(${k%2?40:90},${k%2?25:60},${k%2?12:30},.12)`; g.lineWidth=1+Math.random()*1.5; const xx=Math.random()*1024; g.beginPath(); g.moveTo(xx,0); g.bezierCurveTo(xx+8*Math.sin(k),300,xx-6,700,xx+4*Math.cos(k),1024); g.stroke(); }
+  return c; }
+const woodTex=new THREE.CanvasTexture(woodCanvas()); woodTex.colorSpace=THREE.SRGBColorSpace; woodTex.wrapS=woodTex.wrapT=THREE.RepeatWrapping; woodTex.repeat.set(2.2,1.6); woodTex.anisotropy=8;
+const desk=new THREE.Mesh(new THREE.PlaneGeometry(2400,1700),new THREE.MeshStandardMaterial({map:woodTex,roughness:.78,metalness:0,color:0xb59a80}));
+desk.rotation.x=-Math.PI/2; desk.position.y=-.05; desk.receiveShadow=true; scene.add(desk);
+
+/* my pointer handlers are registered BEFORE OrbitControls, so a drag on a control can stop the orbit */
+canvas.addEventListener("pointerdown",onDown); canvas.addEventListener("pointermove",onMove); canvas.addEventListener("pointerup",onUp); canvas.addEventListener("pointercancel",onCancel);
+canvas.addEventListener("pointerleave",()=>{ if(!drag) hideTip(); });
+const controls=new OrbitControls(camera,canvas); controls.enableDamping=true; controls.dampingFactor=.12; controls.maxPolarAngle=Math.PI*.49; controls.minDistance=40; controls.maxDistance=2200;
+controls.target.set(-20,20,0); controls.addEventListener("change",()=>{ dirty=true; });
+function resize(){ const w=view.clientWidth, h=view.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/Math.max(1,h); camera.updateProjectionMatrix(); dirty=true; }
+new ResizeObserver(resize).observe(view); resize();
+
+/* --- section plane, see-through, explode --- */
+const PLANE=new THREE.Plane(new V3(0,0,-1),0);
+const SEC={on:false,axis:"y",pos:.5,flip:false}, MODES={}, BODY={on:false};
+let EXPLODE=0, ALLBOX=null, GROUP_RANK={};
+function capify(mat,hex){ const c=new THREE.Color(hex), r=new THREE.Color(.72,.16,.12); c.lerp(r,.5); const cap=new V3(c.r,c.g,c.b);
+  mat.onBeforeCompile=sh=>{ sh.uniforms.capColor={value:cap}; sh.fragmentShader="uniform vec3 capColor;\n"+sh.fragmentShader.replace("#include <dithering_fragment>",
+    "#include <dithering_fragment>\n if(!gl_FrontFacing){ float h=step(.5,fract((gl_FragCoord.x-gl_FragCoord.y)/10.)); gl_FragColor=vec4(mix(capColor,capColor*.62,h),1.); }"); };
+  mat.customProgramCacheKey=()=>"capped"; return mat; }
+const STENCIL_MAT=new THREE.MeshBasicMaterial({side:THREE.DoubleSide,colorWrite:false,depthWrite:false,depthTest:false,stencilWrite:true,
+  stencilFunc:THREE.AlwaysStencilFunc,stencilFail:THREE.InvertStencilOp,stencilZFail:THREE.InvertStencilOp,stencilZPass:THREE.InvertStencilOp,clippingPlanes:[PLANE]});
+const CAP_GEOM=new THREE.PlaneGeometry(1,1);
+/* a cut face: uniform fill in a darker tone of the part's own colour, with a faint fine hatch */
+function capMat(hex){ const c=new THREE.Color(hex).multiplyScalar(.72);
+  const m=new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide,stencilWrite:true,stencilRef:0,stencilFunc:THREE.NotEqualStencilFunc,
+    stencilFail:THREE.ZeroStencilOp,stencilZFail:THREE.ZeroStencilOp,stencilZPass:THREE.ZeroStencilOp});
+  m.onBeforeCompile=sh=>{ sh.fragmentShader=sh.fragmentShader.replace("#include <dithering_fragment>","#include <dithering_fragment>\n { float h=step(.8,fract((gl_FragCoord.x+gl_FragCoord.y)/7.)); gl_FragColor.rgb*=1.-.16*h; }"); };
+  m.customProgramCacheKey=()=>"caphatch"; return m; }
+const _cc=new V3(), _cq=new THREE.Quaternion(), _cz=new V3(0,0,1);
+function updateCaps(){ if(!READY) return; const on=SEC.on; if(on){ root.updateMatrixWorld(true); _cq.setFromUnitVectors(_cz,PLANE.normal); }
+  for(const P of PARTS){ let act=false;
+    if(on&&P.mesh.visible&&P.op>=1){ const bs=P.mesh.geometry.boundingSphere; _cc.copy(bs.center).applyMatrix4(P.mesh.matrixWorld); const d=PLANE.distanceToPoint(_cc);
+      if(Math.abs(d)<bs.radius){ act=true; P.cap.position.copy(_cc).addScaledVector(PLANE.normal,-d); P.cap.quaternion.copy(_cq); const s=2.02*bs.radius; P.cap.scale.set(s,s,1); } }
+    P.stencil.visible=act; P.cap.visible=act; } }
+function matFor(p){ const metal=!!p.metal, role=p.role||"printed";
+  let metalness=.02, roughness=.72;
+  if(role==="hardware"||role==="spring"){ metalness=metal?.95:.6; roughness=.28; }
+  else if(metal){ metalness=.6; roughness=.4; }           // silk bronze / gold filament
+  else if(role==="paper"){ roughness=.92; }
+  else if(role==="object"){ roughness=.6; }
+  return capify(new THREE.MeshStandardMaterial({color:new THREE.Color(p.color||"#888888"),metalness,roughness,envMapIntensity:metal?1:.55}),p.color||"#888888"); }
+/* opacity of a part: hidden parts and hidden groups 0; a group set to see-through is translucent as a whole;
+   the see-through body toggle makes only the enclosure parts (the data's `body` flag) faint, every working part stays solid */
+function opOf(P){ if(P.hidden) return 0; const g=MODES[P.group]||"shown"; if(g==="hidden") return 0; if(g==="see") return .15; if(BODY.on&&P.body) return P.bodyOp; return 1; }
+function applyModes(){ for(const P of PARTS){ const op=opOf(P); P.op=op;
+    for(const m of P.mats){ const t=op<1; const side=THREE.FrontSide;
+      if(m.transparent!==t||m.side!==side||(!!m.clippingPlanes)!==SEC.on) m.needsUpdate=true;
+      m.transparent=t; m.opacity=t?op:1; m.depthWrite=!t; m.side=side; m.clippingPlanes=SEC.on?[PLANE]:null; m.clipShadows=true; }
+    P.mesh.castShadow=op===1; }
+  for(const D of DECALS){ const op=D.anchor?(D.anchor.op>=1?1:D.anchor.op>0?Math.min(1,D.anchor.op*1.6):0):1; D.mat.opacity=op; D.mat.clippingPlanes=SEC.on?[PLANE]:null; D.mat.needsUpdate=true; }
+  poseDirty=true; }
+function updatePlane(){ if(!ALLBOX) return; const ax=SEC.axis, i="xyz".indexOf(ax), lo=ALLBOX.min.getComponent(i), hi=ALLBOX.max.getComponent(i)+(ax==="z"?EXPLODE*26*(Object.keys(GROUP_RANK).length-1):0);
+  const v=lo+(hi-lo)*SEC.pos, p=new V3(); p.setComponent(i,v);
+  const keepBelow={x:true,y:false,z:true}[ax]!==SEC.flip;           // default: keep x<s, y>s, z<s so the cut faces the usual camera
+  const n=new V3(); n.setComponent(i,keepBelow?-1:1);
+  const nw=n.clone().transformDirection(root.matrixWorld), pw=p.clone().applyMatrix4(root.matrixWorld);
+  PLANE.setFromNormalAndCoplanarPoint(nw,pw); $("#secNote").textContent=SEC.on?`Cut at ${ax.toUpperCase()} = ${v.toFixed(1)} mm, keeping ${ax.toUpperCase()} ${keepBelow?"<":">"} ${v.toFixed(1)}. Cut faces are filled in a darker tone of each part’s colour.`:""; dirty=true; }
+
+/* --- pose: variables -> node matrices -> part and decal transforms --- */
+function visIf(P,vals){ const c=P.visible_if; return !c||(+(vals[c.var]??0))===(+(c.eq??1)); }
+function applyPose(){ VALS=evalVars(); NM=computeNodes(VALS);
+  for(const P of PARTS){ const m=P.mesh; m.matrix.copy(NM[P.node]||ID4); if(EXOFF[P.group]) m.matrix.premultiply(exM(P.group)); m.matrixWorldNeedsUpdate=true;
+    m.visible=P.op>0&&visIf(P,VALS); }
+  for(const D of DECALS){ const m=D.mesh; m.matrix.copy(NM[D.node]||ID4).multiply(D.local); const g=D.anchor?D.anchor.group:null; if(g&&EXOFF[g]) m.matrix.premultiply(exM(g));
+    m.matrixWorldNeedsUpdate=true; m.visible=!D.anchor||(D.anchor.op>0&&visIf(D.anchor,VALS)); }
+  dirty=true; }
+
+/* =====================================================================================
+   LOADING: decode meshes, crease normals, paint artwork onto faces, build decals
+   ===================================================================================== */
+function b64(s){ const bin=atob(s), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u.buffer; }
+function decode(rec,scale){ const q=new Int16Array(b64(rec.pos)), p=new Float32Array(q.length); for(let i=0;i<q.length;i++) p[i]=q[i]*scale;
+  const idx=rec.idx32?new Uint32Array(b64(rec.idx32)):new Uint16Array(b64(rec.idx16));
+  const g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.BufferAttribute(p,3)); g.setIndex(new THREE.BufferAttribute(idx,1)); return g; }
+function unionBox(list){ const b=[1e9,1e9,1e9,-1e9,-1e9,-1e9]; for(const P of list){ for(let i=0;i<3;i++){ b[i]=Math.min(b[i],P.bbox[i]); b[i+3]=Math.max(b[i+3],P.bbox[i+3]); } } return b; }
+/* split a part's triangles into plain faces and painted faces; painted faces get planar UVs from the rest pose */
+function buildGeometry(g,painters){ const ng=toCreasedNormals(g,32*D2R); if(!painters.length){ ng.computeBoundingSphere(); return ng; }
+  const pos=ng.attributes.position.array, nor=ng.attributes.normal.array, nT=pos.length/9, buckets=painters.map(()=>[]), plain=[];
+  const a=new V3(),b=new V3(),c=new V3();
+  for(let t=0;t<nT;t++){ const o=t*9; a.set(pos[o],pos[o+1],pos[o+2]); b.set(pos[o+3],pos[o+4],pos[o+5]); c.set(pos[o+6],pos[o+7],pos[o+8]);
+    const n=b.clone().sub(a).cross(c.clone().sub(a)); const L=n.length(); if(L<1e-9){ plain.push(t); continue; } const nz=n.z/L, zmin=Math.min(a.z,b.z,c.z), zmax=Math.max(a.z,b.z,c.z);
+    let k=-1; for(let i=0;i<painters.length&&k<0;i++){ const p=painters[i]; if(p.side==="top"&&nz>.9&&zmin>=p.z-p.band) k=i; else if(p.side==="bottom"&&nz<-.9&&zmax<=p.z+p.band) k=i; }
+    (k<0?plain:buckets[k]).push(t); }
+  const order=[plain,...buckets], P=new Float32Array(pos.length), N=new Float32Array(pos.length), U=new Float32Array(nT*6); const out=new THREE.BufferGeometry(); let w=0;
+  order.forEach((list,gi)=>{ const start=w; for(const t of list){ for(let v=0;v<3;v++){ const s=t*9+v*3, d=w*3; P[d]=pos[s];P[d+1]=pos[s+1];P[d+2]=pos[s+2]; N[d]=nor[s];N[d+1]=nor[s+1];N[d+2]=nor[s+2];
+      if(gi>0){ const uv=painters[gi-1].uv(pos[s],pos[s+1]); U[w*2]=uv[0]; U[w*2+1]=uv[1]; } w++; } } if(w>start) out.addGroup(start,w-start,gi); });
+  out.setAttribute("position",new THREE.BufferAttribute(P,3)); out.setAttribute("normal",new THREE.BufferAttribute(N,3)); out.setAttribute("uv",new THREE.BufferAttribute(U,2)); out.computeBoundingSphere(); return out; }
+
+/* --- artwork canvases --- */
+const ART={}, TEX={};
+function newTex(name,w,h){ const c=document.createElement("canvas"); c.width=w; c.height=h; const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); ART[name]=c; TEX[name]=t; return t; }
+const TEXT_ATTRS=["font-family","font-size","font-weight","font-style","fill","text-anchor","letter-spacing"];
+function textSpecs(svg){ const out=[]; for(const t of svg.querySelectorAll("text")){ let hidden=false, tx=0, ty=0, op=1; const a={};
+    for(let el=t; el&&el.nodeType===1; el=el.parentNode){ if(el.style&&el.style.display==="none") hidden=true; for(const k of TEXT_ATTRS) if(a[k]==null&&el.getAttribute(k)!=null) a[k]=el.getAttribute(k);
+      if(el.getAttribute("opacity")) op*=+el.getAttribute("opacity"); const tr=el.getAttribute("transform"); if(tr&&el!==svg){ const m=tr.match(/translate\(\s*([-\d.]+)(?:[\s,]+([-\d.]+))?\s*\)/); if(m){ tx+=+m[1]; ty+=+(m[2]||0); } }
+      if(el===svg) break; }
+    if(!hidden) out.push({text:t.textContent,x:+(t.getAttribute("x")||0)+tx,y:+(t.getAttribute("y")||0)+ty,a,op}); } return out; }
+function fillOf(ctx,svg,f){ const m=/^url\(#([^)]+)\)/.exec(f||""); if(!m) return f||"#000"; const gr=svg.querySelector("#"+CSS.escape(m[1])); if(!gr) return "#C9A44C";
+  const stops=[...gr.querySelectorAll("stop")]; if(gr.tagName.toLowerCase()==="lineargradient"&&gr.getAttribute("gradientUnits")==="userSpaceOnUse"){ const g=ctx.createLinearGradient(+gr.getAttribute("x1"),+gr.getAttribute("y1"),+gr.getAttribute("x2"),+gr.getAttribute("y2")); stops.forEach(s=>g.addColorStop(+s.getAttribute("offset"),s.getAttribute("stop-color"))); return g; }
+  return stops.length?stops[Math.floor(stops.length/2)].getAttribute("stop-color"):"#C9A44C"; }
+/* SVG -> canvas: shapes through an <img> (blob URL), text drawn on top with the page's web fonts (an SVG image cannot use them) */
+async function svgToCanvas(svg,k,canvasEl){ const vb=svg.viewBox.baseVal, W=Math.round(vb.width*k), H=Math.round(vb.height*k), specs=textSpecs(svg);
+  const clone=svg.cloneNode(true); clone.querySelectorAll("text").forEach(t=>t.remove()); clone.setAttribute("width",W); clone.setAttribute("height",H); clone.removeAttribute("id");
+  const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:"image/svg+xml"})), img=new Image(); img.src=url;
+  try{ await img.decode(); }catch(e){ console.warn("art image failed",e); }
+  const c=canvasEl||document.createElement("canvas"); c.width=W; c.height=H; const ctx=c.getContext("2d"); ctx.clearRect(0,0,W,H); try{ ctx.drawImage(img,0,0,W,H); }catch(e){} URL.revokeObjectURL(url);
+  ctx.setTransform(k,0,0,k,-vb.x*k,-vb.y*k);
+  for(const s of specs){ const a=s.a, size=+(a["font-size"]||16); ctx.font=`${a["font-style"]==="italic"?"italic ":""}${/^(700|bold)$/.test(a["font-weight"]||"")?"700 ":""}${size}px ${a["font-family"]||"serif"}`;
+    ctx.textAlign={middle:"center",end:"right"}[a["text-anchor"]]||"left"; ctx.textBaseline="alphabetic"; try{ ctx.letterSpacing=(+(a["letter-spacing"]||0))+"px"; }catch(e){}
+    ctx.fillStyle=fillOf(ctx,svg,a.fill); ctx.globalAlpha=s.op; ctx.fillText(s.text,s.x,s.y); }
+  ctx.globalAlpha=1; ctx.setTransform(1,0,0,1,0,0); return c; }
+let coverBackShown=null;
+async function paintCoverBack(force){ const want=!S.journalTaken; if(!force&&coverBackShown===want) return; coverBackShown=want;
+  const svg=$("#artCoverBack"); svg.querySelector("#pocketJournal").style.display=want?"":"none"; svg.querySelector("#pocketLabel").style.display=want?"":"none";
+  await svgToCanvas(svg,7,ART.coverBack); TEX.coverBack.needsUpdate=true; dirty=true; }
+function paintLeafTop(rect){ const c=ART.leafTop, k=c.width/(rect[3]-rect[0]), g=c.getContext("2d"), X=x=>(x-rect[0])*k, Y=y=>(rect[4]-y)*k;
+  g.fillStyle="#C7AE86"; g.fillRect(0,0,c.width,c.height); g.strokeStyle="#2E2318"; g.lineWidth=.8*k; g.strokeRect(X(rect[0]+6),Y(rect[4]-6),(rect[3]-rect[0]-12)*k,(rect[4]-rect[1]-12)*k);
+  const tiles=PARTS.filter(P=>/^tile\d$/.test(pkey(P))); if(tiles.length){ const b=unionBox(tiles); g.fillStyle="#6f5d42"; g.fillRect(X(b[0]-.6),Y(b[4]+.6),(b[3]-b[0]+1.2)*k,(b[4]-b[1]+1.2)*k); }
+  const dr=topRect("draw"); if(dr){ g.fillStyle="#3d2e1d"; g.strokeStyle="#2E2318"; g.lineWidth=.6*k; g.fillRect(X(dr[0]-1),Y(dr[3]+1),(dr[2]-dr[0]+2)*k,(dr[3]-dr[1]+2)*k); g.strokeRect(X(dr[0]-1),Y(dr[3]+1),(dr[2]-dr[0]+2)*k,(dr[3]-dr[1]+2)*k); }
+  TEX.leafTop.needsUpdate=true; }
+
+/* --- painters: which faces of which parts carry artwork (decided by the variable driving the part's node, so any geometry works) --- */
+const PAINT_MAT={map:{roughness:.85},coverTop:{roughness:.55,metalness:.15},coverBack:{roughness:.85},leafTop:{roughness:.8},leafBack:{roughness:.85},dial:{roughness:.42,metalness:.55},cap:{roughness:.3,metalness:.7}};
+function paintersFor(P){ const n=pkey(P), out=[]; let m;
+  if((m=n.match(/^tile(\d)$/))){ const t=+m[1], col=t%3, row=Math.floor(t/3), b=P.bbox;
+    out.push({side:"top",z:b[5],band:1,tex:"map",uv:(x,y)=>[(col+(x-b[0])/(b[3]-b[0]))/3,1-(row+1-(y-b[1])/(b[4]-b[1]))/3]}); }
+  else if(n==="cover"){ const b=VAR_BOX.cover; out.push({side:"top",z:b[5],band:1,tex:"coverTop",uv:(x,y)=>[(x-b[0])/(b[3]-b[0]),(y-b[1])/(b[4]-b[1])]},
+                                                   {side:"bottom",z:b[2],band:1,tex:"coverBack",uv:(x,y)=>[(b[3]-x)/(b[3]-b[0]),(y-b[1])/(b[4]-b[1])]}); }
+  else if(n==="leaf"){ const b=VAR_BOX.leaf; out.push({side:"top",z:-1e9,band:0,tex:"leafTop",uv:(x,y)=>[(x-b[0])/(b[3]-b[0]),(y-b[1])/(b[4]-b[1])]},
+                                                  {side:"bottom",z:b[2],band:1.5,tex:"leafBack",uv:(x,y)=>[(b[3]-x)/(b[3]-b[0]),(y-b[1])/(b[4]-b[1])]}); }
+  else if(n==="dial"&&nodeByVar("dial")){ const o=nodeByVar("dial").origin, b=VAR_BOX.dial, R=Math.max(b[3]-o[0],o[0]-b[0],b[4]-o[1],o[1]-b[1]);
+    out.push({side:"top",z:b[5],band:1.5,tex:"dial",uv:(x,y)=>[.5+(x-o[0])/(2*R),.5+(y-o[1])/(2*R)]}); }
+  else if(n==="cap"){ const b=P.bbox, cx=(b[0]+b[3])/2, cy=(b[1]+b[4])/2, R=Math.max(b[3]-b[0],b[4]-b[1])/2;
+    out.push({side:"top",z:b[5],band:.6,tex:"cap",uv:(x,y)=>[.5+(x-cx)/(2*R),.5+(y-cy)/(2*R)]}); }
+  return out; }
+
+/* --- rest-pose ray queries, used to place decals on real surfaces --- */
+const restRay=new THREE.Raycaster(), REST=[];
+function restCast(o,d,filter){ restRay.set(new V3(...o),new V3(...d).normalize()); restRay.far=1000; const hits=restRay.intersectObjects(REST.filter(m=>filter(m.userData.P)),false); return hits[0]?{point:hits[0].point,P:hits[0].object.userData.P}:null; }
+function topRect(key){ const list=PARTS.filter(P=>pkey(P)===key); if(!list.length) return null; let zmax=-1e9; for(const P of list) zmax=Math.max(zmax,P.bbox[5]);
+  const r=[1e9,1e9,-1e9,-1e9]; for(const P of list){ const pos=P.geom.attributes.position.array; for(let i=0;i<pos.length;i+=3) if(pos[i+2]>zmax-.3){ r[0]=Math.min(r[0],pos[i]); r[1]=Math.min(r[1],pos[i+1]); r[2]=Math.max(r[2],pos[i]); r[3]=Math.max(r[3],pos[i+1]); } }
+  return r[0]<1e8?r:null; }
+const isFixed=P=>chainOf(P).every(n=>!n.var);
+/* a part's motion key: the variable that drives its own node (tile{t} for both tile offsets), or "fixed" */
+function pkey(P){ const v=NODES[P.node]&&NODES[P.node].var; if(!v) return isFixed(P)?"fixed":"other"; const m=v.match(/^tile(\d)_d[xy]$/); return m?"tile"+m[1]:v; }
+/* the node a variable drives (preferring one that carries parts) */
+function nodeByVar(v){ const list=DATA.nodes.filter(n=>n.var===v); return list.find(n=>PARTS.some(P=>P.node===n.id))||list[0]||null; }
+function surfaceAt(x,y,filter){ return restCast([x,y,400],[0,0,-1],filter); }
+
+/* --- decals (labels) --- */
+function labelCanvas(text,font,color){ const F=96, fam=font==="caps"?`700 ${F}px Cinzel, serif`:font==="hand"?`${F}px 'Petit Formal Script', cursive`:`${F}px 'IM Fell English', serif`;
+  const c=document.createElement("canvas"); let g=c.getContext("2d"); g.font=fam; const capPx=g.measureText("H").actualBoundingBoxAscent||F*.68, w=Math.ceil(g.measureText(text).width+F*.5), h=Math.ceil(F*1.7);
+  c.width=w; c.height=h; g=c.getContext("2d"); g.font=fam; g.fillStyle=color||"#2E2318"; g.textAlign="center"; g.textBaseline="alphabetic"; g.fillText(text,w/2,h/2+capPx/2); return {c,capPx,w,h}; }
+function addDecal(cv,wMM,hMM,pos,normal,up,node,anchor,mat){ const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  const m=new THREE.MeshStandardMaterial({map:tex,transparent:true,depthWrite:false,roughness:.65,metalness:0,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,...(mat||{})});
+  const n=new V3(...normal).normalize(), u=new V3(...up).normalize(), r=new V3().crossVectors(u,n).normalize(); u.crossVectors(n,r);
+  const local=new THREE.Matrix4().makeBasis(r,u,n).setPosition(new V3(...pos).addScaledVector(n,.05));
+  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(wMM,hMM),m); mesh.matrixAutoUpdate=false; mesh.renderOrder=3; mesh.raycast=()=>{}; root.add(mesh);
+  DECALS.push({mesh,mat:m,local,node:NODES[node]?node:"fixed",anchor}); }
+function addLabel(L,anchor,align){ const {c,capPx,w,h}=labelCanvas(L.text,L.font,L.color), mm=L.size/capPx, W=w*mm, H=h*mm;
+  let pos=L.pos; if(align==="left"){ const n=new V3(...L.normal).normalize(), u=new V3(...L.up).normalize(), r=new V3().crossVectors(u,n).normalize(); pos=new V3(...L.pos).addScaledVector(r,W/2-.25*96*mm).toArray(); }
+  if(!anchor){ const n=new V3(...L.normal).normalize(), p=new V3(...L.pos).addScaledVector(n,3); const hit=restCast(p.toArray(),n.clone().negate().toArray(),P=>P.node===(L.node||"fixed")||(L.node==="fixed"&&isFixed(P))); anchor=hit?hit.P:null;
+    if(!anchor){ const cand=PARTS.filter(P=>P.bbox[0]-1.5<=L.pos[0]&&L.pos[0]<=P.bbox[3]+1.5&&P.bbox[1]-1.5<=L.pos[1]&&L.pos[1]<=P.bbox[4]+1.5&&P.bbox[2]-1.5<=L.pos[2]&&L.pos[2]<=P.bbox[5]+1.5);
+      cand.sort((a,b)=>vol(a)-vol(b)); anchor=cand[0]||null; } }
+  addDecal(c,W,H,pos,L.normal,L.up,L.node||"fixed",anchor); }
+const vol=P=>(P.bbox[3]-P.bbox[0])*(P.bbox[4]-P.bbox[1])*(P.bbox[5]-P.bbox[2]);
+/* fallback labels for what the data does not yet carry */
+const norm=t=>String(t).toUpperCase().replace(/[^A-Z0-9+−-]/g,"");
+function fallbackLabels(){ const have=new Set(DATA.labels.map(l=>norm(l.text))), byNode=n=>DATA.labels.some(l=>l.node===n), made=[];
+  const face=P=>isFixed(P), faceZ=(x,y)=>{ const h=surfaceAt(x,y,face); return h?{z:h.point.z,P:h.P}:null; };
+  const L=(text,x,y,size,font,color,opts={})=>{ if(have.has(norm(text))&&!opts.force) return; const s=opts.surface||faceZ(x,y); if(!s) return; made.push(text);
+    addLabel({text,pos:[x,y,s.z],normal:[0,0,1],up:[0,1,0],size,node:opts.node||"fixed",font,color},s.P,opts.align); };
+  const DN=nodeByVar("dial"), refZ=faceZ(DN?DN.origin[0]:64,(DN?DN.origin[1]:125)+45);
+  /* compass points round the dial well, and its ticks */
+  if(DN&&VAR_BOX.dial&&!PTS.some(p=>have.has(p))){ const [cx,cy]=DN.origin, b=VAR_BOX.dial, R=Math.max(b[3]-b[0],b[4]-b[1])/2+.3, rl=R+5.6;
+    PTS.forEach((p,i)=>{ const a=i*22.5*D2R; L(p,cx+rl*Math.sin(a),cy+rl*Math.cos(a),i%4===0?3.8:i%2===0?2.9:2.0,"caps","#2E2318",{force:true}); });
+    const k=24, size=(R+4.2)*2, cv=document.createElement("canvas"); cv.width=cv.height=Math.round(size*k); const g=cv.getContext("2d"); g.translate(cv.width/2,cv.height/2); g.strokeStyle="#2E2318";
+    for(let i=0;i<16;i++){ const a=i*22.5*D2R, s=Math.sin(a), c=-Math.cos(a), long=i%2===0; g.lineWidth=(long?.6:.4)*k; g.beginPath(); g.moveTo(s*(R+.8)*k,c*(R+.8)*k); g.lineTo(s*(R+(long?3.4:2.3))*k,c*(R+(long?3.4:2.3))*k); g.stroke(); }
+    g.lineWidth=.35*k; g.beginPath(); g.arc(0,0,(R+.8)*k,0,Math.PI*2); g.stroke();
+    const s=faceZ(cx,cy+R+2); if(s) addDecal(cv,size,size,[cx,cy,s.z],[0,0,1],[0,1,0],"fixed",s.P); made.push("compass ticks"); }
+  /* reel letters: face j of each reel carries RING[j] and is on top when the reel variable is 36*j */
+  for(let i=0;i<5;i++){ const n=nodeByVar(`reel${i}`), id=n&&n.id, key=`reel${i}`; if(!n||byNode(id)) continue; const parts=PARTS.filter(P=>pkey(P)===key); if(!parts.length) continue;
+    const b=unionBox(parts), o=new V3(...n.origin), ax=new V3(...n.axis).normalize(), R0=Math.min(b[5]-b[2],(b[4]-b[1]))/2, faceW=2*R0*Math.tan(Math.PI/RING.length);
+    for(let j=0;j<RING.length;j++){ const rot=new THREE.Matrix4().makeRotationAxis(ax,-(n.scale??1)*36*j*D2R), nr=new V3(0,0,1).applyMatrix4(rot), up=new V3(0,1,0).applyMatrix4(rot);
+      const hit=restCast(o.clone().addScaledVector(nr,R0+30).toArray(),nr.clone().negate().toArray(),P=>pkey(P)===key), p=hit?hit.point:o.clone().addScaledVector(nr,R0);
+      addLabel({text:RING[j],pos:p.toArray(),normal:nr.toArray(),up:up.toArray(),size:Math.min(5.2,faceW*.62),node:id,font:"serif",color:"#F1DFA8"},hit?hit.P:parts[0]); }
+    made.push(`reel ${i+1} letters`); }
+  const reels=PARTS.filter(P=>/^reel\d$/.test(pkey(P))); if(reels.length){ const b=unionBox(reels); L("· ASTRONOMER’S REELS ·",(b[0]+b[3])/2,b[1]-3.6,2.3,"caps","#2E2318"); }
+  /* meridian slider scale: ticks every 2 degrees beside the slot, numbers every 10 */
+  const knob=PARTS.filter(P=>pkey(P)==="plunger"||pkey(P)==="slider"); if(knob.length&&refZ){ const kb=unionBox(PARTS.filter(P=>pkey(P)==="plunger").length?PARTS.filter(P=>pkey(P)==="plunger"):knob), y0=(kb[1]+kb[4])/2, xc=(kb[0]+kb[3])/2;
+    let edge=kb[3]; for(let x=xc;x<xc+40;x+=.25){ const s=faceZ(x,y0); if(s&&s.z>=refZ.z-.3){ edge=x; break; } }
+    const [d0,d1]=decRange(), numbers=[]; for(let d=d0;d<=d1;d+=2) if(d%10===0) numbers.push(d);
+    if(!numbers.some(d=>have.has(norm((d>0?"+":d<0?"−":"")+Math.abs(d))))){ const x0=edge+.7, len=5, k=24, ys=y0+MM_PER_DEG*d0-1, ye=y0+MM_PER_DEG*d1+1, cv=document.createElement("canvas");
+      cv.width=Math.round(len*k); cv.height=Math.round((ye-ys)*k); const g=cv.getContext("2d"); g.fillStyle="#2E2318";
+      for(let d=d0;d<=d1;d+=2){ const y=(ye-(y0+MM_PER_DEG*d))*k, major=d%10===0; g.fillRect(0,y-.25*k,(major?4.2:2.4)*k,.5*k); }
+      const s=faceZ(x0+len/2,y0); if(s) addDecal(cv,len,ye-ys,[x0+len/2,(ys+ye)/2,s.z],[0,0,1],[0,1,0],"fixed",s.P);
+      numbers.forEach(d=>L((d>0?"+":d<0?"−":"")+Math.abs(d),x0+5.2,y0+MM_PER_DEG*d,2.4,"caps","#2E2318",{align:"left",force:true})); made.push("slider scale"); }
+    L("MERIDIAN",xc,y0+MM_PER_DEG*d0-(kb[4]-kb[1])/2-4.5,2.5,"caps","#2E2318"); }
+  /* nameplate in the tail zone (2D face) */
+  const ff=PARTS.filter(face); if(ff.length&&refZ){ const fb=unionBox(PARTS.filter(P=>P===refZ.P)); const cx=(fb[0]+fb[3])/2, y=fb[1];
+    L("WRENFIELD OBSERVATORY",cx,y+45,2.9,"caps","#2E2318"); L("For the private use of",cx,y+36.5,3.1,"serif","#2E2318"); L("Professor E. Harrow",cx,y+28.5,3.1,"serif","#2E2318"); }
+  /* DRAW on its tab, and the leaf's own lettering */
+  const dr=topRect("draw"); if(dr){ const s=surfaceAt((dr[0]+dr[2])/2,(dr[1]+dr[3])/2,P=>pkey(P)==="draw"); if(s) L("DRAW",(dr[0]+dr[2])/2,(dr[1]+dr[3])/2,2.6,"caps","#F1E6C8",{surface:{z:s.point.z,P:s.P},node:s.P.node}); }
+  const tiles=PARTS.filter(P=>/^tile\d$/.test(pkey(P))); if(tiles.length&&VAR_BOX.leaf){ const tb=unionBox(tiles), cx=(tb[0]+tb[3])/2, onLeaf=P=>pkey(P)==="leaf";
+    const put=(t,y,size)=>{ const s=surfaceAt(cx,y,onLeaf); if(s) L(t,cx,y,size,"caps","#2E2318",{surface:{z:s.point.z,P:s.P},node:s.P.node}); };
+    put("A SURVEY OF THE",tb[4]+16.5,3.6); put("WRENFIELD GROUNDS",tb[4]+9,3.6); if(dr) put("E · HARROW · MDCCCXCIX",dr[1]-9.5,3); }
+  return made; }
+
+async function fontsReady(){ const list=["700 20px Cinzel","400 20px Cinzel","20px 'IM Fell English'","italic 20px 'IM Fell English'","20px 'Petit Formal Script'"];
+  await Promise.race([Promise.all(list.map(f=>document.fonts.load(f).catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]); }
+
+async function load(){
+  const nocache={cache:"no-cache"}, r=await fetch("data/book.json",nocache); if(!r.ok) throw new Error("data/book.json: "+r.status); DATA=await r.json();
+  DATA.labels=DATA.labels||[]; DATA.poses=DATA.poses||{};
+  for(const n of DATA.nodes) NODES[n.id]=n;
+  for(const k in VREL_DEF) if(DATA.vars[k]&&!DATA.vars[k].relation) VREL[k]=VREL_DEF[k];
+  for(const v in DATA.vars){ cur[v]=tgt[v]=0; const d=DATA.vars[v]; if(typeof d.relation==="string"&&d.relation.trim()){ try{ RELS.push([v,compileExpr(d.relation)]); }catch(e){ console.warn("relation for",v,e.message); } } }
+  const meshes={}; await Promise.all(DATA.groups.map(async g=>{ const q=await fetch(`data/mesh_${g}.json`,nocache); if(q.ok) Object.assign(meshes,await q.json()); else console.warn("missing mesh file for",g); }));
+  const scale=DATA.scale||0.01;
+  for(const p of DATA.parts){ const rec=meshes[p.id]; if(!rec){ console.warn("no mesh for part",p.id); continue; } const P={...p}; P.geom=decode(rec,scale); PARTS.push(P); PART_BY_ID[P.id]=P; }
+  const byKey={}; PARTS.forEach(P=>(byKey[pkey(P)]=byKey[pkey(P)]||[]).push(P)); for(const k in byKey) VAR_BOX[k]=unionBox(byKey[k]);
+  /* rest-pose meshes for ray queries */
+  const rm=new THREE.MeshBasicMaterial({side:THREE.DoubleSide}); for(const P of PARTS){ const m=new THREE.Mesh(P.geom,rm); m.userData.P=P; m.updateMatrixWorld(true); REST.push(m); }
+  /* textures */
+  newTex("map",2016,2016); newTex("coverTop",1120,1680); newTex("coverBack",1120,1680); newTex("leafBack",1172,1872); newTex("dial",1536,1536); newTex("cap",780,780);
+  const lb=VAR_BOX.leaf; newTex("leafTop",Math.round(((lb?lb[3]-lb[0]:152))*7),Math.round(((lb?lb[4]-lb[1]:234))*7));
+  /* see-through body: the data's per-part `body` flag (enclosure parts); older data without it falls back to shell + leaf plates + tiles */
+  PARTS.forEach((P,idx)=>{ if(typeof P.body!=="boolean") P.body=P.group==="shell"||pkey(P)==="leaf"||/^tile\d$/.test(pkey(P));
+    P.bodyOp=/^tile\d$/.test(pkey(P))?.12:.07;
+    const painters=paintersFor(P), geom=buildGeometry(P.geom,painters), base=matFor(P), mats=[base];
+    painters.forEach(p=>{ mats.push(capify(new THREE.MeshStandardMaterial({map:TEX[p.tex],color:0xffffff,...PAINT_MAT[p.tex]}),P.color||"#888")); });
+    const mesh=new THREE.Mesh(geom,mats.length>1?mats:base); mesh.matrixAutoUpdate=false; mesh.castShadow=mesh.receiveShadow=true; mesh.userData.P=P; root.add(mesh); P.mesh=mesh; P.mats=mats; P.op=1;
+    /* section cap: a stencil pass of the part (parity, so face winding does not matter) and a plane on the cut filled where the stencil is set */
+    const sm=new THREE.Mesh(geom,STENCIL_MAT); sm.matrixAutoUpdate=false; sm.visible=false; sm.renderOrder=1+2*idx; sm.raycast=()=>{}; sm.castShadow=false; mesh.add(sm);
+    const cap=new THREE.Mesh(CAP_GEOM,capMat(P.color||"#888888")); cap.renderOrder=2+2*idx; cap.visible=false; cap.raycast=()=>{}; scene.add(cap); P.stencil=sm; P.cap=cap; });
+  /* explode order: groups by height, shell first */
+  const gz={}; DATA.groups.forEach(g=>{ const l=PARTS.filter(P=>P.group===g); gz[g]=l.length?l.reduce((s,P)=>s+(P.bbox[2]+P.bbox[5])/2,0)/l.length:0; });
+  DATA.groups.slice().sort((a,b)=>a==="shell"?-1:b==="shell"?1:gz[a]-gz[b]).forEach((g,i)=>GROUP_RANK[g]=i);
+  const ab=unionBox(PARTS); ALLBOX=new THREE.Box3(new V3(ab[0],ab[1],ab[2]),new V3(ab[3],ab[4],ab[5]));
+  await fontsReady();
+  await Promise.all([svgToCanvas($("#artMap"),16,ART.map),svgToCanvas($("#artLeafBack"),8,ART.leafBack),svgToCanvas($("#artDial"),24,ART.dial),svgToCanvas($("#artCap"),60,ART.cap),
+    (async()=>{ const cv=$("#artCover svg"); if(cv) await svgToCanvas(cv,7,ART.coverTop); else { const g=ART.coverTop.getContext("2d"); g.fillStyle="#1F3B2D"; g.fillRect(0,0,1120,1680); } })(),paintCoverBack(true)]);
+  if(lb) paintLeafTop(lb); for(const k of ["map","leafBack","dial","cap","coverTop"]) TEX[k].needsUpdate=true;
+  for(const L of DATA.labels) addLabel(L,null);
+  const made=fallbackLabels(); if(made.length) console.info("fallback labels generated:",made.join(", "));
+  buildPanel(); READY=true; applyModes(); syncVars(); snapVars(); applyPose(); root.updateMatrixWorld(true); fly("book",true);
+  $("#loading").style.display="none"; }
+
+/* =====================================================================================
+   INTERACTION: raycast, resolve the part's node to a control, drag in 3D
+   ===================================================================================== */
+const ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
+function pick(cx,cy){ if(!READY) return null; const r=canvas.getBoundingClientRect(); ndc.set((cx-r.left)/r.width*2-1,-((cy-r.top)/r.height)*2+1); ray.setFromCamera(ndc,camera);
+  const hits=ray.intersectObjects(PARTS.map(P=>P.mesh).filter(m=>m.visible),false), list=[];
+  for(const h of hits){ if(SEC.on&&PLANE.distanceToPoint(h.point)<0) continue; const P=h.object.userData.P; list.push({P,point:h.point,ctl:controlOf(P)}); }
+  if(!list.length) return null;
+  /* translucent parts are passed over for the first solid part behind them, unless that part is not a usable control and a translucent one in front is */
+  const oi=list.findIndex(x=>x.P.op>=1); let res;
+  if(oi<0) res=list[0]; else { const O=list[oi]; res=ctlActive(O.ctl)?O:(list.slice(0,oi).find(x=>ctlActive(x.ctl))||O); }
+  res.all=list.map(x=>x.P); res.solid=oi<0?list[0]:list[oi]; return res; }
+function ctlActive(c){ if(!c) return false; switch(c.type){
+  case "cover": return true;
+  case "tile": case "draw": return S.coverOpen&&!S.leafOpen&&!S.leafUnlocked;
+  case "take": return !!({tail_taken:S.drawerOpen&&!S.drawerTaken,door_taken:S.doorOpen&&!S.doorTaken,spine_taken:S.spineOpen&&!S.spineTaken})[c.which];
+  default: return S.leafOpen; } }
+/* controls are resolved by the VARIABLE that drives a node, never by node id: modules may define their own nodes */
+function varControl(v){ let m; if(!v) return null;
+  if(v==="cover") return {type:"cover"};
+  if((m=v.match(/^tile(\d)_d[xy]$/))) return {type:"tile",id:+m[1]};
+  if(v==="draw") return {type:"draw"}; if(v==="dial") return {type:"dial"};
+  if((m=v.match(/^reel(\d)$/))) return {type:"reel",i:+m[1]};
+  if(v==="cap") return {type:"cap"}; if(v==="key_turn"||v==="key_lift") return {type:"key"};
+  if(v==="slider"||v==="plunger") return {type:"slider"};
+  if(v==="tail_drawer") return {type:"take",which:"tail_taken"}; if(v==="door") return {type:"take",which:"door_taken"}; if(v==="spine_drawer") return {type:"take",which:"spine_taken"};
+  return null; }
+function chainOf(P){ const out=[]; for(let id=P.node,guard=0; id&&NODES[id]&&guard<30; id=NODES[id].parent,guard++) out.push(NODES[id]); return out; }
+function controlOf(P){ if(P.visible_if&&/_taken$/.test(P.visible_if.var||"")) return {type:"take",which:P.visible_if.var};
+  const ch=chainOf(P);
+  for(let i=0;i<ch.length;i++){ const c=varControl(ch[i].var); if(!c) continue; c.node=ch[i].id;
+    if(c.type==="tile"){ let j=i; while(j+1<ch.length&&varControl(ch[j+1].var)?.type==="tile") j++; c.top=ch[j].id; }       // the outermost tile node: its parent frame is the leaf
+    if(c.type==="slider"){ const s=ch.find(n=>n.var==="slider"); if(s) c.node=s.id; }                                         // slide along the carriage, even when the knob was hit
+    if(c.type==="key"&&ch[i].var!=="key_turn"){ const k=nodeByVar("key_turn"); if(k) c.node=k.id; }
+    return c; }
+  return null; }
+const DRAGGY={tile:1,draw:1,dial:1,reel:1,cap:1,key:1,slider:1,take:1};
+/* frames: rest-frame coordinates of a node's PARENT motion, mapped to world (so its origin and axis are where they are now) */
+function frameFor(P,nodeId){ const n=NODES[nodeId], m=root.matrixWorld.clone(); m.multiply(exM(P.group)); if(n&&n.parent&&NM[n.parent]) m.multiply(NM[n.parent]); return m; }
+function toScreen(p){ const r=canvas.getBoundingClientRect(), q=p.clone().project(camera); return {x:r.left+(q.x+1)/2*r.width,y:r.top+(1-q.y)/2*r.height}; }
+function rayAt(e){ const r=canvas.getBoundingClientRect(); ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ndc,camera); return ray.ray; }
+/* turning about a node's axis: angle of the pointer in the plane through the node origin */
+function planeDrag(P,nodeId,e,at){ const n=NODES[nodeId], F=frameFor(P,nodeId), ax=new V3(...n.axis).normalize().transformDirection(F), o0=new V3(...n.origin).applyMatrix4(F);
+  /* the plane goes through the grabbed point (node origins may sit at any height on the axis) */
+  let o=at?o0.clone().addScaledVector(ax,at.clone().sub(o0).dot(ax)):o0;
+  /* grabbed (almost) on the axis, e.g. the top of an upright key bow: measure the turn in the plane of the surface around the axis instead */
+  if(at&&at.distanceTo(o)<5){ const nax=new V3(...n.axis).normalize(), side=Math.abs(nax.z)<.9?new V3(0,0,1).cross(nax).normalize():new V3(1,0,0), chain=new Set(chainOf(P).map(x=>x.id));
+    const p0=new V3(...n.origin).addScaledVector(side,12), from=p0.clone().addScaledVector(nax,-300);           // nax points down for clockwise-from-front nodes: start above
+    const h=restCast(from.toArray(),nax.toArray(),Q=>!chain.has(Q.node)&&Q.op>0)||restCast(p0.clone().addScaledVector(nax,300).toArray(),nax.clone().negate().toArray(),Q=>!chain.has(Q.node)&&Q.op>0);
+    if(h){ const pw=h.point.clone().applyMatrix4(F); o=o0.clone().addScaledVector(ax,pw.sub(o0).dot(ax)); } }
+  const pl=new THREE.Plane().setFromNormalAndCoplanarPoint(ax,o), hit=ev=>rayAt(ev).intersectPlane(pl,new V3()); let prev=hit(e);
+  return {delta(ev){ const q=hit(ev); if(!q||!prev){ prev=q; return 0; } const a=prev.clone().sub(o).projectOnPlane(ax), b=q.clone().sub(o).projectOnPlane(ax);
+    if(a.length()<1.2||b.length()<1.2){ prev=q; return 0; } prev=q; const d=Math.atan2(ax.dot(a.clone().cross(b)),a.dot(b))/D2R/(n.scale||1); return d; }}; }
+/* sliding along a direction: pointer movement projected onto the direction's on-screen image */
+function linDrag(p0,dirWorld,e){ const s0=toScreen(p0), s1=toScreen(p0.clone().add(dirWorld)), v={x:s1.x-s0.x,y:s1.y-s0.y}, L2=v.x*v.x+v.y*v.y, x0=e.clientX, y0=e.clientY;
+  return {mm(ev){ return L2<1e-6?0:((ev.clientX-x0)*v.x+(ev.clientY-y0)*v.y)/L2; }}; }
+function nodeAxisWorld(P,nodeId){ const n=NODES[nodeId]; return new V3(...n.axis).normalize().transformDirection(frameFor(P,nodeId)); }
+
+function beginControl(hit,e){ const c=hit.ctl;
+  switch(c.type){
+  case "tile":{ if(!S.coverOpen||S.leafOpen||S.leafUnlocked) return null; const id=c.id, p=S.tiles.indexOf(id), g=S.tiles.indexOf(0);
+    const adj=(Math.abs(p-g)===3)||(Math.abs(p-g)===1&&Math.floor(p/3)===Math.floor(g/3)); let dir=null, lin=null, d=0;
+    if(adj){ dir=[(g%3)-(p%3),-(Math.floor(g/3)-Math.floor(p/3))]; const top=c.top||c.node; lin=linDrag(hit.point,new V3(dir[0],dir[1],0).transformDirection(frameFor(hit.P,top)),e); }
+    return {move(ev){ if(!lin) return; d=clamp(lin.mm(ev),0,TILE_PITCH); LIVE.tile={id,dir,d}; syncVars(); },
+      up(ev,moved){ LIVE.tile=null; if(!moved||(lin&&d>TILE_PITCH*.35)) moveTile(id); else syncVars(); }}; }
+  case "draw":{ if(!S.coverOpen||S.leafOpen||S.leafUnlocked) return null; const n=NODES[c.node], H=hiOf("draw")||1, lin=linDrag(hit.point,nodeAxisWorld(hit.P,c.node),e); let thud=false, done=false; LIVE.draw=true;
+    return {move(ev){ if(done) return; const u=Math.max(0,lin.mm(ev))/(n.scale||1);
+        if(drawFree()){ DRAWF=Math.min(1,u/H); syncVars(); if(DRAWF>=1){ done=true; LIVE.draw=false; pullDraw(); } }
+        else { DRAWF=Math.min(u,1.5)*.2/H; syncVars(); if(u>=1.5&&!thud){ thud=true; snd("thud"); say("The DRAW tab gives a hair’s width and stops. Something behind the bottom row of the map is blocking it."); } } },
+      up(ev,moved){ if(done) return; const part=DRAWF>.2; LIVE.draw=false; DRAWF=0; if(S.leafUnlocked) return; render();
+        if(!moved) say("DRAW is a sliding tab, not a button. Drag it toward the bottom edge of the page.");
+        else if(part&&drawFree()){ snd("slide"); say("The tab slides part of the way and springs back. Draw it all the way down."); } }}; }
+  case "dial":{ if(!S.leafOpen){ say(LEAF_OVER); return null; } const pd=planeDrag(hit.P,c.node,e,hit.point); LIVE.dial=true;
+    return {move(ev){ const dv=pd.delta(ev); if(dv){ setA(S.dial.a+dv); syncVars(); renderReadout(); } }, up(){ LIVE.dial=false; settle(); }}; }
+  case "reel":{ if(!S.leafOpen){ say(LEAF_OVER); return null; } if(S.barIn){ say(REELS_HELD); return {move(){},up(){}}; } const i=c.i, id=c.node, n=NODES[id], F=frameFor(hit.P,id), o=new V3(...n.origin).applyMatrix4(F), ax=new V3(...n.axis).normalize().transformDirection(F);
+    const r=hit.point.clone().sub(o).projectOnPlane(ax), rad=Math.max(2,r.length()), t=ax.clone().cross(r).normalize(), lin=linDrag(hit.point,t,e); let steps=0;
+    return {move(ev){ const dv=lin.mm(ev)/rad/D2R/(n.scale||1), want=Math.round(dv/36); LIVE.reelOn=i;
+        while(steps<want){ steps++; spin(i,1); } while(steps>want){ steps--; spin(i,-1); } LIVE.reel[i]=dv-steps*36; syncVars(); },
+      up(ev,moved){ LIVE.reel[i]=0; LIVE.reelOn=-1; syncVars(); if(!moved) say("The reels roll under your thumb. Drag one up or down."); }}; }
+  case "cap":{ if(!S.leafOpen){ say(LEAF_OVER); return null; } if(S.keyIn){ say("The key is in the way."); return {move(){},up(){}}; }
+    const H=hiOf("cap"), pd=planeDrag(hit.P,c.node,e,hit.point); let ang=S.capOpen?H:0; const base=ang; let turned=false; LIVE.cap=ang;
+    return {move(ev){ ang=clamp(ang+pd.delta(ev),0,H); if(Math.abs(ang-base)>4) turned=true; LIVE.cap=ang; syncVars(); },
+      up(){ LIVE.cap=null; const open=ang>H/2; if(!turned){ render(); say("The cap turns on a pin at its edge. Push it aside: drag it round."); return; }
+        if(open!==S.capOpen){ S.capOpen=open; snd("slide"); say(open?"The gold cap pivots aside. Beneath it is a keyhole.":"The cap swings back over the keyhole."); } render(); }}; }
+  case "key":{ if(!S.leafOpen||!S.capOpen||!S.keyIn) return null; if(S.keyTurned) return {move(){},up(){}}; const node=c.node, H=hiOf("key_turn")||90, pd=planeDrag(hit.P,node,e,hit.point);
+    let ang=0, turned=false, done=false; LIVE.key=true;
+    return {move(ev){ if(done) return; ang=clamp(ang+pd.delta(ev),0,H); if(ang>H*.045) turned=true; KEYF=ang/H; syncVars(); if(ang>=H*.94){ done=true; LIVE.key=false; turnKey(); } },
+      up(){ if(done) return; LIVE.key=false; KEYF=0; render(); if(turned){ snd("tick"); say("The key turns part of the way and springs back. Give it a full quarter turn."); } else keyholeClick(); }}; }
+  case "take":{ /* a popped drawer can be drawn the rest of the way out; a click still takes what is inside */
+    const pulled={tail_taken:"drawerPulled",spine_taken:"spinePulled"}[c.which], open={tail_taken:S.drawerOpen,spine_taken:S.spineOpen}[c.which];
+    if(!pulled||!open||S[pulled]) return null; const vn={tail_taken:"tail_drawer",spine_taken:"spine_drawer"}[c.which], node=c.node&&NODES[c.node]&&NODES[c.node].var===vn?c.node:(nodeByVar(vn)||{}).id;
+    if(!node) return null; const lin=linDrag(hit.point,nodeAxisWorld(hit.P,node),e); let done=false;
+    return {move(ev){ if(!done&&lin.mm(ev)>5){ done=true; S[pulled]=true; snd("slide"); render(); } }, up(ev,moved){ if(!moved) handleClick(hit); }}; }
+  case "slider":{ if(!S.leafOpen){ say(LEAF_OVER); return null; } const n=NODES[c.node], lin=linDrag(hit.point,nodeAxisWorld(hit.P,n.id),e), v0=MM_PER_DEG*S.dec, [a,b]=decRange();
+    return {move(ev,moved){ if(!moved||!S.keyTurned||S.spineOpen) return; const v=v0+lin.mm(ev)/(n.scale||1), d=clamp(Math.round(v/MM_PER_DEG/2)*2,a,b); if(d!==S.dec){ S.dec=d; snd("tick"); render(); } },
+      up(ev,moved){ if(!moved) press(); else if(!S.keyTurned){ snd("thud"); say("The meridian slider is rigid. Something holds it from inside."); } }}; }
+  }
+  return null; }
+function handleClick(hit){ if(!hit) return; const c=hit.ctl;
+  if(c&&c.type==="cover"){ if(!S.coverOpen) openCover(); else takeJournal(); return; }
+  if(c&&c.type==="take"){ ({tail_taken:takeTail,door_taken:takeDoor,spine_taken:takeSpine})[c.which]?.(); return; }
+  if(!c&&S.leafOpen&&nearKeyhole(hit)){ keyholeClick(); return; }
+  /* reaching into an open compartment: anything along the pointer ray that can be taken */
+  if(!c&&hit.all){ const open={tail_taken:S.drawerOpen&&!S.drawerTaken,door_taken:S.doorOpen&&!S.doorTaken,spine_taken:S.spineOpen&&!S.spineTaken};
+    const t=hit.all.map(controlOf).find(k=>k&&k.type==="take"&&open[k.which]); if(t) handleClick({ctl:t}); } }
+function nearKeyhole(hit){ const n=nodeByVar("key_turn"); if(!n) return false; const p=root.worldToLocal(hit.point.clone()); p.z-=EXOFF[hit.P.group]||0; return Math.hypot(p.x-n.origin[0],p.y-n.origin[1])<9; }
+function dropKey(x,y){ const hit=pick(x,y); if(!hit||!S.leafOpen||!nearKeyhole(hit)){ say("Nothing here takes the key."); return; }
+  if(!S.capOpen||(hit.ctl&&hit.ctl.type==="cap")) say("The key meets only the gold cap. Nothing opens to take it.");
+  else if(S.keyIn) say("The key is already in the lock."); else insertKey(); }
+
+let drag=null, down=null, hoverQ=null;
+function hidePart(P){ if(!P) return; P.hidden=true; HOVER_P=null; hideTip(); applyModes(); renderHidden(); }
+function showHidden(){ PARTS.forEach(P=>{ P.hidden=false; }); applyModes(); renderHidden(); }
+function renderHidden(){ const n=PARTS.filter(P=>P.hidden).length, box=$("#hidNote"); box.textContent=(n?`${n} part${n>1?"s":""} hidden. `:"")+"Alt-click a part, or press H while pointing at it, to hide it. ";
+  if(n){ const b=document.createElement("button"); b.textContent="Show hidden parts"; b.onclick=showHidden; box.appendChild(b); } }
+let HOVER_P=null, overCanvas=false;
+canvas.addEventListener("pointerenter",()=>{ overCanvas=true; }); canvas.addEventListener("pointerleave",()=>{ overCanvas=false; HOVER_P=null; });
+document.addEventListener("keydown",e=>{ if((e.key==="h"||e.key==="H")&&overCanvas&&HOVER_P&&!e.ctrlKey&&!e.metaKey&&!$("#modal").classList.contains("show")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); hidePart(HOVER_P); } });
+function onDown(e){ if(e.button!==0) return; hideTip();
+  if(e.altKey){ const h=pick(e.clientX,e.clientY); if(h){ e.stopImmediatePropagation(); e.preventDefault(); hidePart(h.solid.P); } return; }
+  const hit=pick(e.clientX,e.clientY); down={x:e.clientX,y:e.clientY,hit};
+  if(hit&&hit.ctl&&DRAGGY[hit.ctl.type]){ const impl=beginControl(hit,e); if(impl){ drag={impl,x0:e.clientX,y0:e.clientY,moved:false}; e.stopImmediatePropagation(); canvas.setPointerCapture(e.pointerId); canvas.style.cursor="grabbing"; } } }
+function onMove(e){ if(drag){ if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>5) drag.moved=true; drag.impl.move(e,drag.moved); return; }
+  if(e.buttons) { hideTip(); return; } hoverQ={x:e.clientX,y:e.clientY}; }
+function onUp(e){ if(drag){ const d=drag; drag=null; canvas.style.cursor=""; d.impl.up(e,d.moved); down=null; return; }
+  if(down&&e.button===0&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<5) handleClick(down.hit); down=null; }
+function onCancel(){ if(drag){ const d=drag; drag=null; LIVE.tile=null; LIVE.draw=false; LIVE.dial=false; LIVE.cap=null; LIVE.key=false; LIVE.reelOn=-1; LIVE.reel=[0,0,0,0,0]; DRAWF=0; KEYF=0; if(d) settle(); } down=null; }
+const tip=$("#tip");
+function hideTip(){ tip.style.display="none"; }
+function doHover(){ if(!hoverQ||drag) return; const {x,y}=hoverQ; hoverQ=null; const hit=pick(x,y);
+  if(!hit){ HOVER_P=null; hideTip(); canvas.style.cursor=""; return; } const P=hit.solid.P, r=view.getBoundingClientRect(); HOVER_P=P;  /* name the solid part under the pointer; the cursor still shows the control */
+  tip.innerHTML=""; const b=document.createElement("b"); b.textContent=P.name||P.id; const i=document.createElement("i"); i.textContent=(P.material||P.role||"")+(P.metal&&!/steel|brass|bronze|metal|magnet/i.test(P.material||"")?" (metallic)":"")+" · "+P.group; const hh=document.createElement("span"); hh.style.cssText="display:block;font-size:12px;color:#6B5E4C"; hh.textContent="H or Alt-click: hide this part"; tip.append(b,i,hh);
+  tip.style.display="block"; tip.style.left=Math.min(x-r.left+16,r.width-tip.offsetWidth-6)+"px"; tip.style.top=Math.max(4,y-r.top-tip.offsetHeight-12)+"px";
+  canvas.style.cursor=hit.ctl?(DRAGGY[hit.ctl.type]?"grab":"pointer"):""; }
+
+/* keyboard: alternatives to every drag */
+let kbReel=0;
+canvas.addEventListener("keydown",e=>{ const k=e.key; let used=true;
+  if(k==="Enter"&&!S.coverOpen) openCover();
+  else if(S.coverOpen&&!S.leafOpen&&!S.leafUnlocked&&k.startsWith("Arrow")){ const g=S.tiles.indexOf(0), from={ArrowUp:g+3,ArrowDown:g-3,ArrowLeft:g%3<2?g+1:-1,ArrowRight:g%3?g-1:-1}[k]; if(from>=0&&from<9) moveTile(S.tiles[from]); }
+  else if((k==="d"||k==="D")&&S.coverOpen&&!S.leafOpen) pullDraw();
+  else if(S.leafOpen&&(k==="ArrowLeft"||k==="ArrowRight")) stepDial(k==="ArrowRight"?1:-1);
+  else if(S.leafOpen&&/^[1-5]$/.test(k)){ kbReel=+k-1; say(`Reel ${k} selected: up and down arrows roll it.`); }
+  else if(S.leafOpen&&(k==="ArrowUp"||k==="ArrowDown")) spin(kbReel,k==="ArrowUp"?1:-1);
+  else if(S.leafOpen&&(k==="c"||k==="C")) toggleCap();
+  else if(S.leafOpen&&(k==="k"||k==="K")) useKeyhole();
+  else if(S.leafOpen&&(k==="["||k==="]")) stepSlider(k==="]"?1:-1);
+  else if(S.leafOpen&&(k==="p"||k==="P")) press();
+  else if(k==="t"||k==="T"){ if(S.spineOpen&&!S.spineTaken) takeSpine(); else if(S.doorOpen&&!S.doorTaken) takeDoor(); else if(S.drawerOpen&&!S.drawerTaken) takeTail(); else if(S.coverOpen) takeJournal(); }
+  else used=false;
+  if(used) e.preventDefault(); });
+
+/* =====================================================================================
+   MECHANISM PANEL: groups, see-through body, section, explode, camera presets
+   ===================================================================================== */
+const GNAME={shell:"Shell (covers, tray, face)",leaf:"Map leaf",compass:"Compass lock",keylock:"Key lock",reels:"Reels",meridian:"Meridian",compartments:"Compartments"};
+/* presets frame a group's working parts (not its enclosure) from a side where they can be seen through the see-through body;
+   "inside" turns see-through on itself. dir is the view direction in scene axes (x right, y up, z toward the player) */
+const PRESETS=[{id:"book",label:"Whole book",dir:[0,1.25,.8]},
+  {id:"map",label:"1 Map lock",groups:["leaf"],dir:[0,1.3,.55],k:.75},
+  {id:"mapin",label:"1 Map lock (inside)",vars:["draw","plug0","plug1","plug2","keeper"],dir:[0,1,.05],k:1.05,see:true},
+  {id:"compass",label:"2 Compass",groups:["compass"],work:true,dir:[.25,.6,1],k:.95},
+  {id:"reels",label:"4 Reels",groups:["reels"],work:true,dir:[.1,.8,1],k:.95},
+  {id:"key",label:"5 Key lock",groups:["keylock"],work:true,dir:[.6,.45,1],k:.95},
+  {id:"meridian",label:"6 Meridian",groups:["meridian"],work:true,dir:[1,.3,-.25],k:.95},
+  {id:"drawers",label:"Compartments",groups:["compartments"],dir:[.5,1,1]}];
+function buildPanel(){ const gb=$("#groups"); gb.innerHTML="";
+  for(const g of DATA.groups){ MODES[g]=MODES[g]||"shown"; const id="gm_"+g, l=document.createElement("label"); l.htmlFor=id; l.textContent=GNAME[g]||g;
+    const s=document.createElement("select"); s.id=id; s.innerHTML=`<option value="shown">Shown</option><option value="see">See-through</option><option value="hidden">Hidden</option>`; s.value=MODES[g];
+    s.onchange=()=>{ MODES[g]=s.value; applyModes(); }; const iso=document.createElement("button"); iso.textContent="Isolate"; iso.title="Show only this group";
+    iso.onclick=()=>{ for(const k of DATA.groups){ MODES[k]=k===g?"shown":"hidden"; const sel=$("#gm_"+k); if(sel) sel.value=MODES[k]; } applyModes(); }; gb.append(l,s,iso); }
+  renderHidden();
+  const pb=$("#presets"); pb.innerHTML=""; for(const p of PRESETS){ if(p.groups&&!p.groups.some(g=>DATA.groups.includes(g))) continue; const b=document.createElement("button"); b.textContent=p.label; b.onclick=()=>fly(p.id); pb.appendChild(b); } }
+function setBody(on){ BODY.on=on; $("#btnBody").setAttribute("aria-pressed",on); applyModes(); }
+$("#btnBody").onclick=()=>setBody(!BODY.on);
+$("#btnAll").onclick=()=>{ PARTS.forEach(P=>{ P.hidden=false; }); renderHidden(); for(const g in MODES) MODES[g]="shown"; document.querySelectorAll("#groups select").forEach(s=>s.value="shown"); setBody(false); $("#secOn").checked=false; SEC.on=false; $("#explode").value=0; setExplode(0); applyModes(); updatePlane(); };
+$("#secOn").onchange=e=>{ SEC.on=e.target.checked; updatePlane(); applyModes(); };
+$("#secAxis").onchange=e=>{ SEC.axis=e.target.value; updatePlane(); };
+$("#secFlip").onchange=e=>{ SEC.flip=e.target.checked; updatePlane(); };
+$("#secPos").oninput=e=>{ SEC.pos=e.target.value/1000; updatePlane(); };
+$("#explode").oninput=e=>setExplode(e.target.value/1000);
+function setExplode(x){ EXPLODE=x; for(const g in GROUP_RANK) EXOFF[g]=GROUP_RANK[g]*26*x; poseDirty=true; updatePlane(); }
+let FLY=null, autoFly=null;
+function fly(id,instant){ if(!READY) return; if(autoFly){ clearTimeout(autoFly); autoFly=null; } const pr=PRESETS.find(p=>p.id===id)||PRESETS[0]; root.updateMatrixWorld(true); const box=new THREE.Box3();
+  if(pr.see&&!BODY.on) setBody(true);
+  const sel=P=>pr.vars?pr.vars.includes(NODES[P.node]&&NODES[P.node].var):pr.groups?(pr.groups.includes(P.group)&&(!pr.work||!P.body)):P.mesh.visible;
+  for(const P of PARTS){ if(!sel(P)) continue; P.mesh.updateMatrixWorld(true); box.expandByObject(P.mesh,true); }
+  if(box.isEmpty()) return; const c=box.getCenter(new V3()), rad=box.getSize(new V3()).length()/2, fov=camera.fov*D2R/2, fit=Math.min(1,camera.aspect);
+  const dist=rad/Math.sin(Math.atan(Math.tan(fov)*fit))*(pr.k||.9), to=c.clone().addScaledVector(new V3(...pr.dir).normalize(),Math.max(dist,90));
+  if(instant||REDUCED){ camera.position.copy(to); controls.target.copy(c); controls.update(); dirty=true; return; }
+  FLY={t:0,p0:camera.position.clone(),q0:controls.target.clone(),p1:to,q1:c}; }
+function stepFly(dt){ if(!FLY) return false; FLY.t=Math.min(1,FLY.t+dt/.9); const e=FLY.t<.5?2*FLY.t*FLY.t:1-Math.pow(-2*FLY.t+2,2)/2;
+  camera.position.lerpVectors(FLY.p0,FLY.p1,e); controls.target.lerpVectors(FLY.q0,FLY.q1,e); if(FLY.t>=1) FLY=null; return true; }
+
+/* =====================================================================================
+   LOOP, WIRING, TEST HOOKS
+   ===================================================================================== */
+let last=performance.now();
+function loop(t){ requestAnimationFrame(loop); const dt=Math.min(.05,(t-last)/1000); last=t; const flying=stepFly(dt); controls.update();
+  if(READY&&stepVars(dt)) poseDirty=true; if(READY&&poseDirty){ poseDirty=false; applyPose(); checkThresholds(); } doHover();
+  if(dirty||flying){ dirty=false; updateCaps(); renderer.render(scene,camera); } }
+function boot(){
+  $("#btnLeaf").onclick=turnLeafBack;
+  $("#btnHint").onclick=()=>{ const st=stage(); S.hint[st]=(S.hint[st]||0)+1; renderHint(); };
+  $("#btnSound").onclick=e=>{ soundOn=!soundOn; e.target.textContent="Sound: "+(soundOn?"on":"off"); e.target.setAttribute("aria-pressed",soundOn); };
+  $("#btnReset").onclick=reset; $("#mClose").onclick=hide; $("#modal").addEventListener("click",e=>{ if(e.target.id==="modal") hide(); });
+  document.addEventListener("keydown",e=>{ if(!$("#modal").classList.contains("show")) return; if(e.key==="Escape") hide();
+    if($("#mBody").dataset.id==="disc"){ if(e.key==="ArrowLeft") turnDisc(-1); if(e.key==="ArrowRight") turnDisc(1); } });
+  reset(); setInterval(tick,500); requestAnimationFrame(loop);
+  load().catch(err=>{ console.error(err); $("#loading").textContent="The model could not be loaded: "+err.message; });
+  window.__sim={get S(){return S;},get V(){return {...VALS};},get T(){return {...tgt};},get ready(){return READY;},
+    setA,settle,stepDial,spin,press,pullDraw,openCover,toggleCap,useKeyhole,takeJournal,takeTail,takeDoor,takeSpine,render,gatesAligned,drawFree,plugsUp,moveTile,insertKey,turnKey,turnLeafBack,reset,stepSlider,dropKey,solveTo,solveTiles,
+    finish(){ settleAll(); renderer.render(scene,camera); }, leverAt, slideAt, evalWith:over=>evalVars(over), /* relations evaluated at chosen variable values */
+    /* client coordinates of a part (its top centre, as posed), for driving real pointer input */
+    screenOf(id,where){ const P=PART_BY_ID[id]; if(!P) return null; P.mesh.updateMatrixWorld(true); const b=new THREE.Box3().setFromObject(P.mesh), c=b.getCenter(new V3()); if(where!=="centre") c.y=b.max.y; return toScreen(c); },
+    /* client coordinates of a rest-frame data point carried by a node */
+    screenOfPoint(p,node,group){ root.updateMatrixWorld(true); const v=new V3(...p).applyMatrix4(NM[node]||ID4); v.z+=EXOFF[group]||0; return toScreen(v.applyMatrix4(root.matrixWorld)); },
+    pickAt:(x,y)=>{ const h=pick(x,y); return h&&{part:h.P.id,node:h.P.node,control:h.ctl,solid:h.solid.P.id}; },
+    fly, setBody, hidePart:id=>hidePart(PART_BY_ID[id]), showHidden, isolate:g=>{ for(const k of DATA.groups) MODES[k]=k===g?"shown":"hidden"; applyModes(); }, setExplode:x=>{ $("#explode").value=x*1000; setExplode(x); }, setMode:(g,m)=>{ MODES[g]=m; const s=$("#gm_"+g); if(s) s.value=m; applyModes(); },
+    setSection:(on,axis,pos,flip)=>{ SEC.on=on; if(axis) SEC.axis=axis; if(pos!=null) SEC.pos=pos; SEC.flip=!!flip; $("#secOn").checked=on; $("#secAxis").value=SEC.axis; $("#secPos").value=SEC.pos*1000; $("#secFlip").checked=SEC.flip; updatePlane(); applyModes(); },
+    get parts(){ return PARTS.map(P=>({id:P.id,node:P.node,group:P.group,visible:P.mesh.visible,op:P.op})); }, get decals(){ return DECALS.length; }, camera, controls }; }
+boot();
+</script>
+</body>
+</html>

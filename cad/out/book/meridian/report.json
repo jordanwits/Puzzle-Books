@@ -1,0 +1,279 @@
+{
+ "module": "meridian",
+ "parts": [
+  {
+   "id": "meridian_latch_plate",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    102.75,
+    76.0,
+    26.0,
+    125.0,
+    182.0,
+    40.0
+   ],
+   "volume_mm3": 13847.2
+  },
+  {
+   "id": "meridian_hanger",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    103.5,
+    138.0,
+    11.0,
+    119.0,
+    182.0,
+    26.0
+   ],
+   "volume_mm3": 1801.9
+  },
+  {
+   "id": "meridian_saddle_r_cap",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    103.5,
+    170.0,
+    5.0,
+    106.75,
+    182.0,
+    11.0
+   ],
+   "volume_mm3": 143.9
+  },
+  {
+   "id": "meridian_saddle_l_base",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    35.0,
+    170.0,
+    4.0,
+    41.0,
+    182.0,
+    11.0
+   ],
+   "volume_mm3": 329.7
+  },
+  {
+   "id": "meridian_saddle_l_cap",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    35.0,
+    170.0,
+    11.0,
+    41.0,
+    182.0,
+    17.0
+   ],
+   "volume_mm3": 265.7
+  },
+  {
+   "id": "meridian_rock",
+   "node": "rock",
+   "role": "printed",
+   "bbox": [
+    28.5,
+    138.0,
+    6.0,
+    117.0,
+    181.0,
+    30.5
+   ],
+   "volume_mm3": 12857.7
+  },
+  {
+   "id": "meridian_follower",
+   "node": "meridian_follower",
+   "role": "hardware",
+   "bbox": [
+    110.0,
+    139.6,
+    16.0,
+    114.0,
+    143.6,
+    27.5
+   ],
+   "volume_mm3": 39.9
+  },
+  {
+   "id": "meridian_carriage",
+   "node": "carriage",
+   "role": "printed",
+   "bbox": [
+    99.5,
+    112.25,
+    17.05,
+    119.85,
+    127.75,
+    42.5
+   ],
+   "volume_mm3": 2075.4
+  },
+  {
+   "id": "meridian_carriage_floor",
+   "node": "carriage",
+   "role": "printed",
+   "bbox": [
+    102.5,
+    112.25,
+    30.25,
+    119.0,
+    127.75,
+    31.5
+   ],
+   "volume_mm3": 303.6
+  },
+  {
+   "id": "meridian_ball",
+   "node": "carriage",
+   "role": "hardware",
+   "bbox": [
+    102.5,
+    118.5,
+    29.42,
+    105.5,
+    121.5,
+    32.42
+   ],
+   "volume_mm3": 14.1
+  },
+  {
+   "id": "meridian_knob",
+   "node": "plunger",
+   "role": "printed",
+   "bbox": [
+    107.05,
+    114.0,
+    38.5,
+    117.55,
+    126.0,
+    42.5
+   ],
+   "volume_mm3": 407.1
+  },
+  {
+   "id": "meridian_pin",
+   "node": "plunger",
+   "role": "hardware",
+   "bbox": [
+    111.0,
+    119.0,
+    30.3,
+    113.0,
+    121.0,
+    41.2
+   ],
+   "volume_mm3": 34.2
+  },
+  {
+   "id": "meridian_detent_spring",
+   "node": "carriage",
+   "role": "spring",
+   "bbox": [
+    102.5,
+    118.5,
+    32.22,
+    105.5,
+    121.5,
+    38.7
+   ],
+   "volume_mm3": 6.2
+  },
+  {
+   "id": "meridian_knob_spring",
+   "node": "meridian_knob_spring",
+   "role": "spring",
+   "bbox": [
+    113.95,
+    118.75,
+    31.37,
+    116.45,
+    121.25,
+    41.03
+   ],
+   "volume_mm3": 2.8
+  },
+  {
+   "id": "meridian_rock_spring",
+   "node": "meridian_rock_spring",
+   "role": "spring",
+   "bbox": [
+    110.0,
+    153.0,
+    15.75,
+    114.0,
+    157.0,
+    22.25
+   ],
+   "volume_mm3": 15.1
+  },
+  {
+   "id": "meridian_ticks",
+   "node": "fixed",
+   "role": "paper",
+   "bbox": [
+    99.2,
+    83.6,
+    42.1,
+    102.6,
+    174.4,
+    42.5
+   ],
+   "volume_mm3": 19.3
+  },
+  {
+   "id": "meridian_index",
+   "node": "carriage",
+   "role": "paper",
+   "bbox": [
+    103.6,
+    119.6,
+    42.1,
+    106.4,
+    120.4,
+    42.5
+   ],
+   "volume_mm3": 0.9
+  }
+ ],
+ "invalid": [],
+ "outside_envelope": [],
+ "poses": {
+  "rest": [],
+  "p1_free": [],
+  "leaf_open": [],
+  "p2_open": [],
+  "p4_open": [],
+  "p5_key_in": [],
+  "p5_open": [],
+  "p6_press_blind": [],
+  "p6_open": [],
+  "p6_click_m20_pressed": [],
+  "p6_click_p30_pressed": [],
+  "p6_target_mid": [],
+  "p6_target_touch": [],
+  "p6_rock_hi_only": [],
+  "p6_slider_p14": []
+ },
+ "notes": [
+  "FLAW: the written spec has the pin's last 2 mm trip the catch, and layout's post top at Z 25.5 under a 4 mm latch plate (Z 26..30) with the pin resting above it leaves only about 2.2 mm of the 7 mm for the arm, which against a catch with 2 mm engagement releases with no margin. FIX: the arm is pushed through a \u00d82 steel transfer pin standing on the arm's top face and guided in the plate's through-hole and a sleeve; the pin meets it after 2.8 mm and pushes it 4.2 mm, rocking the shaft 7.04 deg.",
+  "FLAW: a straight post on the arm cannot reach into the plate, because its top swings about 1.9 mm toward the tail over a 4 mm stroke while the neighbouring blind holes leave only 2.3 mm between them. FIX: the transfer pin sits on the arm top 5 mm above the axis, where the contact only drifts 0.6 mm and the pin itself never moves sideways.",
+  "FLAW: a vertical tooth face touching the pin on its centreline sits 19 mm above the rock axis, so it swings about 2.3 mm toward the tail as it drops and would drag the drawer in against its spring before letting go. FIX: the tooth face is tilted 28 deg so its normal at the contact passes through the rock axis (contact 0.75 mm below the pin centreline, 2 mm engagement measured vertically); the drawer spring gives no torque on the shaft and the face slides off the pin, pinching it by at most 0.02 mm.",
+  "FLAW: 10 x 10 arms rocked down 7 deg would put the arm tips 1.6 mm into the tray floor. FIX: both arms taper underneath from Z 6 at the bar to Z 10 at the tips.",
+  "FLAW: layout's keel (Z 18..40) leaves 0.25 mm of wall under a \u00d83.5 bolt hole at Z 20. FIX: the keel runs down to Z 17.05 for a 1.2 mm wall (inside the envelope).",
+  "DEVIATION: the latch plate starts at X 102.75 instead of 104 (still 0.25 mm clear of the keel) to carry the detent notch row: a 90 deg V notch, 1.2 mm deep, at every click, for the \u00d83 steel ball at X 104.",
+  "DEVIATION: the right arm's post is replaced by the steel transfer pin (meridian_follower, own node driven by `rock` at 0.5969 mm per degree) and a sleeve hung under the plate; the pin presses the arm at ROCK_RIGHT_TIP.",
+  "DEVIATION: the left saddle base stands on the tray floor (Z 4) and is held by two M2 x 6 self-tapping screws up through the floor from the back (tray_cuts: \u00d82.4 holes at X 36.6 and 39.4, Y 176); M3 does not fit, since under the \u00d88.4 journal bore there is only 2.8 mm of material in a 6 mm wide block, and two screws also stop the saddle turning. The cap is screwed to the base (screws not modelled).",
+  "DEVIATION: the latch-plate frame is screwed down through the face plate with four M2 countersunk self-tapping screws at X 123.4, Y 90, 128, 152, 174 into two flanges X 122..125 (Y 82.5..135.5 and 144.5..181.5, clear of the shell's bosses); face_cuts carry the \u00d82.4 holes with 90 deg countersinks \u00d84.0 at the face. M3 does not fit: a 3 mm flange cannot hold an M3 pilot, and an M3 countersink (\u00d86) would break into the slot edge at X 121; the M2 countersink rim stays 0.4 mm from the slot edge.",
+  "SERVICE OVERRIDE (rule 3): with the back skin off, push a \u00d81.5 pin (a straightened paper clip) straight up through the \u00d82 hole in the tray floor at X 45, Y 180.2: it lifts the head side of the rock shaft's bar, 4.2 mm beyond the axis, so the shaft rocks the same way as the plunger drives it and the tooth drops. About 0.25 mm of push frees the drawer and 0.48 mm gives the full rock; the return spring needs roughly 10 N at the pin. Pushing up under either arm would lift the tooth instead, so the hole is on the far side of the axis.",
+  "REQUEST: shell: put a matching \u00d82 hole (or a hole under the label) in the back skin at the override hole, and apply meridian.tray_cuts (two \u00d82.4 saddle screw holes and the \u00d82 override hole) to the tray floor.",
+  "REQUEST: keylock: keep X 99.25..103.5 clear above Z 16.8 for Y 76..182 apart from the bolt itself (the keel and its cheek sweep it); the bolt tip at X 103 stays 0.25 mm clear of the latch plate.",
+  "DEVIATION (keylock request): the keel is 14 mm long (Y 113..127 at 0 deg) where the bolt runs, thickened under the latch plate to X 103.25 (Z 17..25.5), with a 45 deg ramp on each Y end facing the bolt, 3.75 mm deep in X, so a bolt left extended is pushed back as the slider returns and snaps into the keel's hole at 0 deg; the keel above Z 30 stays 15.5 mm long.",
+  "REQUEST: shell: apply meridian.face_cuts (26 tick inlay pockets 0.4 mm deep, X 99.2..102.6) to the face plate.",
+  "Rock relation for the viewer: rock = max(0, plunger - 2.8) * 1.6752 deg/mm with the slider at +12 deg (rock stays 0 at every other click); the follower node follows `rock` by itself."
+ ]
+}

@@ -1,0 +1,685 @@
+{
+ "module": "compass",
+ "parts": [
+  {
+   "id": "compass_bracket",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    34.0,
+    92.0,
+    21.8,
+    99.25,
+    158.0,
+    40.0
+   ],
+   "volume_mm3": 13653.0
+  },
+  {
+   "id": "compass_post",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    53.0,
+    114.0,
+    21.8,
+    75.0,
+    136.0,
+    41.0
+   ],
+   "volume_mm3": 3067.0
+  },
+  {
+   "id": "compass_spacer_a",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    51.0,
+    112.0,
+    27.8,
+    77.0,
+    138.0,
+    29.8
+   ],
+   "volume_mm3": 670.2
+  },
+  {
+   "id": "compass_spacer_b",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    51.0,
+    112.0,
+    32.8,
+    77.0,
+    138.0,
+    34.6
+   ],
+   "volume_mm3": 603.2
+  },
+  {
+   "id": "compass_dial",
+   "node": "dial",
+   "role": "printed",
+   "bbox": [
+    32.0,
+    93.0,
+    34.8,
+    96.0,
+    157.0,
+    42.5
+   ],
+   "volume_mm3": 11223.7
+  },
+  {
+   "id": "compass_pointer",
+   "node": "dial",
+   "role": "printed",
+   "bbox": [
+    63.47,
+    148.49,
+    42.5,
+    64.53,
+    156.3,
+    42.55
+   ],
+   "volume_mm3": 0.4
+  },
+  {
+   "id": "compass_cam",
+   "node": "dial",
+   "role": "printed",
+   "bbox": [
+    39.0,
+    100.0,
+    34.8,
+    89.0,
+    150.0,
+    37.4
+   ],
+   "volume_mm3": 3906.3
+  },
+  {
+   "id": "compass_pin_cam",
+   "node": "dial",
+   "role": "hardware",
+   "bbox": [
+    75.23,
+    136.23,
+    33.0,
+    78.23,
+    139.23,
+    36.4
+   ],
+   "volume_mm3": 24.0
+  },
+  {
+   "id": "compass_wheel1_hub",
+   "node": "wheel1",
+   "role": "printed",
+   "bbox": [
+    43.05,
+    104.05,
+    30.0,
+    84.95,
+    145.95,
+    32.6
+   ],
+   "volume_mm3": 2861.4
+  },
+  {
+   "id": "compass_wheel1_ring",
+   "node": "wheel1",
+   "role": "printed",
+   "bbox": [
+    39.0,
+    100.03,
+    30.0,
+    89.0,
+    150.0,
+    32.6
+   ],
+   "volume_mm3": 1598.1
+  },
+  {
+   "id": "compass_pin_w1f",
+   "node": "wheel1",
+   "role": "hardware",
+   "bbox": [
+    49.77,
+    110.77,
+    31.0,
+    52.77,
+    113.77,
+    34.4
+   ],
+   "volume_mm3": 24.0
+  },
+  {
+   "id": "compass_pin_w1b",
+   "node": "wheel1",
+   "role": "hardware",
+   "bbox": [
+    75.23,
+    110.77,
+    28.1,
+    78.23,
+    113.77,
+    31.6
+   ],
+   "volume_mm3": 24.7
+  },
+  {
+   "id": "compass_wheel2_hub",
+   "node": "wheel2",
+   "role": "printed",
+   "bbox": [
+    42.88,
+    103.88,
+    25.0,
+    85.12,
+    146.12,
+    27.6
+   ],
+   "volume_mm3": 2872.7
+  },
+  {
+   "id": "compass_wheel2_ring",
+   "node": "wheel2",
+   "role": "printed",
+   "bbox": [
+    39.0,
+    100.0,
+    25.0,
+    89.0,
+    150.0,
+    27.6
+   ],
+   "volume_mm3": 1598.1
+  },
+  {
+   "id": "compass_pin_w2f",
+   "node": "wheel2",
+   "role": "hardware",
+   "bbox": [
+    49.77,
+    136.23,
+    26.0,
+    52.77,
+    139.23,
+    29.5
+   ],
+   "volume_mm3": 24.7
+  },
+  {
+   "id": "compass_lever",
+   "node": "lever",
+   "role": "printed",
+   "bbox": [
+    49.0,
+    90.64,
+    25.0,
+    67.82,
+    102.22,
+    37.2
+   ],
+   "volume_mm3": 779.3
+  },
+  {
+   "id": "compass_lever_pin",
+   "node": "slide",
+   "role": "hardware",
+   "bbox": [
+    51.0,
+    97.22,
+    25.2,
+    54.0,
+    100.22,
+    37.6
+   ],
+   "volume_mm3": 87.7
+  },
+  {
+   "id": "compass_slide",
+   "node": "slide",
+   "role": "printed",
+   "bbox": [
+    42.0,
+    60.0,
+    24.0,
+    78.0,
+    102.22,
+    37.6
+   ],
+   "volume_mm3": 1664.1
+  },
+  {
+   "id": "compass_lever_spring",
+   "node": "compass_lever_spring",
+   "role": "spring",
+   "bbox": [
+    57.3,
+    89.3,
+    28.3,
+    59.7,
+    95.7,
+    30.7
+   ],
+   "volume_mm3": 4.7
+  },
+  {
+   "id": "compass_guide_stud0",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    44.5,
+    79.5,
+    34.75,
+    51.5,
+    86.5,
+    40.0
+   ],
+   "volume_mm3": 97.9
+  },
+  {
+   "id": "compass_guide_screw0",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    47.0,
+    82.0,
+    32.3,
+    49.0,
+    84.0,
+    40.0
+   ],
+   "volume_mm3": 24.2
+  },
+  {
+   "id": "compass_guide_nut0",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    45.5,
+    80.5,
+    32.65,
+    50.5,
+    85.5,
+    34.75
+   ],
+   "volume_mm3": 25.4
+  },
+  {
+   "id": "compass_guide_stud1",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    64.5,
+    79.5,
+    34.75,
+    71.5,
+    86.5,
+    40.0
+   ],
+   "volume_mm3": 97.9
+  },
+  {
+   "id": "compass_guide_screw1",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    67.0,
+    82.0,
+    32.3,
+    69.0,
+    84.0,
+    40.0
+   ],
+   "volume_mm3": 24.2
+  },
+  {
+   "id": "compass_guide_nut1",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    65.5,
+    80.5,
+    32.65,
+    70.5,
+    85.5,
+    34.75
+   ],
+   "volume_mm3": 25.4
+  },
+  {
+   "id": "compass_slide_stop",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    29.5,
+    77.0,
+    33.5,
+    36.95,
+    89.0,
+    40.0
+   ],
+   "volume_mm3": 469.2
+  },
+  {
+   "id": "compass_slide_rest",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    78.05,
+    77.0,
+    33.5,
+    84.5,
+    89.0,
+    40.0
+   ],
+   "volume_mm3": 473.6
+  },
+  {
+   "id": "compass_slide_spring",
+   "node": "compass_slide_spring",
+   "role": "spring",
+   "bbox": [
+    30.75,
+    83.2,
+    34.5,
+    42.25,
+    86.8,
+    38.1
+   ],
+   "volume_mm3": 13.4
+  },
+  {
+   "id": "compass_detent_ball",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    62.5,
+    152.5,
+    34.98,
+    65.5,
+    155.5,
+    37.98
+   ],
+   "volume_mm3": 14.1
+  },
+  {
+   "id": "compass_detent_spring",
+   "node": "fixed",
+   "role": "spring",
+   "bbox": [
+    62.5,
+    152.5,
+    30.8,
+    65.5,
+    155.5,
+    35.18
+   ],
+   "volume_mm3": 6.2
+  },
+  {
+   "id": "compass_tick00",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    63.55,
+    158.0,
+    42.5,
+    64.45,
+    160.5,
+    42.55
+   ],
+   "volume_mm3": 0.1
+  },
+  {
+   "id": "compass_tick01",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    76.26,
+    155.33,
+    42.5,
+    77.57,
+    157.02,
+    42.55
+   ],
+   "volume_mm3": 0.1
+  },
+  {
+   "id": "compass_tick02",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    87.05,
+    148.05,
+    42.5,
+    88.68,
+    149.68,
+    42.55
+   ],
+   "volume_mm3": 0.1
+  },
+  {
+   "id": "compass_tick03",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    94.33,
+    137.26,
+    42.5,
+    96.02,
+    138.57,
+    42.55
+   ],
+   "volume_mm3": 0.1
+  },
+  {
+   "id": "compass_tick04",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    97.0,
+    124.55,
+    42.5,
+    99.5,
+    125.45,
+    42.55
+   ],
+   "volume_mm3": 0.1
+  },
+  {
+   "id": "compass_tick05",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    94.33,
+    111.43,
+    42.5,
+    96.02,
+    112.74,
+    42.55
+   ],
+   "volume_mm3": 0.1
+  },
+  {
+   "id": "compass_tick06",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    87.05,
+    100.32,
+    42.5,
+    88.68,
+    101.95,
+    42.55
+   ],
+   "volume_mm3": 0.1
+  },
+  {
+   "id": "compass_tick07",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    76.26,
+    92.98,
+    42.5,
+    77.57,
+    94.67,
+    42.55
+   ],
+   "volume_mm3": 0.1
+  },
+  {
+   "id": "compass_tick08",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    63.55,
+    89.5,
+    42.5,
+    64.45,
+    92.0,
+    42.55
+   ],
+   "volume_mm3": 0.1
+  },
+  {
+   "id": "compass_tick09",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    50.43,
+    92.98,
+    42.5,
+    51.74,
+    94.67,
+    42.55
+   ],
+   "volume_mm3": 0.1
+  },
+  {
+   "id": "compass_tick10",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    39.32,
+    100.32,
+    42.5,
+    40.95,
+    101.95,
+    42.55
+   ],
+   "volume_mm3": 0.1
+  },
+  {
+   "id": "compass_tick11",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    31.98,
+    111.43,
+    42.5,
+    33.67,
+    112.74,
+    42.55
+   ],
+   "volume_mm3": 0.1
+  },
+  {
+   "id": "compass_tick12",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    28.5,
+    124.55,
+    42.5,
+    31.0,
+    125.45,
+    42.55
+   ],
+   "volume_mm3": 0.1
+  },
+  {
+   "id": "compass_tick13",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    31.98,
+    137.26,
+    42.5,
+    33.67,
+    138.57,
+    42.55
+   ],
+   "volume_mm3": 0.1
+  },
+  {
+   "id": "compass_tick14",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    39.32,
+    148.05,
+    42.5,
+    40.95,
+    149.68,
+    42.55
+   ],
+   "volume_mm3": 0.1
+  },
+  {
+   "id": "compass_tick15",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    50.43,
+    155.33,
+    42.5,
+    51.74,
+    157.02,
+    42.55
+   ],
+   "volume_mm3": 0.1
+  }
+ ],
+ "invalid": [],
+ "outside_envelope": [],
+ "poses": {
+  "rest": [],
+  "p1_free": [],
+  "leaf_open": [],
+  "p2_open": [],
+  "p4_open": [],
+  "p5_key_in": [],
+  "p5_open": [],
+  "p6_press_blind": [],
+  "p6_open": [],
+  "p2_leg1_NE": [],
+  "p2_leg2_S": [],
+  "p2_half_click": [],
+  "p2_click_before_W": [],
+  "p2_nose_dropped": [],
+  "p2_drag_mid": [],
+  "p2_released": []
+ },
+ "notes": [
+  "FLAW: the spec puts the fence at bearing 180 and runs the slide along X, so while the cam drags the lever the fence slides 5 mm sideways inside the gates (about 11.7 deg at the rim); gates 1.5x the fence width cannot allow that, and no gate can both accept the demo's symmetric +-11.5 deg and reject 22.5 deg. FIX: each gate is 11.45 mm wide (4.8x the 2.4 mm fence) and asymmetric about the fence; the fence drops for wheel offsets -16.5..+5 deg and the full release works for -4.5..+5 deg. Every state the player can reach by clicks is 0 or +-2.5 deg off (accepted) or at least 20 deg off (rejected), so the lock gives the demo's answer in every reachable state.",
+  "DEVIATION: the bracket standoff at (40, 98) sits in the lever's corridor, so the lever pivot is at (52.5, 98.72), 14 mm from the nose; the lever drops 11.48 deg (lever hi).",
+  "DEVIATION: at the key lock's request the bracket reaches X 99.25 over Y 111..140 (layout BRACKET x1 = 94) to lid its rotor and bolt channel, and has five O2.4 holes at (51.3, 125), (59.6, 137.6), (68.4, 137.6), (92, 114), (92, 126).",
+  "DEVIATION: layout moved CAP_PIVOT to (CX, CY + 6.5), on the keyway's long side, after this module reported only 0.5 mm of wall at the old point; the O2 x 3 pivot hole now has 3 mm of wall to the keyway, and the post's D-flat was moved to the -Y side so the hole does not break through it.",
+  "DEVIATION: the detent ball clicks into 16 radial grooves in the dial's underside at r 26..31.6 (bearing 0, ball on a column of the bracket), so the silk-bronze dial carries the light detent load; every other place is blocked (the diagonals by the bracket standoffs, E/N/W by the envelope edge, S by the lever).",
+  "DEVIATION: the detent ball is modelled pressed down onto the land between notches (top 0.02 below the dial), because a node cannot make it rise at each click; selftest shows it rises 0.38 mm into a notch at every 22.5 deg.",
+  "DEVIATION: the post has a D-flat at 7 mm on the -Y side that keys the two fixed spacers and the bracket, so a wheel never drags its neighbour; it goes in from above after the pack is stacked and is glued into the bracket. The flange retains the dial.",
+  "DEVIATION: each wheel is a splined hub carrying the drive pins plus a gated ring (16 teeth, 0.8 high), so re-indexing a ring moves its gate relative to its pins; the cam re-indexes on the dial's 16-tooth spline.",
+  "DEVIATION: the cam notch's hook face is undercut 15 deg at the end of the drag (1 deg when it first meets the nose) and has a 45 deg lead chamfer over its outer 0.5 mm, so a nose that drops only 0.4 mm (fence landing on a wrong wheel) is lifted out instead of hooked; the nose has a matching 18 deg neck. That lift-out was not checked with geometry.",
+  "DEVIATION: the dial needs supports under its ring when printed (its spline sleeve hangs below the body); every other printed part prints flat without supports (slide upside down, lever and bracket base down, post flange down).",
+  "DEVIATION: everything that hangs from the face plate is held by countersunk screws driven down through the plate from the instrument face (heads flush; Module.face_cuts carries each O-clearance hole with its 90 deg countersink). M2 (O2.4 through, O4.0 at the face, O1.6 x 6 pilot): the four bracket standoffs at (40, 98), (88, 98), (40, 152), (88, 152). M2 through-bolts with a nut and washer under the slide: the two slide guide studs at (48, 83) and (68, 83) (a head under the slide cannot pass its slot, so each stud goes in collar-up from above and the screw runs through it). M3 (O3.4 through, O6.4 at the face, O2.5 x 6 pilot): the slide end stop at (33.2, 79.5) and the slide rest stop at (81.3, 83), which is widened to X 84.5 for wall round the pilot. M3 does not fit the standoffs: an O6.4 countersink at 36.1 mm from the compass centre leaves only 0.6 mm of plate to the dial hole. The NE/SE/SW/NW labels moved out to r 42 so they do not sit on the standoff heads.",
+  "DEVIATION (design rule 3, service override): a O2.2 hole through the tray floor at (61, 78.2) (Module.tray_cuts) lines up with a 45 deg wedge on a tab hanging from the slide. To open the tail drawer without the combination: lift the back skin, push a O2 rod (a straightened paper clip, 40 mm) straight in through the hole; it meets the wedge 21.2 mm above the tray floor, and 5 mm more push drives the slide 5 mm toward -X to its chassis stop, so the hook lets the drawer spring out. Withdraw the rod and the return spring re-sets the slide.",
+  "REQUEST: shell: a matching O2.2 hole through the back skin at (61, 78.2), under the back-cover label, for the override rod.",
+  "REQUEST: compartments: the hook reaches over the tail-zone wall at Z 34.8 (wall top 34.5) and down to Z 34.8 over the drawer at Y 60..67.4, X 48..60.5; keep the drawer's top at or below Z 34.25 there and the striker pin O3 at (60, 69)."
+ ]
+}

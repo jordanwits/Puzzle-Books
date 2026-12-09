@@ -1,0 +1,221 @@
+{
+ "module": "keylock",
+ "parts": [
+  {
+   "id": "keylock_housing",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    49.3,
+    114.0,
+    9.5,
+    74.7,
+    140.0,
+    21.8
+   ],
+   "volume_mm3": 3698.1
+  },
+  {
+   "id": "keylock_frame",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    44.0,
+    114.0,
+    4.5,
+    88.0,
+    131.0,
+    9.5
+   ],
+   "volume_mm3": 1698.4
+  },
+  {
+   "id": "keylock_rotor",
+   "node": "rotor",
+   "role": "printed",
+   "bbox": [
+    56.0,
+    117.0,
+    18.0,
+    72.05,
+    133.0,
+    21.6
+   ],
+   "volume_mm3": 543.6
+  },
+  {
+   "id": "keylock_crank_pin",
+   "node": "rotor",
+   "role": "hardware",
+   "bbox": [
+    62.5,
+    118.5,
+    6.5,
+    65.5,
+    121.5,
+    21.0
+   ],
+   "volume_mm3": 102.5
+  },
+  {
+   "id": "keylock_ball",
+   "node": "keylock_ball",
+   "role": "hardware",
+   "bbox": [
+    62.5,
+    132.4,
+    18.3,
+    65.5,
+    135.4,
+    21.3
+   ],
+   "volume_mm3": 14.1
+  },
+  {
+   "id": "keylock_ball_spring",
+   "node": "keylock_ball_spring",
+   "role": "spring",
+   "bbox": [
+    62.7,
+    135.2,
+    18.5,
+    65.3,
+    138.7,
+    21.1
+   ],
+   "volume_mm3": 4.3
+  },
+  {
+   "id": "keylock_carrier",
+   "node": "bolt",
+   "role": "printed",
+   "bbox": [
+    57.0,
+    116.0,
+    6.0,
+    86.0,
+    129.0,
+    21.2
+   ],
+   "volume_mm3": 1269.9
+  },
+  {
+   "id": "keylock_bolt",
+   "node": "bolt",
+   "role": "hardware",
+   "bbox": [
+    81.0,
+    118.5,
+    18.5,
+    103.0,
+    121.5,
+    21.5
+   ],
+   "volume_mm3": 154.5
+  },
+  {
+   "id": "keylock_bolt_spring",
+   "node": "keylock_bolt_spring",
+   "role": "spring",
+   "bbox": [
+    45.75,
+    121.0,
+    6.1,
+    57.25,
+    124.0,
+    9.1
+   ],
+   "volume_mm3": 10.8
+  },
+  {
+   "id": "keylock_guide",
+   "node": "fixed",
+   "role": "printed",
+   "bbox": [
+    90.0,
+    115.5,
+    14.5,
+    99.25,
+    124.5,
+    21.8
+   ],
+   "volume_mm3": 492.8
+  },
+  {
+   "id": "keylock_key",
+   "node": "key_turn",
+   "role": "printed",
+   "bbox": [
+    53.6,
+    123.0,
+    11.25,
+    74.4,
+    127.0,
+    65.4
+   ],
+   "volume_mm3": 1145.1
+  },
+  {
+   "id": "keylock_cap",
+   "node": "cap",
+   "role": "printed",
+   "bbox": [
+    57.5,
+    118.5,
+    41.0,
+    70.5,
+    134.1,
+    42.5
+   ],
+   "volume_mm3": 195.4
+  },
+  {
+   "id": "keylock_cap_pin",
+   "node": "fixed",
+   "role": "hardware",
+   "bbox": [
+    63.0,
+    130.5,
+    38.0,
+    65.0,
+    132.5,
+    42.5
+   ],
+   "volume_mm3": 14.1
+  }
+ ],
+ "invalid": [],
+ "outside_envelope": [],
+ "poses": {
+  "rest": [],
+  "p1_free": [],
+  "leaf_open": [],
+  "p2_open": [],
+  "p4_open": [],
+  "p5_key_in": [],
+  "p5_open": [],
+  "p6_press_blind": [],
+  "p6_open": [],
+  "p5_turn_22.5": [],
+  "p5_turn_45": [],
+  "p5_turn_67.5": [],
+  "p5_bolt_held": [],
+  "p5_key_lift": [],
+  "p5_cap_half": []
+ },
+ "notes": [
+  "FLAW: the bolt at Z 20 (top 21.5) leaves 0.3 mm under the bracket underside (21.8), too little for a closed bore in a guide or carrier. FIX: the guide is a U-channel whose lid is the bracket underside; its side walls take the slider's shove (along Y), and the carrier holds the bolt in a snap-in cradle (glued).",
+  "FLAW: a flat 4 mm key with a rectangular shank cannot turn inside the 5 mm-wide keyway of the post and bracket. FIX: the key's shank is a 4 mm octagon (\u00d84.33 across corners) from the bracket up; the 9.5 mm-wide bit lies wholly below the bracket, so it also shoulders under the bracket when turned (key out only at 0).",
+  "FLAW: a 6 mm screwdriver turned 30 deg stays inside the 5 mm entry slot, so wards placed outside the slot cannot stop it. FIX: inner wards are arcs rising from the chamber floor inside the slot, and the key's bit is cut away from below (|u| < 3.5 mm) to pass over them; outer ward shelves stop wider blades.",
+  "FLAW (fixed in layout): CAP_PIVOT at (CX + 6.5, CY) sat 1.5 mm from the keyway's end; layout moved it to (CX, CY + 6.5), so the cap now turns on a closed boss (\u00d85.2, bore \u00d82.4); at 150 deg the disc is 3.1 mm clear of the keyway and the boss, which stays at the pivot, 1.4 mm.",
+  "DEVIATION: the bit is driven by the rotor slot directly above the ward chamber, and the crank pin reaches down through an arc slot in the chamber floor to the yoke under the lock; nothing of the drive sits in the key's path.",
+  "DEVIATION: the yoke slot has 5.5 mm of lost motion on its +X side: the pin only pulls; the spring alone extends the bolt, so a bolt held back by the carriage never back-drives the rotor (pose p5_bolt_held).",
+  "DEVIATION: extra variable keylock_ball (detent ball pushed back by the rotor rim) with relation 0.6*min(1, 3*abs(sin(key_turn*pi/90))); it is 0 at key_turn 0 and 90.",
+  "REQUEST: meridian \u2014 with the key turned back while the slider is away from 0 the bolt extends fully (tip X 103), so the keel needs ramped Y-ends (45 deg, at least 3.5 mm deep in X) that push the bolt back (tip chamfered 0.5 mm) so it snaps into the \u00d83.5 hole when the slider returns to 0.",
+  "REQUEST: compass \u2014 keep Z 41.0..42.5 clear (dial's dished centre, post flange) where the star cap swings: the cap sweeps up to 19.1 mm from the compass centre (inside the \u00d841 dish), within X 51.0..70.5, Y 118.5..143.7 about CAP_PIVOT (CX, CY + 6.5); post top flat at Z 41.0; \u00d82 x 3 press-fit hole at CAP_PIVOT as in layout.",
+  "REQUEST: compass \u2014 bracket underside flat over X 49..99.25, Y 111..140 (it is the lid of the bolt channel and of the rotor), with M2 screw holes at (51.3, 125), (59.6, 137.6), (68.4, 137.6) and two for the bolt guide at X 92; the 10 x 5 keyway runs through it at the compass centre.",
+  "Service override (design rule 3): with the back skin unclipped, push a \u00d81.5 mm steel rod (or a 1.5 mm hex key) up through the \u00d82 hole in the tray floor at X 81.5, Y 120; its tip rides a ramp in the bolt carrier and withdraws the bolt 5 mm when it is 11.5 mm past the floor's outer face (Z 2.5), the bolt clearing the keel from 9 mm on, and it stops against the carrier at 11.9 mm, with or without the key; pull the rod out and the spring re-extends the bolt. The hole is returned as a tray_cut.",
+  "The star cap is held down only by the closed leaf above it, as the face allows nothing above Z 42.5.",
+  "Print orientations \u2014 housing floor-down (outer ward shelves stepped to 1.5 mm overhangs), rotor top-down, carrier on its plate, key flat, cap top-up; no supports."
+ ]
+}
