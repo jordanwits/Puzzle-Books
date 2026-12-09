@@ -93,11 +93,18 @@ RAIL_SCREW_X = 8.8                            # head Ø6.0 spans X 5.8..11.8: in
 GUTTER_SCREWS = [(RAIL_SCREW_X, y) for y in (12.3, 45.0, 85.0, 125.0, 165.0, 205.0, 227.7)]   # M3 x 6, Z 40..46
 GUIDE_SCREWS = [(76.6, 50.0), (76.6, 59.0), (93.2, 50.0), (93.2, 59.0)]                       # M3 x 6, Z 40..46
 FACE_LEN = 6.0
-LEAF_SCREWS_BED = [(20.0, 85.0), (20.0, 130.0), (82.0, 130.0), (125.0, 130.0), (20.0, 180.0), (82.0, 185.0),
-                   (125.0, 185.0)]                                                            # M2 x 4, Z 42.5..46.5
-LEAF_SCREWS_RIM = [(40.0, 20.0), (125.0, 20.0), (30.0, 45.0), (130.0, 45.0), (40.0, 215.0), (82.0, 225.0),
-                   (125.0, 215.0), (154.5, 40.0), (154.5, 130.0), (154.5, 225.0)]             # M2 x 6, Z 42.5..48.5
 RAIL_SCREWS = [(150.5, y) for y in (70.0, 110.0, 150.0, 190.0)]                              # M2 x 8, Z 42.5..50.5
+# Back plate: snap-fitted (D44). Only the four rim screws at the latch end stay: a pull on the latched leaf comes down
+# the hook into the DRAW bar, and the bar bears on the back plate, so there the plate is loaded away from the frame.
+LATCH_SCREWS = [(40.0, 20.0), (125.0, 20.0), (30.0, 45.0), (130.0, 45.0)]                    # M2 x 6, Z 42.5..48.5
+# Everywhere else the plate is held by snap lips along both long edges and located by press pegs where screws were.
+PEGS = [(19.5, 85.0), (19.5, 130.0), (82.0, 130.0), (125.0, 130.0), (19.5, 180.0), (82.0, 185.0), (125.0, 185.0),
+        (40.0, 215.0), (82.0, 225.0), (125.0, 215.0), (153.0, 40.0), (153.0, 130.0), (153.0, 225.0)]
+PEG_D, PEG_H, PEG_HOLE_H = 2.0, 1.0, 1.3       # press pegs on the plate, size-for-size into Ø2 x 1.3 holes in the frame
+SKIRT = 2.0                                    # frame band round the plate's long edges, Z 42.5..43.3
+XS0, XS1 = AXX + SKIRT, 157.0 - SKIRT          # 17.0, 155.0: skirt inner faces
+LIP_W, LIP_Z1 = 0.6, Z0 + 0.4                  # snap lip on each skirt, 0.6 into the opening, Z 42.5..42.9
+PLATE_GAP = 0.1                                # plate edge to skirt and to lip
 RAMP = math.radians(40.0)
 LIP_UNDERCUT = math.radians(5.0)
 
@@ -286,20 +293,36 @@ def make_frame():
     for mx, my in L.CLOSURE_MAGNETS:
         cuts.append(zcyl(mx, my, 48.7, Z_TOP + 1, 6.0))
     body = cut_all(body, cuts)
+    body = body.fuse(snap_skirts())
     for h in HINGES:
         body = body.cut(notch_cut(h["notch"])).cut(ycyl(AXX, AXZ, BORE_R, *h["bore"]))
-    cuts = [zcyl(x, y, Z_BACK1 - 0.05, Z0 + 4.0 + 0.3, M2["pilot"]) for x, y in LEAF_SCREWS_BED]
-    cuts += [zcyl(x, y, Z_BACK1 - 0.05, Z0 + 6.0 + 0.3, M2["pilot"]) for x, y in LEAF_SCREWS_RIM]
+    cuts = [zcyl(x, y, Z_BACK1 - 0.05, Z_BACK1 + PEG_HOLE_H, PEG_D) for x, y in PEGS]
+    cuts += [zcyl(x, y, Z_BACK1 - 0.05, Z0 + 6.0 + 0.3, M2["pilot"]) for x, y in LATCH_SCREWS]
     cuts += [zcyl(x, y, Z_BACK1 - 0.05, Z_FLOOR0 + 0.05, M2["hole"]) for x, y in RAIL_SCREWS]
     return cut_all(body, cuts)
 
 
+def snap_skirts():
+    """Frame bands under the back plate's two long edges, each with a snap lip along its foot. The plate's edges are
+    rebated so its upper half runs over the lip: hook one long edge under its lip, bow the plate ~5 mm and press the
+    other edge home. The frame prints top face down, so each lip is a 0.6 mm overhang on the last layers."""
+    out = []
+    for xa, xb, xl in ((AXX, XS0, (XS0, XS0 + LIP_W)), (XS1, 157.0, (XS1 - LIP_W, XS1))):
+        out.append(box(xa, 3.0, Z0, xb, 237.0, Z_BACK1 + 0.01))
+        out.append(box(xl[0], 3.0, Z0, xl[1], 237.0, LIP_Z1))
+    return fuse_all(out)
+
+
 def make_back():
-    b = box(AXX, 3.0, Z0, 157.0, 237.0, Z_BACK1)
+    """Back plate, snap-fitted between the frame's skirts: a 0.4 mm flange each side over the lips, pegs on top."""
+    g = PLATE_GAP
+    b = box(XS0 + g, 3.0, LIP_Z1, XS1 - g, 237.0, Z_BACK1)
+    b = b.fuse(box(XS0 + LIP_W + g, 3.0, Z0, XS1 - LIP_W - g, 237.0, LIP_Z1 + 0.01))
+    b = b.fuse(fuse_all([zcyl(x, y, Z_BACK1 - 0.01, Z_BACK1 + PEG_H, PEG_D) for x, y in PEGS]))
     b = b.cut(box(POCKET[0], TAB[1] - 2 - TRAVEL - 0.5, Z0 - 1, POCKET[2], POCKET[3], Z_BACK1 + 1))
     for h in HINGES:
         b = b.cut(notch_cut(h["notch"]))
-    for x, y in LEAF_SCREWS_BED + LEAF_SCREWS_RIM + RAIL_SCREWS:
+    for x, y in LATCH_SCREWS + RAIL_SCREWS:
         b = b.cut(csk_hole(x, y, Z0, M2, Z_BACK1 + 0.1))
     return b
 
@@ -481,10 +504,9 @@ def build() -> kit.Module:
         P.append(Part(f"leaf_guide_screw{i}", csk_screw(x, y, L.Z_FACE0, M3, FACE_LEN), color=C["steel"],
                       name=f"Keeper guide screw M3x6 ({i + 1})", material="steel", role="hardware", metal=True,
                       touches=("leaf_keeper_guide", "shell_face"), tol=0.05, ang=0.3))
-    for i, (x, y) in enumerate(LEAF_SCREWS_BED + LEAF_SCREWS_RIM):
-        ln = 4.0 if i < len(LEAF_SCREWS_BED) else 6.0
-        P.append(Part(f"leaf_layer_screw{i}", csk_screw(x, y, Z0, M2, ln), node="leaf", color=C["steel"],
-                      name=f"Leaf layer screw M2x{ln:g} ({i + 1})", material="steel", role="hardware", metal=True,
+    for i, (x, y) in enumerate(LATCH_SCREWS):
+        P.append(Part(f"leaf_layer_screw{i}", csk_screw(x, y, Z0, M2, 6.0), node="leaf", color=C["steel"],
+                      name=f"Back plate latch-end screw M2x6 ({i + 1})", material="steel", role="hardware", metal=True,
                       touches=("leaf_back", "leaf_frame"), tol=0.05, ang=0.3))
     for i, (x, y) in enumerate(RAIL_SCREWS):
         P.append(Part(f"leaf_rail_screw{i}", csk_screw(x, y, Z0, M2, 8.0), node="leaf", color=C["steel"],
@@ -571,11 +593,16 @@ NOTES = [
     "(face_cuts), over the open spine channel and tail zone, clear of the tray wall top and the spine partition. Keeper "
     "guide: 4 x M3x6 the same way at (76.6, 50), (76.6, 59), (93.2, 50), (93.2, 59), into its side walls (widened to "
     "X 73.8..79.35 and 90.65..95.8, raised to Z 47.5; the DRAW rails moved out to X 64..70 and 100..106 to make room). "
-    "Leaf layers: the back plate is screwed into the frame by 17 x M2 countersunk from the back (Ø2.4 holes, Ø3.8 "
-    "countersinks flush at Z 42.5, Ø1.6 pilots in the frame): M2x4 under the bed at (20, 85), (20, 130), (82, 130), "
-    "(125, 130), (20, 180), (82, 185), (125, 185); M2x6 round the rim at (40, 20), (125, 20), (30, 45), (130, 45), "
-    "(40, 215), (82, 225), (125, 215), (154.5, 40), (154.5, 130), (154.5, 225); all clear of the DRAW bar's travel, "
-    "the plug bores and fingers, the keeper pocket, the closure magnets and the hinge notches. The floor is captive "
+    "Leaf layers (D44): the back plate snaps in. The frame has a 2 mm skirt down to Z 42.5 along both long edges "
+    "(X 15..17 and 155..157) with a 0.6 x 0.4 mm lip at its foot; the plate's edges are rebated so a 0.4 mm flange "
+    "runs over each lip (0.1 mm play, at least 0.4 mm engagement). Fit it by hooking one long edge under its lip, "
+    "bowing the plate about 5 mm (0.1% strain) and pressing the other edge home; prise it out from the fore edge. "
+    "Thirteen Ø2 x 1.0 press pegs on the plate, in Ø2 x 1.3 holes in the frame where the bed and head-end screws "
+    "were, keep the middle flat and stop it sliding. Four M2x6 countersunk screws stay at the latch end, at (40, 20), "
+    "(125, 20), (30, 45) and (130, 45), because a pull on the latched leaf comes down the hook into the DRAW bar and the "
+    "bar bears on the back plate there, loading the plate away from the frame: a snap must not carry a lock load. "
+    "All clear of the DRAW bar's travel, the plug bores and fingers, the keeper pocket, the closure magnets and the "
+    "hinge notches. The floor is captive "
     "(it slides in under the bed walls' 1.35 mm overhang and runs under the rail). The removable fore-edge rail is "
     "held by 4 x M2x8 from the back at X 150.5, Y 70, 110, 150, 190, through the back plate, frame and floor into "
     "Ø1.6 pilots in the rail: invisible when the book is closed, and under Harrow's back-of-leaf note sheet when it "
@@ -811,6 +838,32 @@ def selftest():
     # 11. nothing of the module above Z 52.5 at rest
     hi = {p.id: round(p.shape.bounding_box().max.Z, 3) for p in m.parts if p.shape.bounding_box().max.Z > Z_TOP + 1e-3}
     res.append(("nothing of the leaf module stands above Z 52.5 at rest", not hi, str(hi) or "none"))
+    # back-plate snap fit (D44): retained by the lips, located by the skirts and pegs, solid wall round each peg hole
+    bk, fr = P["leaf_back"].shape, P["leaf_frame"].shape
+    rest = vol(bk, fr)
+    drop = vol(Pos(0, 0, -0.3) * bk, fr)                     # plate pulled 0.3 off the frame meets both lips
+    side = [vol(Pos(dx, 0, 0) * bk, fr) for dx in (-0.15, 0.15)]   # 0.1 play each way, then the skirt
+    eng = min(XS0 + LIP_W - (XS0 + 2 * PLATE_GAP), (XS1 - 2 * PLATE_GAP) - (XS1 - LIP_W))
+    span = (XS1 - XS0) - 2 * PLATE_GAP
+    sag = math.sqrt(3 * span * (eng + PLATE_GAP) / 8)        # bow that shortens the plate past one lip
+    strain = 0.8 / 2 / (span ** 2 / (8 * sag))
+    res.append(("back plate snap: seated clear of the frame, pulled 0.3 mm off it hits the lips, moved 0.15 mm "
+                "sideways hits a skirt; worst-case lip engagement >= 0.4 mm; bowing it in strains it < 0.5%",
+                rest < 0.01 and drop > 1.0 and min(side) > 0.5 and eng >= 0.4 - 1e-9 and strain < 0.005,
+                f"seated {rest:.3f} mm3, pulled off {drop:.1f} mm3, sideways {side[0]:.1f}/{side[1]:.1f} mm3, "
+                f"engagement {eng:.2f} mm, bow {sag:.1f} mm at {100 * strain:.2f}% strain"))
+    thin = []
+    for x, y in PEGS:
+        ring = zcyl(x, y, Z_BACK1 + 0.01, Z_BACK1 + PEG_HOLE_H, PEG_D + 1.6).cut(
+            zcyl(x, y, Z_BACK1, Z_BACK1 + PEG_HOLE_H + 0.1, PEG_D))
+        miss = ring.volume - vol(ring, fr)
+        if miss > 0.01:
+            thin.append(((x, y), round(miss, 2)))
+    moving = [P[k].shape for k in P if k in ("leaf_draw_bar", "leaf_draw_hook") or k.startswith(("leaf_plug", "leaf_finger"))]
+    peg_hits = [((x, y), d) for x, y in PEGS for d in (0, TRAVEL)
+                for sh in moving if vol(Pos(0, -d, 0) * sh, zcyl(x, y, Z_BACK1 - 0.1, Z_BACK1 + PEG_HOLE_H + 0.1, PEG_D + 1.6)) > 0.01]
+    res.append((f"{len(PEGS)} back-plate pegs: 0.8 mm of solid frame round every hole, nothing moving within 0.8 mm "
+                "at DRAW 0 and fully drawn", not thin and not peg_hits, f"thin walls {thin}, near moving parts {peg_hits[:4]}"))
     return res
 
 

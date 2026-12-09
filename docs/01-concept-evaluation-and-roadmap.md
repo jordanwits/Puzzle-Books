@@ -429,6 +429,8 @@ Color comes from filament plus layer color swaps. The only manual finish is opti
 
 ### Per-unit cost (preliminary)
 
+> **Superseded 2026-12-09.** The CAD model puts a book at ~1.13 kg of filament, 60 screws and 22 springs, so materials are now ~$30–46 and the true unit cost ~$55–98, leaving ~$22–26 at $84.99. The new breakdown is in [shopping list §5](02-prototype-shopping-list.md#5-cost-of-one-finished-book). The tables below are kept for comparison.
+
 | Item | Est. cost |
 |---|---|
 | Filament ~650–810 g + 10% waste (mixed matte PLA/PETG/silk ≈ $18/kg avg) | $13–16 |
