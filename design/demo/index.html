@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Missing Professor — Playable Demo</title>
+<meta name="claude:search" content="A playable browser simulation of The Missing Professor, a mechanical escape-room puzzle book. You open the cover, solve a sliding map, dial a three-wheel compass combination lock, decode a cipher with a rotating disc, set letter reels, find a hidden keyhole and set a meridian slider to open the spine. Top-down view of a green and gold Victorian book on a desk, with a side panel for inventory, hints and a live mechanism view.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=IM+Fell+English:ital@0;1&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1F3B2D;--gold:#C9A44C;--ivory:#E9DFC6;--parch:#C7AE86;--ink:#2E2318;--bronze:#7B5A33;--paper:#EFE6D0;--red:#8C2B24;--u:3px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#2a1c12;color:#EDE3CB;font-family:'IM Fell English',Georgia,serif;font-size:17px;line-height:1.4}
+.app{display:flex;gap:16px;padding:12px;min-height:100%;align-items:flex-start}
+.stageWrap{flex:1;min-width:0;display:flex;justify-content:center}
+.stage{position:relative;width:calc(var(--u)*384);height:calc(var(--u)*365);border-radius:10px;overflow:hidden;
+ background:repeating-linear-gradient(92deg,#5a3d24 0 38px,#553921 38px 41px,#5e4127 41px 96px,#523720 96px 99px);box-shadow:inset 0 0 120px #0009}
+.abs{position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));width:calc(var(--u)*var(--w));height:calc(var(--u)*var(--h))}
+.abs>svg,.face>svg{display:block;width:100%;height:100%}
+.board{background:#173025;border-radius:calc(var(--u)*1.5);box-shadow:0 calc(var(--u)*2) calc(var(--u)*6) #0008;z-index:0}
+.gutter{background:linear-gradient(90deg,#132820,#1F3B2D 40%,#132820);z-index:2;opacity:0;transition:opacity .6s}
+.stage.open .gutter{opacity:1}
+.stage:not(.open) #spine{visibility:hidden}
+.slide{z-index:1;transition:transform .9s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+#tail.out{transform:translateY(calc(var(--u)*62))}
+#door.out{transform:translateX(calc(var(--u)*27))}
+#spine.out{transform:translateY(calc(var(--u)*-46))}
+.body{z-index:3}
+.flip{transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.45,.05,.25,1);transform:perspective(calc(var(--u)*1100)) rotateY(0deg)}
+.flip.turned{transform:perspective(calc(var(--u)*1100)) rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 0 calc(var(--u)*1) #0006}
+.face.back{transform:rotateY(180deg)}
+#leaf{z-index:4;transform-origin:0 50%}
+#cover{z-index:6;transform-origin:calc(var(--u)*-12) 50%;cursor:pointer}
+#cover .face{border-radius:calc(var(--u)*1.2)}
+.flip.turned .face.front,.flip:not(.turned) .face.back{pointer-events:none}
+/* once a page has finished turning, lay it flat so its text renders crisply */
+.flip.flat{transition:none!important}
+#leaf.turned.flat{transform:translateX(-100%)}
+#cover.turned.flat{transform:translateX(calc(-100% - var(--u)*24))}
+.flip.flat .face.back{transform:none}
+.flip.flat .face.front{visibility:hidden}
+.prompt{position:absolute;left:calc(var(--u)*20);top:calc(var(--u)*150);width:calc(var(--u)*140);font-size:calc(var(--u)*7);font-style:italic;color:#EDE3CB;text-shadow:0 2px 6px #000;transition:opacity .5s;pointer-events:none}
+.stage.open .prompt{opacity:0}
+
+.panel{width:330px;flex-shrink:0;background:#F4EEDF;color:#2E2318;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.panel h1{font-style:italic;font-weight:400;font-size:28px;margin:0;color:var(--green);line-height:1.1}
+.eyebrow{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:12px;letter-spacing:2.5px;color:var(--bronze)}
+#status{background:#EAE1CA;border-left:4px solid var(--gold);padding:10px 12px;min-height:66px;border-radius:0 6px 6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:13px;letter-spacing:1px;background:var(--green);color:#F1E6C8;border:none;border-radius:6px;padding:10px 12px;min-height:44px;cursor:pointer}
+button:hover{background:#2a4d3c}
+button:disabled{opacity:.4;cursor:default}
+button.ghost{background:#EAE1CA;color:var(--green)}
+button.ghost:hover{background:#dfd3b4}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
+#inv button{background:#EAE1CA;color:#2E2318;font-family:'IM Fell English',Georgia,serif;font-weight:400;font-size:16px;letter-spacing:0;text-align:left}
+#inv button:hover{background:#dfd3b4}
+#inv:empty::after{content:"Nothing yet.";font-style:italic;color:#6B5E4C}
+#hintText{font-size:16px;color:#3F362B}
+#xray{background:#1F3B2D;border-radius:8px;padding:8px;color:#D9D2BF;font-size:14px}
+#xray svg{display:block;margin:0 auto;width:190px;height:190px}
+.small{font-size:14px;color:#6B5E4C}
+
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.show{display:flex}
+.sheet{background:var(--paper);color:#2c241c;max-width:680px;width:100%;max-height:94vh;overflow:auto;border-radius:6px;padding:26px 30px;box-shadow:0 20px 60px #000a;position:relative}
+.sheet h2{font-style:italic;font-weight:400;font-size:30px;margin:0 0 10px;color:var(--green)}
+.hand{font-family:'Petit Formal Script',cursive;font-size:19px;line-height:1.75;color:#1d1710}
+.sheet .close{position:absolute;right:12px;top:12px}
+.sheet svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.cipher{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:34px;letter-spacing:12px;text-align:center;margin:10px 0}
+@media (max-width:900px){.app{flex-direction:column}.panel{width:100%}}
+@media (prefers-reduced-motion:reduce){.flip,.slide,.tile{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="bz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E4224"/><stop offset=".5" stop-color="#A27C4A"/><stop offset="1" stop-color="#5E4224"/></linearGradient>
+<radialGradient id="bzr" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#A27C4A"/><stop offset="1" stop-color="#5E4224"/></radialGradient>
+<radialGradient id="gcap" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#EBD28A"/><stop offset="1" stop-color="#A8832F"/></radialGradient>
+<g id="mapArt">
+ <rect width="126" height="126" fill="#EDE3CB"/>
+ <path d="M0 30 C14 26 22 34 34 28 C44 23 48 14 58 0" fill="none" stroke="#9fb2b0" stroke-width="2.2"/>
+ <path d="M0 52 C20 56 30 48 48 52" fill="none" stroke="#b9a47e" stroke-width="1.2"/>
+ <path d="M126 80 C112 78 106 86 100 96" fill="none" stroke="#b9a47e" stroke-width="1.2"/>
+ <g fill="#9a9a72" opacity=".8"><circle cx="20" cy="10" r="2.2"/><circle cx="25" cy="13" r="2"/><circle cx="17" cy="15" r="1.8"/><circle cx="112" cy="44" r="2.2"/><circle cx="117" cy="49" r="2"/><circle cx="109" cy="50" r="1.8"/><circle cx="66" cy="92" r="2"/><circle cx="71" cy="95" r="1.8"/></g>
+ <g transform="translate(63,63)"><circle r="11" fill="none" stroke="#3a2f25" stroke-width=".5"/><path d="M0 -10 L2 -2 L10 0 L2 2 L0 10 L-2 2 L-10 0 L-2 -2 Z" fill="#3a2f25"/><path d="M0 -10 L2 -2 L0 0 Z M10 0 L2 2 L0 0 Z M0 10 L-2 2 L0 0 Z M-10 0 L-2 -2 L0 0 Z" fill="#EDE3CB"/><text y="-13" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="5" fill="#3a2f25">N</text></g>
+ <polyline points="12,88 92,8 92,106 30,106" fill="none" stroke="#8C2B24" stroke-width="1.2" stroke-dasharray="3 2"/>
+ <path d="M54.5 45.5 L51.6 51.2 L48.8 48.4 Z" fill="#8C2B24"/><path d="M92 60 L88.5 54 L95.5 54 Z" fill="#8C2B24"/><path d="M58 106 L64 102.5 L64 109.5 Z" fill="#8C2B24"/>
+ <g fill="#3a2f25"><rect x="8" y="85" width="8" height="7"/><path d="M8 85 L12 81 L16 85 Z"/><rect x="11.4" y="77" width="1.2" height="5"/><rect x="89" y="101" width="6" height="7"/><path d="M89 101 L92 97 L95 101 Z"/><path d="M24 108 A6 6 0 0 1 36 108 Z"/><rect x="22.5" y="108" width="15" height="3"/></g>
+ <circle cx="92" cy="8" r="3" fill="#EDE3CB" stroke="#3a2f25" stroke-width=".8"/>
+ <g font-family="'IM Fell English',serif" font-style="italic" font-size="4.4" fill="#3a2f25"><text x="12" y="99" text-anchor="middle">Chapel</text><text x="80" y="12" text-anchor="end">Old Well</text><text x="98" y="112">Bell Tower</text><text x="30" y="118" text-anchor="middle">Observatory</text></g>
+ <text x="44" y="124" font-family="'Petit Formal Script',cursive" font-size="4.2" fill="#8C2B24">my walk, 13 Nov.</text>
+</g>
+</defs>
+</svg>
+
+<div class="app">
+<div class="stageWrap"><div class="stage" id="stage">
+ <div class="prompt">The parcel holds a single book. Click the cover to open it.</div>
+ <div class="abs board" style="--x:181;--y:50;--w:166;--h:240"></div>
+
+ <div class="abs slide" id="spine" style="--x:162;--y:50;--w:20;--h:64" role="button" tabindex="0" aria-label="Spine drawer">
+  <svg viewBox="0 0 20 64"><rect width="20" height="64" rx="1.5" fill="#1F3B2D" stroke="#C9A44C" stroke-width=".6"/><rect x="2" y="2" width="16" height="42" fill="#132820"/>
+  <g id="spineItems"><circle cx="10" cy="12" r="7" fill="url(#bzr)" stroke="#E6C878" stroke-width=".6"/><path d="M10 6.5 L11 10.5 L15 11.5 L11 12.5 L10 16.5 L9 12.5 L5 11.5 L9 10.5 Z" fill="#F1DFA8"/><rect x="5" y="22" width="10" height="20" rx="2" fill="#EFE6D0" stroke="#b9ab8a" stroke-width=".4"/><circle cx="10" cy="32" r="2" fill="#8C2B24"/></g></svg>
+ </div>
+ <div class="abs gutter" style="--x:160;--y:50;--w:27;--h:240"></div>
+
+ <div class="abs slide" id="tail" style="--x:194;--y:218;--w:140;--h:68" role="button" tabindex="0" aria-label="Tail-edge drawer">
+  <svg viewBox="0 0 140 68"><rect width="140" height="68" fill="#E9DFC6" stroke="#b9ab8a" stroke-width=".8"/><rect x="4" y="6" width="132" height="54" fill="#cfc19f"/>
+  <g stroke="#cdbf9f" stroke-width=".5"><line x1="0" y1="63" x2="140" y2="63"/><line x1="0" y1="65.5" x2="140" y2="65.5"/></g>
+  <g id="tailItems"><rect x="10" y="12" width="52" height="34" fill="#EFE6D0" stroke="#b9ab8a" stroke-width=".5"/><path d="M10 12 L36 30 L62 12" fill="none" stroke="#b9ab8a" stroke-width=".5"/><circle cx="36" cy="30" r="4.5" fill="#8C2B24"/>
+  <rect x="68" y="16" width="22" height="26" rx="11" fill="#EFE6D0" stroke="#b9ab8a" stroke-width=".5" transform="rotate(90 79 29)"/><line x1="72" y1="29" x2="86" y2="29" stroke="#8C2B24" stroke-width="1"/>
+  <circle cx="114" cy="30" r="15" fill="#6b4c2a" stroke="#C9A44C" stroke-width=".6"/><circle cx="114" cy="30" r="10.5" fill="#E9DFC6"/><circle cx="114" cy="30" r="1.2" fill="#C9A44C"/></g></svg>
+ </div>
+
+ <div class="abs slide" id="door" style="--x:311;--y:120;--w:30;--h:110" role="button" tabindex="0" aria-label="Fore-edge compartment">
+  <svg viewBox="0 0 30 110"><rect width="30" height="110" fill="#E9DFC6" stroke="#b9ab8a" stroke-width=".8"/><rect x="4" y="5" width="20" height="100" fill="#cfc19f"/>
+  <g stroke="#cdbf9f" stroke-width=".5"><line x1="27" y1="0" x2="27" y2="110"/><line x1="28.6" y1="0" x2="28.6" y2="110"/></g>
+  <g id="doorItems"><g transform="translate(14,18)" fill="url(#bz)"><path d="M0 -10 L2 -2.5 L9 0 L2 2.5 L0 10 L-2 2.5 L-9 0 L-2 -2.5 Z"/><circle r="4.5"/><circle r="2" fill="#cfc19f"/><rect x="-1.6" y="8" width="3.2" height="46"/><rect x="1.6" y="44" width="6" height="3"/><rect x="1.6" y="50" width="4.5" height="3"/></g>
+  <rect x="7" y="78" width="14" height="22" fill="#EFE6D0" stroke="#b9ab8a" stroke-width=".4"/></g></svg>
+ </div>
+
+ <div class="abs body" style="--x:187;--y:53;--w:154;--h:234">
+  <svg viewBox="0 0 154 234" id="face">
+   <rect width="154" height="234" fill="#E9DFC6"/><rect x="2.5" y="2.5" width="149" height="229" fill="#C7AE86"/>
+   <rect x="22" y="14" width="96" height="36" rx="2" fill="#3d2e1d" stroke="#2E2318"/>
+   <g id="reels"></g>
+   <text x="70" y="57" text-anchor="middle" font-family="Cinzel,serif" font-size="3.6" letter-spacing=".8" fill="#2E2318">· ASTRONOMER’S REELS ·</text>
+   <circle id="bezel" cx="60" cy="112" r="36" fill="none" stroke="#2E2318" stroke-width="1"/>
+   <g id="ticks"></g>
+   <g id="dial" transform="rotate(0 60 112)">
+    <circle cx="60" cy="112" r="30" fill="url(#bzr)"/>
+    <g transform="translate(60,112)" fill="#E9D7A4" opacity=".9"><path d="M0 26 L4 4 L0 0 L-4 4 Z"/><path d="M-26 0 L-4 -4 L0 0 L-4 4 Z"/><path d="M26 0 L4 -4 L0 0 L4 4 Z"/><path d="M16 -16 L3 -1 L1 -3 Z"/><path d="M-16 -16 L-1 -3 L-3 -1 Z"/><path d="M16 16 L1 3 L3 1 Z"/><path d="M-16 16 L-3 1 L-1 3 Z"/></g>
+    <path d="M60 81 L65 108 L60 112 L55 108 Z" fill="#C9A44C" stroke="#2E2318" stroke-width=".4"/>
+    <path d="M60 79.5 L63 85 L57 85 Z" fill="#8C2B24"/>
+   </g>
+   <circle id="dialHit" cx="60" cy="112" r="31" fill="transparent" style="cursor:grab;touch-action:none" tabindex="0" role="slider" aria-label="Compass dial. Arrow keys turn it one point." aria-valuetext="N"/>
+   <g id="keyhole" style="cursor:pointer" role="button" tabindex="0" aria-label="Keyhole"><circle cx="60" cy="112" r="6" fill="#2a1f13"/><circle cx="60" cy="110.6" r="1.6" fill="#000"/><path d="M59 111 L61 111 L61.8 115 L58.2 115 Z" fill="#000"/>
+    <g id="keyBow" style="display:none;transition:transform .5s;transform-origin:60px 112px" fill="url(#bz)"><path d="M60 102 L62 110 L70 112 L62 114 L60 122 L58 114 L50 112 L58 110 Z"/><circle cx="60" cy="112" r="4.2"/><circle cx="60" cy="112" r="1.8" fill="#2a1f13"/></g></g>
+   <g id="cap" style="cursor:pointer;transition:transform .6s;transform-origin:66.5px 112px" role="button" tabindex="0" aria-label="Gold star cap at the centre of the compass"><circle cx="60" cy="112" r="6.5" fill="url(#gcap)" stroke="#2E2318" stroke-width=".3"/><path d="M60 107.2 L61.2 110.8 L64.8 112 L61.2 113.2 L60 116.8 L58.8 113.2 L55.2 112 L58.8 110.8 Z" fill="#7B5A33"/></g>
+   <g id="dialBtns" font-family="Cinzel,serif" font-weight="700" font-size="4" fill="#2E2318" text-anchor="middle">
+    <g id="btnL" style="cursor:pointer" role="button" tabindex="0" aria-label="Turn dial one point left"><rect x="20" y="153" width="26" height="12" rx="3" fill="#b89d73" stroke="#2E2318" stroke-width=".4"/><text x="33" y="160.6">↺ LEFT</text></g>
+    <g id="btnR" style="cursor:pointer" role="button" tabindex="0" aria-label="Turn dial one point right"><rect x="74" y="153" width="26" height="12" rx="3" fill="#b89d73" stroke="#2E2318" stroke-width=".4"/><text x="87" y="160.6">RIGHT ↻</text></g></g>
+   <rect id="slot" x="118" y="64" width="9" height="92" rx="4.5" fill="#3d2e1d" stroke="#2E2318" stroke-width=".8"/>
+   <g id="scale"></g>
+   <rect id="knob" x="116" y="115" width="13" height="8" rx="2" fill="url(#bz)" stroke="#2a1f13" stroke-width=".4" style="cursor:grab;touch-action:none" tabindex="0" role="slider" aria-label="Meridian slider. Arrow keys move it, Enter presses it in."/>
+   <text x="122.5" y="164" text-anchor="middle" font-family="Cinzel,serif" font-size="3.4" fill="#2E2318">MERIDIAN</text>
+   <rect x="24" y="176" width="106" height="38" fill="none" stroke="#2E2318" stroke-width=".8"/>
+   <text x="77" y="189" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="4.6" letter-spacing=".6" fill="#2E2318">WRENFIELD OBSERVATORY</text>
+   <text x="77" y="198" text-anchor="middle" font-family="'IM Fell English',serif" font-style="italic" font-size="4.6" fill="#2E2318">For the private use of</text>
+   <text x="77" y="207" text-anchor="middle" font-family="'IM Fell English',serif" font-style="italic" font-size="4.6" fill="#2E2318">Professor E. Harrow</text>
+  </svg>
+ </div>
+
+ <div class="abs flip" id="leaf" style="--x:187;--y:53;--w:154;--h:234">
+  <div class="face front"><svg viewBox="0 0 154 234" id="leafFront">
+   <rect width="154" height="234" fill="#C7AE86"/><rect x="6" y="6" width="142" height="222" fill="none" stroke="#2E2318" stroke-width=".8"/>
+   <text x="77" y="22" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="5.5" letter-spacing=".5" fill="#2E2318">A SURVEY OF THE</text>
+   <text x="77" y="30" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="5.5" letter-spacing=".5" fill="#2E2318">WRENFIELD GROUNDS</text>
+   <rect x="11.5" y="40" width="131" height="131" fill="#6f5d42"/>
+   <g id="tiles"></g>
+   <g id="draw" style="cursor:pointer;transition:transform .5s" role="button" tabindex="0" aria-label="Brass tab marked DRAW"><rect x="62" y="180" width="30" height="10" rx="2" fill="url(#bz)" stroke="#2a1f13" stroke-width=".4"/><text x="77" y="186.8" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="4" fill="#F1E6C8">DRAW</text></g>
+   <text x="77" y="212" text-anchor="middle" font-family="Cinzel,serif" font-size="4.6" letter-spacing=".8" fill="#2E2318">E · HARROW · MDCCCXCIX</text>
+  </svg></div>
+  <div class="face back"><svg viewBox="0 0 154 234">
+   <rect width="154" height="234" fill="#C7AE86"/>
+   <rect x="16" y="16" width="122" height="136" fill="#EFE6D0" stroke="#221C16" stroke-width=".5"/>
+   <text x="77" y="27" text-anchor="middle" font-family="Cinzel,serif" font-size="4" letter-spacing=".6" fill="#221C16">PLATE IV</text>
+   <text x="77" y="36" text-anchor="middle" font-family="'IM Fell English',serif" font-style="italic" font-size="6" fill="#221C16">The Wrenfield Equatorial</text>
+   <g fill="none" stroke="#221C16" stroke-width=".6"><path d="M42 122 A35 35 0 0 1 112 122"/><path d="M42 122 L42 138 L112 138 L112 122"/><path d="M58 112 L94 64 L99 68 L63 116 Z"/><path d="M70 122 L77 104 L84 122"/><line x1="77" y1="104" x2="77" y2="90"/><circle cx="77" cy="104" r="3"/></g>
+   <text x="77" y="147" text-anchor="middle" font-family="'IM Fell English',serif" font-size="4.2" fill="#221C16">Grubb, Dublin · 10-inch refractor</text>
+   <g font-family="'Petit Formal Script',cursive" font-size="6.2" fill="#1d1710"><text x="16" y="166">My dial keeps the bearings of my</text><text x="16" y="179">last walk to the Observatory.</text><text x="16" y="195">Three turns right to the first.</text><text x="16" y="208">Left, once past it, to the second.</text><text x="16" y="221">Right to the last.</text></g>
+  </svg></div>
+ </div>
+
+ <div class="abs flip" id="cover" style="--x:184;--y:50;--w:160;--h:240" role="button" tabindex="0" aria-label="Front cover of The Missing Professor">
+  <div class="face front"><svg width="400" height="600" viewBox="0 0 160 240" role="img" aria-label="Front cover, variant A: double gold border with orbit corners, series line with keyhole, italic title, Leo emblem with radiating meteors over the observatory dome, volume line, blind-stamped stars"><defs><linearGradient id="GF" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="160" y2="240"><stop offset="0" stop-color="#E6C878"></stop><stop offset="0.5" stop-color="#C9A44C"></stop><stop offset="1" stop-color="#A8832F"></stop></linearGradient><pattern id="WGF" width="1.0" height="1.0" patternUnits="userSpaceOnUse"><path d="M0 0.25 H0.5 M0.5 0.75 H1.0" stroke="#28493B" stroke-width="0.22"></path><path d="M0.25 0.5 V1.0 M0.75 0 V0.5" stroke="#1A3327" stroke-width="0.22"></path></pattern></defs><rect width="160" height="240" fill="#1F3B2D"></rect><rect width="160" height="240" fill="url(#WGF)" opacity="0.7"></rect><rect x="7" y="7" width="146" height="226" rx="0" fill="none" stroke="url(#GF)" stroke-width="1.0"></rect><rect x="10" y="10" width="140" height="220" rx="0" fill="none" stroke="url(#GF)" stroke-width="0.8"></rect><path d="M19.00,10.00 L18.95,10.94 L18.80,11.87 L18.56,12.78 L18.22,13.66 L17.79,14.50 L17.28,15.29 L16.69,16.02 L16.02,16.69 L15.29,17.28 L14.50,17.79 L13.66,18.22 L12.78,18.56 L11.87,18.80 L10.94,18.95 L10.00,19.00" fill="none" stroke="url(#GF)" stroke-width="0.8"></path><circle cx="16.36" cy="16.36" r="1.3" fill="url(#GF)"></circle><path d="M150.00,19.00 L149.06,18.95 L148.13,18.80 L147.22,18.56 L146.34,18.22 L145.50,17.79 L144.71,17.28 L143.98,16.69 L143.31,16.02 L142.72,15.29 L142.21,14.50 L141.78,13.66 L141.44,12.78 L141.20,11.87 L141.05,10.94 L141.00,10.00" fill="none" stroke="url(#GF)" stroke-width="0.8"></path><circle cx="143.64" cy="16.36" r="1.3" fill="url(#GF)"></circle><path d="M141.00,230.00 L141.05,229.06 L141.20,228.13 L141.44,227.22 L141.78,226.34 L142.21,225.50 L142.72,224.71 L143.31,223.98 L143.98,223.31 L144.71,222.72 L145.50,222.21 L146.34,221.78 L147.22,221.44 L148.13,221.20 L149.06,221.05 L150.00,221.00" fill="none" stroke="url(#GF)" stroke-width="0.8"></path><circle cx="143.64" cy="223.64" r="1.3" fill="url(#GF)"></circle><path d="M10.00,221.00 L10.94,221.05 L11.87,221.20 L12.78,221.44 L13.66,221.78 L14.50,222.21 L15.29,222.72 L16.02,223.31 L16.69,223.98 L17.28,224.71 L17.79,225.50 L18.22,226.34 L18.56,227.22 L18.80,228.13 L18.95,229.06 L19.00,230.00" fill="none" stroke="url(#GF)" stroke-width="0.8"></path><circle cx="16.36" cy="223.64" r="1.3" fill="url(#GF)"></circle><text x="80" y="30" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="6.5" letter-spacing="1.2" fill="url(#GF)">LOCKED CHAPTERS</text><g stroke="url(#GF)" stroke-width="0.8"><line x1="50" y1="38" x2="74" y2="38"></line><line x1="86" y1="38" x2="110" y2="38"></line></g><circle cx="80" cy="36.6" r="1.9" fill="url(#GF)"></circle><path d="M78.6 37.4 L81.4 37.4 L82.2 41.4 L77.8 41.4 Z" fill="url(#GF)"></path><text x="80" y="66" text-anchor="middle" font-family="'IM Fell English', serif" font-style="italic" font-size="21" letter-spacing="0" fill="url(#GF)">The Missing</text><text x="80" y="89" text-anchor="middle" font-family="'IM Fell English', serif" font-style="italic" font-size="21" letter-spacing="0" fill="url(#GF)">Professor</text><circle cx="80" cy="150" r="34" fill="none" stroke="url(#GF)" stroke-width="1"></circle><circle cx="80" cy="150" r="31" fill="none" stroke="url(#GF)" stroke-width="0.8"></circle><line x1="69.54" y1="155.22" x2="70.36" y2="147.02" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><line x1="70.36" y1="147.02" x2="72.82" y2="140.46" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><line x1="72.82" y1="140.46" x2="70.36" y2="134.72" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><line x1="70.36" y1="134.72" x2="65.44" y2="133.08" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><line x1="65.44" y1="133.08" x2="62.16" y2="137.18" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><line x1="72.82" y1="140.46" x2="87.58" y2="143.74" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><line x1="87.58" y1="143.74" x2="97.42" y2="148.66" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><line x1="97.42" y1="148.66" x2="88.40" y2="151.94" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><line x1="88.40" y1="151.94" x2="69.54" y2="155.22" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><line x1="87.58" y1="143.74" x2="88.40" y2="151.94" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><path d="M69.54,152.02 L70.32,154.44 L72.74,155.22 L70.32,156.00 L69.54,158.42 L68.76,156.00 L66.34,155.22 L68.76,154.44 Z" fill="url(#GF)"></path><circle cx="70.36" cy="147.02" r="1.2" fill="url(#GF)"></circle><circle cx="72.82" cy="140.46" r="1.4" fill="url(#GF)"></circle><circle cx="70.36" cy="134.72" r="1.2" fill="url(#GF)"></circle><circle cx="65.44" cy="133.08" r="1.2" fill="url(#GF)"></circle><circle cx="62.16" cy="137.18" r="1.2" fill="url(#GF)"></circle><circle cx="87.58" cy="143.74" r="1.2" fill="url(#GF)"></circle><circle cx="97.42" cy="148.66" r="1.4" fill="url(#GF)"></circle><circle cx="88.40" cy="151.94" r="1.2" fill="url(#GF)"></circle><path d="M74 172 A6 6 0 0 1 86 172 Z" fill="url(#GF)"></path><rect x="72.5" y="172" width="15" height="3" fill="url(#GF)"></rect><line x1="81.6" y1="166.8" x2="80.6" y2="171.4" stroke="#1F3B2D" stroke-width="1.2"></line><line x1="61" y1="172" x2="99" y2="172" stroke="url(#GF)" stroke-width="0.8"></line><line x1="72.87" y1="128.04" x2="73.31" y2="123.06" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><circle cx="73.31" cy="123.06" r="1.1" fill="url(#GF)"></circle><line x1="77.00" y1="129.34" x2="81.00" y2="122.41" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><circle cx="81.00" cy="122.41" r="1.1" fill="url(#GF)"></circle><line x1="80.19" y1="132.26" x2="91.66" y2="124.23" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><circle cx="91.66" cy="124.23" r="1.1" fill="url(#GF)"></circle><line x1="63.34" y1="143.00" x2="52.08" y2="149.50" stroke="url(#GF)" stroke-width="0.8" stroke-linecap="round"></line><circle cx="52.08" cy="149.50" r="1.1" fill="url(#GF)"></circle><text x="80" y="204" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="6.5" letter-spacing="2" fill="url(#GF)">VOLUME · I</text><circle cx="72" cy="213" r="1.0" fill="url(#GF)"></circle><circle cx="80" cy="213" r="1.2" fill="url(#GF)"></circle><circle cx="88" cy="213" r="1.0" fill="url(#GF)"></circle><circle cx="44.89" cy="129.47" r="0.70" fill="#13281E"></circle><circle cx="21.78" cy="15.82" r="0.70" fill="#13281E"></circle><circle cx="146.42" cy="113.64" r="0.70" fill="#13281E"></circle><circle cx="76.83" cy="149.76" r="0.70" fill="#13281E"></circle><circle cx="53.37" cy="19.64" r="0.70" fill="#13281E"></circle><circle cx="130.76" cy="165.82" r="0.70" fill="#13281E"></circle><circle cx="65.93" cy="184.39" r="0.70" fill="#13281E"></circle><circle cx="138.37" cy="201.08" r="1.12" fill="#13281E"></circle><circle cx="142.37" cy="106.34" r="0.70" fill="#13281E"></circle><circle cx="53.34" cy="121.55" r="0.70" fill="#13281E"></circle><circle cx="104.39" cy="211.79" r="0.70" fill="#13281E"></circle><circle cx="145.79" cy="156.65" r="0.70" fill="#13281E"></circle><circle cx="128.33" cy="219.43" r="0.70" fill="#13281E"></circle><circle cx="89.26" cy="165.76" r="0.70" fill="#13281E"></circle><circle cx="124.44" cy="135.74" r="0.70" fill="#13281E"></circle><circle cx="21.50" cy="195.74" r="0.70" fill="#13281E"></circle><circle cx="24.86" cy="184.33" r="0.70" fill="#13281E"></circle><circle cx="116.02" cy="199.77" r="1.12" fill="#13281E"></circle><circle cx="80.73" cy="226.68" r="0.70" fill="#13281E"></circle><circle cx="23.31" cy="141.35" r="1.12" fill="#13281E"></circle><circle cx="39.45" cy="100.30" r="0.70" fill="#13281E"></circle><circle cx="33.93" cy="22.08" r="0.70" fill="#13281E"></circle><circle cx="55.05" cy="218.15" r="0.70" fill="#13281E"></circle><circle cx="63.62" cy="111.53" r="0.70" fill="#13281E"></circle><circle cx="99.28" cy="140.47" r="0.70" fill="#13281E"></circle><circle cx="96.10" cy="214.29" r="0.70" fill="#13281E"></circle><circle cx="70.78" cy="167.15" r="0.70" fill="#13281E"></circle><circle cx="14.54" cy="101.86" r="0.70" fill="#13281E"></circle><circle cx="15.69" cy="144.78" r="0.70" fill="#13281E"></circle><circle cx="21.05" cy="147.25" r="0.70" fill="#13281E"></circle><circle cx="15.97" cy="25.96" r="0.70" fill="#13281E"></circle><circle cx="142.08" cy="66.74" r="0.70" fill="#13281E"></circle><circle cx="116.48" cy="18.76" r="0.70" fill="#13281E"></circle><circle cx="42.82" cy="185.01" r="0.70" fill="#13281E"></circle><circle cx="38.11" cy="106.14" r="0.70" fill="#13281E"></circle><circle cx="26.65" cy="81.90" r="0.70" fill="#13281E"></circle><circle cx="124.69" cy="106.82" r="0.70" fill="#13281E"></circle><circle cx="29.20" cy="126.34" r="0.70" fill="#13281E"></circle><circle cx="121.11" cy="192.43" r="0.70" fill="#13281E"></circle><circle cx="50.33" cy="185.75" r="0.70" fill="#13281E"></circle><circle cx="59.41" cy="102.22" r="0.70" fill="#13281E"></circle><circle cx="67.88" cy="210.01" r="0.70" fill="#13281E"></circle><circle cx="13.62" cy="214.86" r="0.70" fill="#13281E"></circle><circle cx="140.32" cy="211.46" r="0.70" fill="#13281E"></circle><circle cx="112.90" cy="192.05" r="0.70" fill="#13281E"></circle><circle cx="19.04" cy="206.37" r="0.70" fill="#13281E"></circle><circle cx="133.56" cy="136.47" r="1.12" fill="#13281E"></circle><circle cx="53.19" cy="154.86" r="0.70" fill="#13281E"></circle><circle cx="46.83" cy="197.40" r="0.70" fill="#13281E"></circle><circle cx="39.44" cy="127.41" r="0.70" fill="#13281E"></circle><circle cx="35.95" cy="182.42" r="0.70" fill="#13281E"></circle><circle cx="128.58" cy="23.69" r="0.70" fill="#13281E"></circle><circle cx="48.99" cy="125.83" r="0.70" fill="#13281E"></circle><circle cx="30.00" cy="39.67" r="1.12" fill="#13281E"></circle><circle cx="143.61" cy="195.85" r="1.12" fill="#13281E"></circle><circle cx="96.47" cy="105.36" r="0.70" fill="#13281E"></circle><circle cx="69.35" cy="161.54" r="0.70" fill="#13281E"></circle><circle cx="69.94" cy="104.13" r="0.70" fill="#13281E"></circle><circle cx="138.49" cy="93.09" r="0.70" fill="#13281E"></circle><circle cx="121.97" cy="154.73" r="0.70" fill="#13281E"></circle><circle cx="13.66" cy="43.71" r="0.70" fill="#13281E"></circle><circle cx="18.94" cy="32.64" r="1.12" fill="#13281E"></circle><circle cx="16.15" cy="193.09" r="1.12" fill="#13281E"></circle><circle cx="126.09" cy="157.14" r="0.70" fill="#13281E"></circle><circle cx="140.62" cy="136.92" r="0.70" fill="#13281E"></circle><circle cx="17.86" cy="177.23" r="0.70" fill="#13281E"></circle><circle cx="113.36" cy="213.00" r="1.12" fill="#13281E"></circle><circle cx="80.04" cy="221.23" r="0.70" fill="#13281E"></circle><circle cx="25.85" cy="173.11" r="0.70" fill="#13281E"></circle><circle cx="82.31" cy="107.81" r="0.70" fill="#13281E"></circle></svg></div>
+  <div class="face back"><svg viewBox="0 0 160 240">
+   <defs><filter id="marb" x="0" y="0" width="1" height="1"><feTurbulence type="turbulence" baseFrequency="0.035 0.09" numOctaves="3" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+   <rect width="160" height="240" fill="#1F3B2D"/><rect x="3" y="3" width="154" height="234" fill="#2A4A3A"/>
+   <g filter="url(#marb)"><rect x="-20" y="14" width="200" height="9" fill="#C7AE86"/><rect x="-20" y="38" width="200" height="5" fill="#8C2B24"/><rect x="-20" y="60" width="200" height="11" fill="#7B5A33"/><rect x="-20" y="86" width="200" height="6" fill="#E9DFC6"/><rect x="-20" y="108" width="200" height="10" fill="#C7AE86"/><rect x="-20" y="132" width="200" height="5" fill="#8C2B24"/><rect x="-20" y="154" width="200" height="12" fill="#7B5A33"/><rect x="-20" y="182" width="200" height="6" fill="#E9DFC6"/><rect x="-20" y="204" width="200" height="10" fill="#C7AE86"/></g>
+   <rect x="40" y="24" width="80" height="54" fill="#EFE6D0" stroke="#221C16" stroke-width=".6"/><rect x="43" y="27" width="74" height="48" fill="none" stroke="#221C16" stroke-width=".3"/>
+   <text x="80" y="38" text-anchor="middle" font-family="Cinzel,serif" font-size="4" letter-spacing=".6" fill="#221C16">EX LIBRIS</text>
+   <text x="80" y="50" text-anchor="middle" font-family="'IM Fell English',serif" font-style="italic" font-size="7.5" fill="#221C16">Wrenfield College</text>
+   <text x="80" y="59" text-anchor="middle" font-family="'IM Fell English',serif" font-size="5" fill="#221C16">Observatory Library</text>
+   <text x="80" y="69" text-anchor="middle" font-family="'Petit Formal Script',cursive" font-size="4" fill="#3a2f25">E. Harrow, 1899</text>
+   <g id="pocketJournal" style="cursor:pointer" role="button" tabindex="0" aria-label="Field journal in the cover pocket"><rect x="34" y="112" width="92" height="104" fill="#1F3B2D" stroke="#C9A44C" stroke-width=".8"/><rect x="38" y="116" width="84" height="96" fill="none" stroke="#C9A44C" stroke-width=".4"/>
+    <text x="80" y="132" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="6" fill="#C9A44C">FIELD JOURNAL</text>
+    <text x="80" y="142" text-anchor="middle" font-family="'IM Fell English',serif" font-style="italic" font-size="5.5" fill="#C9A44C">E. Harrow</text></g>
+   <path id="pocket" style="cursor:pointer" d="M20 150 L140 150 L140 228 L20 228 Z" fill="#E9DFC6" stroke="#b9ab8a" stroke-width=".5"/>
+   <path d="M20 150 L80 168 L140 150" fill="none" stroke="#b9ab8a" stroke-width=".6" style="pointer-events:none"/>
+   <text id="pocketLabel" style="pointer-events:none" x="80" y="200" text-anchor="middle" font-family="'IM Fell English',serif" font-style="italic" font-size="6" fill="#5c5246">Begin with my journal.</text>
+  </svg></div>
+ </div>
+</div></div>
+
+<aside class="panel">
+ <div><div class="eyebrow">LOCKED CHAPTERS · VOLUME I</div><h1>The Missing Professor</h1></div>
+ <div id="status" aria-live="polite"></div>
+ <div class="row"><span class="eyebrow">TIME</span> <span id="time">0:00</span></div>
+ <div><div class="eyebrow" style="margin-bottom:6px">YOU ARE HOLDING</div><div id="inv" class="row"></div></div>
+ <div class="row"><button id="btnLeaf" disabled>Turn the map leaf</button></div>
+ <div><div class="row"><button id="btnHint" class="ghost">Hint</button><span class="small" id="hintCount"></span></div><div id="hintText"></div></div>
+ <div><div class="row"><button id="btnXray" class="ghost" aria-pressed="false">Show compass mechanism</button></div>
+  <div id="xray" style="display:none;margin-top:8px"><svg viewBox="-50 -50 100 100" role="img" aria-label="Three combination wheels seen from the front. Each ring has a light gate; the lock opens when all three gates sit under the fence at the top."><g id="xr"></g><path d="M-4 -49 L4 -49 L0 -42 Z" fill="#C9A44C"/></svg><div style="text-align:center">Gates under the fence: <b id="xrN">0</b> of 3</div></div></div>
+ <div class="row"><button id="btnSound" class="ghost" aria-pressed="true">Sound: on</button><button id="btnReset" class="ghost">Reset the book</button></div>
+ <p class="small" style="margin:0">A simulation of the design, not the finished object. Every lock follows its planned mechanism, so wrong moves fail the way they would in the real book.</p>
+</aside>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet"><button class="close ghost" id="mClose">Close</button><div id="mBody"></div></div></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), NS="http://www.w3.org/2000/svg";
+const PTS=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+const RING="AEGILNORST", TARGET="REGIA", OUT="ABCDEFGHIJKLMNOPQRSTUVWXYZ", INNER="QXMRLBZVEKOWJGTAYDNSHCPFIU";
+const LOST=170, GATE={a:270,b:350,c:65}, TOL=11.5, REG_DEC=12;
+let S, timer=null, soundOn=true, actx=null;
+
+/* ---------- sound ---------- */
+function snd(kind){ if(!soundOn) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();
+  const P={tick:[1800,.02,.05],slide:[240,.07,.08],thud:[90,.16,.25],clunk:[130,.3,.4],chime:[880,.9,.2]}[kind]||[600,.05,.1];
+  o.type=kind==="chime"?"sine":"triangle"; o.frequency.setValueAtTime(P[0],t); if(kind==="clunk"||kind==="thud") o.frequency.exponentialRampToValueAtTime(50,t+P[1]);
+  g.gain.setValueAtTime(P[2],t); g.gain.exponentialRampToValueAtTime(.001,t+P[1]); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+P[1]+.02);}catch(e){} }
+
+/* ---------- state ---------- */
+function scramble(){ let a=[0,1,2,3,4,5,6,7,8],g=0,prev=-1;
+  for(let i=0;i<140;i++){ const n=[g-3,g+3,g%3?g-1:-1,g%3<2?g+1:-1].filter(p=>p>=0&&p<9&&p!==prev); const p=n[Math.floor(Math.random()*n.length)]; a[g]=a[p];a[p]=0;prev=g;g=p; }
+  return (a[6]===6&&a[7]===7&&a[8]===8)?scramble():a; }
+function fresh(){ return {coverOpen:false,journalTaken:false,leafUnlocked:false,leafOpen:false,tiles:scramble(),dial:{a:0,b:60,c:-80},drawerOpen:false,drawerTaken:false,
+  reels:[8,9,1,4,4],doorOpen:false,doorTaken:false,capOpen:false,keyIn:false,keyTurned:false,dec:0,spineOpen:false,spineTaken:false,inv:[],hint:{},t0:null,tEnd:null,disc:9,page:0}; }
+function stage(){ return !S.coverOpen?0:!S.leafUnlocked?1:!S.drawerOpen?2:!S.doorOpen?3:!S.keyTurned?4:!S.spineOpen?5:6; }
+function say(m){ $("#status").textContent=m; }
+function give(id){ if(!S.inv.includes(id)){ S.inv.push(id); renderInv(); } }
+
+/* ---------- build static parts ---------- */
+function el(tag,attrs,parent,text){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!=null) e.textContent=text; parent&&parent.appendChild(e); return e; }
+function build(){
+  const tk=$("#ticks");
+  for(let i=0;i<16;i++){ const r=i*22.5*Math.PI/180, s=Math.sin(r), c=-Math.cos(r), long=i%2===0;
+    el("line",{x1:60+s*(long?31.5:33.5),y1:112+c*(long?31.5:33.5),x2:60+s*36,y2:112+c*36,stroke:"#2E2318","stroke-width":long?.8:.5},tk);
+    if(long) el("text",{x:60+s*41,y:112+c*41+1.7,"text-anchor":"middle","font-family":"Cinzel,serif","font-weight":"700","font-size":i%4===0?5:3.8,fill:"#2E2318"},tk,PTS[i]); }
+  const sc=$("#scale");
+  for(let d=-20;d<=30;d+=2){ const y=119-d*1.7, major=d%10===0;
+    el("line",{x1:129,y1:y,x2:major?134:131.5,y2:y,stroke:"#2E2318","stroke-width":.8},sc);
+    if(major) el("text",{x:135.5,y:y+1.3,"font-family":"Cinzel,serif","font-size":3.6,fill:"#2E2318"},sc,(d>0?"+":d<0?"−":"")+Math.abs(d)); }
+  const rg=$("#reels");
+  for(let i=0;i<5;i++){ const x=25+18*i;
+    el("clipPath",{id:"rc"+i},rg).appendChild(el("rect",{x:x,y:17,width:16,height:30}));
+    el("rect",{x:x,y:17,width:16,height:30,fill:"url(#bz)"},rg);
+    const g=el("g",{"clip-path":`url(#rc${i})`,"font-family":"'IM Fell English',serif","text-anchor":"middle",fill:"#F1DFA8"},rg);
+    el("text",{x:x+8,y:23,"font-size":7,opacity:.35,id:"rp"+i},g); el("text",{x:x+8,y:35.5,"font-size":11,id:"rl"+i},g); el("text",{x:x+8,y:47.5,"font-size":7,opacity:.35,id:"rn"+i},g);
+    const up=el("rect",{x:x,y:17,width:16,height:15,fill:"transparent",style:"cursor:pointer",tabindex:0,role:"button","aria-label":`Reel ${i+1}: previous letter`},rg);
+    const dn=el("rect",{x:x,y:32,width:16,height:15,fill:"transparent",style:"cursor:pointer",tabindex:0,role:"button","aria-label":`Reel ${i+1}: next letter`},rg);
+    act(up,()=>spin(i,-1)); act(dn,()=>spin(i,1)); }
+  const tg=$("#tiles");
+  for(let id=1;id<=8;id++){ const g=el("g",{class:"tile",id:"t"+id,style:"cursor:pointer;transition:transform .16s",tabindex:0,role:"button","aria-label":"Map tile"},tg);
+    el("svg",{x:0,y:0,width:42,height:42,viewBox:`${(id%3)*42} ${Math.floor(id/3)*42} 42 42`},g).appendChild(el("use",{href:"#mapArt"}));
+    el("rect",{width:42,height:42,fill:"none",stroke:"#4a3d2c","stroke-width":.5},g); act(g,()=>moveTile(id)); }
+}
+function turnPage(el,on){
+  if(on){ if(el.classList.contains("turned")) return; el.classList.add("turned");
+    const done=()=>{ if(el.classList.contains("turned")) el.classList.add("flat"); };
+    el.addEventListener("transitionend",function h(e){ if(e.target!==el) return; el.removeEventListener("transitionend",h); done(); });
+    setTimeout(done,1300); }
+  else { if(!el.classList.contains("turned")) return; if(el.classList.contains("flat")){ el.classList.remove("flat"); void el.offsetWidth; } el.classList.remove("turned"); } }
+function act(node,fn){ node.addEventListener("click",fn); node.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fn(); } }); }
+
+/* ---------- render ---------- */
+function render(){
+  $("#stage").classList.toggle("open",S.coverOpen);
+  turnPage($("#cover"),S.coverOpen); turnPage($("#leaf"),S.leafOpen);
+  S.tiles.forEach((id,pos)=>{ if(id) $("#t"+id).style.transform=`translate(${13+(pos%3)*43}px,${41.5+Math.floor(pos/3)*43}px)`; });
+  $("#draw").style.transform=S.leafUnlocked?"translate(0,9px)":"";
+  for(let i=0;i<5;i++){ const k=S.reels[i]; $("#rl"+i).textContent=RING[k]; $("#rp"+i).textContent=RING[(k+9)%10]; $("#rn"+i).textContent=RING[(k+1)%10]; }
+  $("#dial").setAttribute("transform",`rotate(${S.dial.a} 60 112)`);
+  $("#dialHit").setAttribute("aria-valuetext",PTS[((Math.round(S.dial.a/22.5)%16)+16)%16]);
+  $("#cap").style.transform=S.capOpen?"rotate(150deg)":"";
+  $("#keyBow").style.display=S.keyIn?"":"none"; $("#keyBow").style.transform=S.keyTurned?"rotate(90deg)":"";
+  $("#knob").setAttribute("y",119-S.dec*1.7-4); $("#knob").setAttribute("aria-valuetext",(S.dec>0?"+":"")+S.dec+" degrees");
+  $("#tail").classList.toggle("out",S.drawerOpen); $("#door").classList.toggle("out",S.doorOpen); $("#spine").classList.toggle("out",S.spineOpen);
+  $("#pocketJournal").style.display=S.journalTaken?"none":""; $("#pocketLabel").textContent=S.journalTaken?"":"Begin with my journal."; $("#tailItems").style.display=S.drawerTaken?"none":""; $("#doorItems").style.display=S.doorTaken?"none":""; $("#spineItems").style.display=S.spineTaken?"none":"";
+  $("#btnLeaf").disabled=!S.leafUnlocked; $("#btnLeaf").textContent=S.leafOpen?"Turn back to the map":"Turn the map leaf";
+  renderX(); renderHint();
+}
+const ITEMS={journal:"Field journal",letter:"Sealed letter",chart:"Star chart",disc:"Cipher disc",key:"Brass key",note:"Note from the door",final:"Harrow’s last letter",medal:"Society medallion"};
+function renderInv(){ const box=$("#inv"); box.innerHTML=""; S.inv.forEach(id=>{ const b=document.createElement("button"); b.textContent=ITEMS[id]; b.onclick=()=>show(id); box.appendChild(b); }); }
+function gatesAligned(){ const n=x=>((x%360)+360)%360, off=(v,t)=>{ const d=Math.abs(n(v)-t); return Math.min(d,360-d); };
+  return [off(S.dial.a,GATE.a)<=TOL,off(S.dial.b,GATE.b)<=TOL,off(S.dial.c,GATE.c)<=TOL]; }
+function renderX(){ const g=$("#xr"); g.innerHTML=""; const al=gatesAligned(); let n=0;
+  [["c",42,"Back"],["b",31,"Middle"],["a",20,"Front"]].forEach(([k,r],i)=>{ const ang=S.dial[k]-GATE[k]; if(al[2-i]) n++;
+    el("circle",{r:r,fill:"none",stroke:al[2-i]?"#C9A44C":"#7B5A33","stroke-width":8},g);
+    el("rect",{x:-3,y:-r-4.2,width:6,height:8.4,fill:"#EEDFB0",transform:`rotate(${ang})`},g); });
+  $("#xrN").textContent=n; }
+const HINTS={0:["Open the book: click its cover."],
+ 1:["Take the field journal from the pocket inside the cover and read it. The brass DRAW tab only moves when the map’s bottom row is right.","The top-left corner of the map is the missing piece. The compass star belongs in the centre.","Bottom row, left to right: the Observatory, the dashed path with its arrow, the Bell Tower. Then pull DRAW."],
+ 2:["Read the note on the back of the map leaf. Her last walk is the red dashed line on the map.","Compare the arrow on each leg of the walk with the map’s compass star: three bearings, in walking order.","Turn right three full turns and stop at NE. Turn left, pass NE once, and stop at S. Turn right and stop at W."],
+ 3:["Look at everything from the drawer: the letter, the star chart and the cipher disc. The journal helps too.","The heart of the Lion is the star Regulus. Turn the disc until its inner A sits under the outer R.","The cipher AMLZI reads REGIA. Set the five reels to R, E, G, I, A."],
+ 4:["Read the note that came with the key.","The needle is the compass. Look closely at the gold cap in its centre.","Click the gold cap to swing it aside. Click the keyhole to insert the key, and again to turn it."],
+ 5:["The freed slider measures something shown on the star chart.","How high does Regulus sit on the chart’s scale?","Drag the slider to +12, then click it to press it in."],
+ 6:["You have solved the book."]};
+function renderHint(){ const st=stage(), lv=S.hint[st]||0, list=HINTS[st]; $("#hintText").textContent=lv?list.slice(0,lv).join(" "):"";
+  $("#hintCount").textContent=lv?`${Math.min(lv,list.length)} of ${list.length} shown`:""; $("#btnHint").disabled=lv>=list.length; }
+
+/* ---------- puzzle 1: sliding map + comb ---------- */
+function moveTile(id){ if(S.leafOpen) return; const p=S.tiles.indexOf(id), g=S.tiles.indexOf(0);
+  const adj=(Math.abs(p-g)===3)||(Math.abs(p-g)===1&&Math.floor(p/3)===Math.floor(g/3));
+  if(!adj) return; if(S.leafUnlocked){ say("The leaf is already unlatched; the tiles still slide."); }
+  S.tiles[g]=id; S.tiles[p]=0; snd("slide"); render(); }
+function combFree(){ return S.tiles[6]===6&&S.tiles[7]===7&&S.tiles[8]===8; }
+function pullDraw(){ if(S.leafUnlocked) return;
+  if(!combFree()){ snd("thud"); const d=$("#draw"); d.style.transform="translate(0,1.5px)"; setTimeout(()=>{ if(!S.leafUnlocked) d.style.transform=""; },160); say("The DRAW tab gives a hair’s width and stops. Something behind the bottom row of the map is blocking it."); return; }
+  S.leafUnlocked=true; snd("clunk"); render();
+  const whole=S.tiles.every((v,i)=>v===i);
+  say(whole?"The tab slides and a latch lets go. The map leaf swings open.":"The tab slides and a latch lets go. The leaf opens, though the map above the bottom row is still in pieces. You can turn back and finish it.");
+  setTimeout(()=>{ S.leafOpen=true; render(); },450); }
+
+/* ---------- puzzle 2: three-wheel pack ---------- */
+function setA(v){ const d=S.dial, before=Math.round(d.a/22.5); d.a=v; d.b=Math.min(Math.max(d.b,d.a-LOST),d.a+LOST); d.c=Math.min(Math.max(d.c,d.b-LOST),d.b+LOST);
+  if(Math.round(d.a/22.5)!==before) snd("tick"); }
+function settle(){ setA(Math.round(S.dial.a/22.5)*22.5); render();
+  if(!S.drawerOpen && gatesAligned().every(Boolean)){ S.drawerOpen=true; snd("clunk"); say("Three gates line up, the fence drops, and a drawer springs out of the bottom edge of the pages."); render(); } }
+function stepDial(n){ if(!S.leafOpen) return; setA(S.dial.a+n*22.5); settle(); }
+function dialDrag(){ const hit=$("#dialHit"); let last=null;
+  const ang=e=>{ const r=$("#bezel").getBoundingClientRect(); return Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))*180/Math.PI; };
+  hit.addEventListener("pointerdown",e=>{ hit.setPointerCapture(e.pointerId); last=ang(e); hit.style.cursor="grabbing"; });
+  hit.addEventListener("pointermove",e=>{ if(last==null) return; const a=ang(e); let d=a-last; if(d>180)d-=360; if(d<-180)d+=360; last=a; setA(S.dial.a+d); $("#dial").setAttribute("transform",`rotate(${S.dial.a} 60 112)`); renderX(); });
+  const up=()=>{ if(last==null) return; last=null; hit.style.cursor="grab"; settle(); };
+  hit.addEventListener("pointerup",up); hit.addEventListener("pointercancel",up);
+  hit.addEventListener("keydown",e=>{ if(e.key==="ArrowRight"){ e.preventDefault(); stepDial(1);} if(e.key==="ArrowLeft"){ e.preventDefault(); stepDial(-1);} }); }
+
+/* ---------- puzzle 4: reels ---------- */
+function spin(i,d){ S.reels[i]=(S.reels[i]+d+10)%10; snd("tick"); render();
+  if(!S.doorOpen && S.reels.map(k=>RING[k]).join("")===TARGET){ S.doorOpen=true; snd("clunk"); say("The locking bar slides. A section of the page edge swings out on the right: a hidden compartment."); render(); } }
+
+/* ---------- puzzle 5: cap, keyhole, key ---------- */
+function toggleCap(){ if(S.keyIn){ say("The key is in the way."); return; } S.capOpen=!S.capOpen; snd("slide"); render(); say(S.capOpen?"The gold cap pivots aside. Beneath it is a keyhole.":"The cap swings back over the keyhole."); }
+function useKeyhole(){ if(!S.capOpen) return;
+  if(!S.inv.includes("key")){ say("A keyhole. You have nothing that fits it."); snd("thud"); return; }
+  if(!S.keyIn){ S.keyIn=true; snd("slide"); say("The brass key slips into the keyhole. Its bit meets the wards and seats."); render(); return; }
+  if(!S.keyTurned){ S.keyTurned=true; snd("clunk"); say("A quarter turn. Something withdraws inside, and the meridian slider is no longer rigid. It slides, and it can be pressed in."); render(); } }
+
+/* ---------- puzzle 6: meridian ---------- */
+function press(){ if(!S.keyTurned){ snd("thud"); say("The meridian slider is rigid. Something holds it from inside."); return; }
+  if(S.spineOpen) return;
+  if(S.dec===REG_DEC){ S.spineOpen=true; S.tEnd=Date.now(); snd("clunk"); setTimeout(()=>snd("chime"),350); say("The slider sinks into a gap in the latch bar. A spring lifts a drawer out of the head of the spine."); render(); }
+  else { snd("thud"); say("The slider will not press in here. Something solid sits behind it."); } }
+function knobDrag(){ const k=$("#knob"); let start=null, moved=false;
+  const toDec=e=>{ const r=$("#slot").getBoundingClientRect(); const y=64+(e.clientY-r.top)/r.height*92; return Math.max(-20,Math.min(30,Math.round((119-y)/1.7/2)*2)); };
+  k.addEventListener("pointerdown",e=>{ k.setPointerCapture(e.pointerId); start=e.clientY; moved=false; });
+  k.addEventListener("pointermove",e=>{ if(start==null) return; if(Math.abs(e.clientY-start)>4) moved=true; if(!moved||!S.keyTurned||S.spineOpen) return; const d=toDec(e); if(d!==S.dec){ S.dec=d; snd("tick"); render(); } });
+  const up=()=>{ if(start==null) return; start=null; if(!moved) press(); else if(!S.keyTurned){ snd("thud"); say("The meridian slider is rigid. Something holds it from inside."); } };
+  k.addEventListener("pointerup",up); k.addEventListener("pointercancel",()=>{ start=null; });
+  k.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); press(); }
+    if((e.key==="ArrowUp"||e.key==="ArrowDown")&&S.keyTurned&&!S.spineOpen){ e.preventDefault(); S.dec=Math.max(-20,Math.min(30,S.dec+(e.key==="ArrowUp"?2:-2))); snd("tick"); render(); } }); }
+
+/* ---------- compartments ---------- */
+function takeJournal(){ if(!S.coverOpen) return; if(!S.journalTaken){ S.journalTaken=true; give("journal"); render(); say("You take the field journal from its pocket. It stays in your list on the right."); } show("journal"); }
+function takeTail(){ if(!S.drawerOpen||S.drawerTaken) return; S.drawerTaken=true; ["letter","chart","disc"].forEach(give); render(); say("You take a wax-sealed letter, a rolled star chart and a two-ring cipher disc. Open them from the list on the right."); }
+function takeDoor(){ if(!S.doorOpen||S.doorTaken) return; S.doorTaken=true; ["key","note"].forEach(give); render(); say("Inside: a brass key with a compass-star bow, and a folded note."); }
+function takeSpine(){ if(!S.spineOpen||S.spineTaken) return; S.spineTaken=true; ["final","medal"].forEach(give); render(); show("final"); }
+
+/* ---------- documents ---------- */
+function chartSVG(){ let g=""; for(let d=0;d<=30;d+=2){ const y=210-d*6, M=d%10===0; g+=`<line x1="${M?44:50}" y1="${y}" x2="388" y2="${y}" stroke="${M?"#b9ab8a":"#ddd2b6"}" stroke-width="${M?1:.6}"/>`+(M?`<text x="40" y="${y+3.5}" text-anchor="end" font-family="Cinzel,serif" font-size="10" fill="#5c5246">+${d}°</text>`:""); }
+  const st={Regulus:[150,138,4.6],Eta:[153.4,104,3],Algieba:[163.6,76.8,3.6],Adhafera:[153.4,53,2.6],Rasalas:[133,46.2,2.6],Epsilon:[119.4,63.2,3],Zosma:[224.8,90.4,3],Denebola:[265.6,110.8,3.6],Chertan:[228.2,124.4,2.6]};
+  const L=[["Regulus","Eta"],["Eta","Algieba"],["Algieba","Adhafera"],["Adhafera","Rasalas"],["Rasalas","Epsilon"],["Algieba","Zosma"],["Zosma","Denebola"],["Denebola","Chertan"],["Chertan","Regulus"],["Zosma","Chertan"]];
+  return `<svg viewBox="0 0 400 240" width="620" role="img" aria-label="Star chart of the constellation Leo on a declination scale from 0 to plus 30 degrees with lines every 2 degrees. The star Regulus is circled in red and sits on the first fine line above plus 10 degrees."><rect width="400" height="240" fill="#EFE6D0" stroke="#cdbf9f"/>${g}
+  ${L.map(([a,b])=>`<line x1="${st[a][0]}" y1="${st[a][1]}" x2="${st[b][0]}" y2="${st[b][1]}" stroke="#221C16" stroke-width="1.1"/>`).join("")}
+  ${Object.values(st).map(s=>`<circle cx="${s[0]}" cy="${s[1]}" r="${s[2]}" fill="#221C16"/>`).join("")}
+  <circle cx="150" cy="138" r="11" fill="none" stroke="#8C2B24" stroke-width="1.6"/>
+  <text x="66" y="160" font-family="'Petit Formal Script',cursive" font-size="9" fill="#8C2B24">Regulus</text>
+  <text x="330" y="40" text-anchor="middle" font-family="'IM Fell English',serif" font-style="italic" font-size="17" fill="#221C16">Leo</text>
+  <text x="216" y="232" text-anchor="middle" font-family="Cinzel,serif" font-size="8" letter-spacing="1" fill="#5c5246">DECLINATION · FINE LINES EVERY 2°</text></svg>`; }
+function discSVG(){ const step=360/26; let o="",n="";
+  for(let i=0;i<26;i++){ const a=i*step; o+=`<text transform="rotate(${a}) translate(0,-25)" text-anchor="middle" dominant-baseline="central" font-family="Cinzel,serif" font-weight="700" font-size="4.6" fill="#F1DFA8">${OUT[i]}</text>`;
+    n+=`<text transform="rotate(${a}) translate(0,-17.8)" text-anchor="middle" dominant-baseline="central" font-family="'IM Fell English',serif" font-size="4.2" fill="#221C16">${INNER[i]}</text>`; }
+  return `<svg viewBox="-32 -32 64 64" width="440" role="img" aria-label="Cipher disc. Outer ring A to Z in gold; inner ring a scrambled alphabet that turns."><circle r="30" fill="#6b4c2a"/><circle r="29.3" fill="none" stroke="#C9A44C" stroke-width=".5"/><circle r="21.6" fill="#E9DFC6"/>${o}<g id="discIn" style="transition:transform .25s" transform="rotate(${S.disc*step})">${n}<circle r="13.6" fill="none" stroke="#b9ab8a" stroke-width=".3"/><path d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z" fill="#7B5A33"/></g><circle r="1.4" fill="#C9A44C"/></svg>`; }
+const PAGES=[
+ `<p class="hand">Field Journal of E. Harrow<br>Wrenfield Observatory, 1899</p><p class="hand">If this book has reached you, then I could not. Begin with my survey. I tore it so that Ashcombe’s men could not read it; mend it, and my instruments will answer you.</p>`,
+ `<p class="hand">13 November. Sky clear by ten. All Europe waits on the Leonids, and Lord Ashcombe has invited the newspapers up to my roof to watch his meteor storm.</p><p class="hand">I walked up from the Chapel as I always do: by the Old Well, down past the Bell Tower, and so to the Observatory.</p>`,
+ `<p class="hand">14 November, two o’clock. Seven meteors, where thousands were promised. The gentlemen of the press have gone home laughing.</p><p class="hand">They say the sky lied. The sky does not lie. I know why the storm did not come, and I have the proof.</p>`,
+ `<p class="hand">Regulus rose a little after one: Cor Leonis, the heart of the Lion, the little king. I have always set my instruments by him, and I trust him still.</p><p class="hand">Trust no one at Ashcombe Hall.</p>`];
+function show(id){ const b=$("#mBody"); let h="";
+  if(id==="journal") h=`<h2>Field journal</h2>${PAGES[S.page]}<div class="row" style="justify-content:space-between;margin-top:10px"><button id="pgPrev" ${S.page===0?"disabled":""}>Previous page</button><span class="small">Page ${S.page+1} of ${PAGES.length}</span><button id="pgNext" ${S.page===PAGES.length-1?"disabled":""}>Next page</button></div>`;
+  if(id==="letter") h=`<h2>The sealed letter</h2><p class="hand">To my Assistant. If you have come this far, you have the wheel and the chart. Set the A of my wheel beneath the initial of the Lion’s heart, and read outward from the letters below.</p><p class="cipher">AMLZI</p><p class="hand">Give that word to my reels. E. H.</p>`;
+  if(id==="chart") h=`<h2>Star chart</h2>${chartSVG()}`;
+  if(id==="disc") h=`<h2>Cipher disc</h2>${discSVG()}<div class="row" style="justify-content:center;margin-top:12px"><button id="dL">◀ Turn inner ring left</button><button id="dR">Turn inner ring right ▶</button></div><p class="small" style="text-align:center">Find a cipher letter on the inner ring; the letter outside it is its meaning. Arrow keys also turn the ring.</p>`;
+  if(id==="note") h=`<h2>The note from the door</h2><p class="hand" style="font-size:22px">Where the needle points, the lock is kept.</p>`;
+  if(id==="key") h=`<h2>Brass key</h2><p>A warded brass key, about 80 mm long. Its bow is shaped like a compass star.</p>`;
+  if(id==="final"){ const ms=(S.tEnd||Date.now())-(S.t0||Date.now()), m=Math.floor(ms/60000), s=Math.floor(ms/1000)%60;
+    h=`<h2>Harrow’s last letter</h2><p class="hand">My dear Assistant. You have done what the Fellows of Wrenfield could not. I am alive, and writing from an observatory a long way from Ashcombe’s reach.</p><p class="hand">The storm failed because Jupiter had pulled the meteor stream aside. Ashcombe meant to publish my proof as his own and to bury me with the blame. So I took the proof, and left you the trail.</p><p class="hand">Keep the medallion. It belongs to the Society of the Hidden Shelf, who hide one another’s work in books. They will find you. E. H.</p><p style="text-align:center;margin-top:14px"><b>Solved in ${m} min ${String(s).padStart(2,"0")} s.</b> The medallion is in your list.</p>`; }
+  if(id==="medal") h=`<h2>Society medallion</h2><svg viewBox="0 0 360 360" width="260" role="img" aria-label="Bronze medallion with a closed book, a keyhole and a star"><circle cx="180" cy="180" r="170" fill="#7B5A33"/><circle cx="180" cy="180" r="152" fill="none" stroke="#E6C878" stroke-width="6"/><rect x="116" y="150" width="128" height="136" rx="6" fill="none" stroke="#F1DFA8" stroke-width="10"/><line x1="116" y1="176" x2="244" y2="176" stroke="#F1DFA8" stroke-width="8"/><circle cx="180" cy="222" r="13" fill="#F1DFA8"/><path d="M171 230 L189 230 L194 262 L166 262 Z" fill="#F1DFA8"/><path d="M180 50 L190 90 L230 102 L190 114 L180 154 L170 114 L130 102 L170 90 Z" fill="#F1DFA8"/></svg><p style="text-align:center">One of six. Its back shows a single filled sixth of a hexagon.</p>`;
+  b.innerHTML=h; b.dataset.id=id; $("#modal").classList.add("show"); $("#mClose").focus();
+  if(id==="journal"){ $("#pgPrev").onclick=()=>{ S.page--; show("journal"); }; $("#pgNext").onclick=()=>{ S.page++; show("journal"); }; }
+  if(id==="disc"){ $("#dL").onclick=()=>turnDisc(-1); $("#dR").onclick=()=>turnDisc(1); } }
+function turnDisc(d){ S.disc+=d; snd("tick"); const g=$("#discIn"); if(g) g.setAttribute("transform",`rotate(${S.disc*360/26})`); }
+function hide(){ $("#modal").classList.remove("show"); }
+
+/* ---------- wiring ---------- */
+function openCover(){ if(S.coverOpen) return; S.coverOpen=true; S.t0=Date.now(); snd("slide"); render(); setTimeout(()=>{ $("#cover").style.zIndex=3; },1150);
+  say("Inside the cover: marbled paper, a college bookplate, and a pocket holding a field journal. Over the pages lies a locked leaf, a map cut into sliding tiles."); }
+function reset(){ S=fresh(); $("#cover").style.zIndex=""; renderInv(); render(); hide(); $("#time").textContent="0:00"; say("A parcel, weeks after Professor Harrow vanished. Inside: one of her bound journals, locked shut with her own instruments."); }
+function tick(){ if(S.t0){ const ms=(S.tEnd||Date.now())-S.t0; $("#time").textContent=Math.floor(ms/60000)+":"+String(Math.floor(ms/1000)%60).padStart(2,"0"); } }
+function fit(){ const w=$(".stageWrap").clientWidth, h=window.innerHeight-24; document.documentElement.style.setProperty("--u",Math.max(1.2,Math.min(w/384,h/365))+"px"); }
+function boot(){ build(); S=fresh(); dialDrag(); knobDrag();
+  act($("#cover"),openCover); act($("#pocketJournal"),e=>takeJournal()); $("#pocket").addEventListener("click",()=>takeJournal()); act($("#draw"),pullDraw); act($("#btnL"),()=>stepDial(-1)); act($("#btnR"),()=>stepDial(1));
+  act($("#cap"),toggleCap); act($("#keyhole"),useKeyhole); act($("#tail"),takeTail); act($("#door"),takeDoor); act($("#spine"),takeSpine);
+  $("#btnLeaf").onclick=()=>{ S.leafOpen=!S.leafOpen; snd("slide"); render(); };
+  $("#btnHint").onclick=()=>{ const st=stage(); S.hint[st]=(S.hint[st]||0)+1; renderHint(); };
+  $("#btnXray").onclick=e=>{ const x=$("#xray"), on=x.style.display==="none"; x.style.display=on?"":"none"; e.target.setAttribute("aria-pressed",on); e.target.textContent=on?"Hide compass mechanism":"Show compass mechanism"; };
+  $("#btnSound").onclick=e=>{ soundOn=!soundOn; e.target.textContent="Sound: "+(soundOn?"on":"off"); e.target.setAttribute("aria-pressed",soundOn); };
+  $("#btnReset").onclick=reset; $("#mClose").onclick=hide; $("#modal").addEventListener("click",e=>{ if(e.target.id==="modal") hide(); });
+  document.addEventListener("keydown",e=>{ if(!$("#modal").classList.contains("show")) return; if(e.key==="Escape") hide();
+    if($("#mBody").dataset.id==="disc"){ if(e.key==="ArrowLeft") turnDisc(-1); if(e.key==="ArrowRight") turnDisc(1); } });
+  window.addEventListener("resize",fit); fit(); reset(); timer=setInterval(tick,500);
+  window.__sim={get S(){return S;},setA,settle,stepDial,spin,press,pullDraw,openCover,toggleCap,useKeyhole,takeTail,takeDoor,takeSpine,render,gatesAligned,combFree}; }
+boot();
+</script>
+</body>
+</html>
