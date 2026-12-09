@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design direction</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&amp;family=IM+Fell+English:ital@0;1&amp;family=Homemade+Apple&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7B5A33}a:hover{color:#4a3520}
+</style>
+</helmet>
+<div style="width: 1600px; height: 1000px; box-sizing: border-box; padding: 56px 64px; background: #F4EEDF; color: #221C16; font-family: 'IM Fell English', Georgia, serif; display: flex; flex-direction: column; gap: 36px">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.5px solid #1F3B2D; padding-bottom: 20px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-family: Cinzel, serif; font-size: 14px; letter-spacing: 4px; color: #7B5A33">LOCKED CHAPTERS · VOLUME I · DESIGN DIRECTION</div>
+      <h1 style="margin: 0; font-family: 'IM Fell English', serif; font-style: italic; font-weight: 400; font-size: 54px; color: #1F3B2D">Observatory Gilt</h1>
+      <div style="font-size: 19px; max-width: 860px; line-height: 1.4">An 1899 astronomer&#39;s field journal, bound in green publisher&#39;s cloth and stamped in gold. Outside it reads as a real Victorian book; inside it is her brass instrument panel.</div>
+    </div>
+    <div style="font-family: Cinzel, serif; font-size: 13px; letter-spacing: 2px; color: #5c5246; text-align: right; line-height: 1.7">240 × 160 × 56 mm<br>Bambu P2S · no AMS<br>one gold layer per face</div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; flex-grow: 1">
+
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <div style="font-family: Cinzel, serif; font-weight: 700; font-size: 15px; letter-spacing: 3px; color: #1F3B2D">PRINCIPLES</div>
+      <div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.4">
+        <div><b style="font-family: Cinzel, serif; font-size: 14px; letter-spacing: 1px">I. Cloth, not fake leather.</b> Matte green with a fine woven-cloth texture modelled into the cover. Gold only where an 1890s binder would put it.</div>
+        <div><b style="font-family: Cinzel, serif; font-size: 14px; letter-spacing: 1px">II. Line-gilt, not filigree.</b> Ornament drawn as bold lines ≥ 0.8 mm and dots ≥ 2 mm: nothing finer than two nozzle widths.</div>
+        <div><b style="font-family: Cinzel, serif; font-size: 14px; letter-spacing: 1px">III. One gold layer.</b> All gold on a face sits at one height, so a single filament swap gilds it.</div>
+        <div><b style="font-family: Cinzel, serif; font-size: 14px; letter-spacing: 1px">IV. Astronomy is the ornament.</b> The constellation Leo, meteor streaks, orbits and the observatory dome replace generic flourishes.</div>
+        <div><b style="font-family: Cinzel, serif; font-size: 14px; letter-spacing: 1px">V. Instruments inside.</b> The interior is a brass instrument face: scales, tick marks, engraved numerals.</div>
+        <div><b style="font-family: Cinzel, serif; font-size: 14px; letter-spacing: 1px">VI. Paper carries the detail.</b> Fine illustration (the map, the star chart, marbled endpapers) goes on printed paper, where detail costs nothing.</div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <div style="font-family: Cinzel, serif; font-weight: 700; font-size: 15px; letter-spacing: 3px; color: #1F3B2D">PALETTE → FILAMENT</div>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.3">
+        <div style="display: flex; gap: 14px; align-items: center"><div style="width: 56px; height: 44px; background: #1F3B2D; flex-shrink: 0"></div><div><b>Binding Green</b> #1F3B2D · matte PLA, deep bottle green<br><span style="color: #5c5246">front and back covers, spine onlay, drawer fronts</span></div></div>
+        <div style="display: flex; gap: 14px; align-items: center"><div style="width: 56px; height: 44px; background: linear-gradient(135deg, #E3C46F, #B08A35); flex-shrink: 0"></div><div><b>Gilt</b> #C9A44C · silk PLA gold<br><span style="color: #5c5246">every raised gold layer: titles, rules, emblems</span></div></div>
+        <div style="display: flex; gap: 14px; align-items: center"><div style="width: 56px; height: 44px; background: #E9DFC6; border: 1px solid #c9bc9c; box-sizing: border-box; flex-shrink: 0"></div><div><b>Page Ivory</b> #E9DFC6 · matte PLA, ivory<br><span style="color: #5c5246">body tray: the page edges</span></div></div>
+        <div style="display: flex; gap: 14px; align-items: center"><div style="width: 56px; height: 44px; background: #C7AE86; flex-shrink: 0"></div><div><b>Parchment</b> #C7AE86 · matte PLA, desert tan<br><span style="color: #5c5246">face plate, inner leaf, map tiles</span></div></div>
+        <div style="display: flex; gap: 14px; align-items: center"><div style="width: 56px; height: 44px; background: linear-gradient(135deg, #9A7445, #5E4224); flex-shrink: 0"></div><div><b>Instrument Bronze</b> #7B5A33 · silk PLA, bronze or copper<br><span style="color: #5c5246">reels, compass dial, key, medallion</span></div></div>
+        <div style="display: flex; gap: 14px; align-items: center"><div style="width: 56px; height: 44px; background: #8C2B24; flex-shrink: 0"></div><div><b>Wax Red</b> #8C2B24 · paper only<br><span style="color: #5c5246">wax seal, star-chart markings</span></div></div>
+        <div style="display: flex; gap: 14px; align-items: center"><div style="width: 56px; height: 44px; background: #221C16; flex-shrink: 0"></div><div><b>Iron-gall Ink</b> #221C16 · paper only<br><span style="color: #5c5246">journal text, letters</span></div></div>
+      </div>
+      <div style="font-size: 13px; color: #5c5246; line-height: 1.4; border-top: 1px solid #d8cdb4; padding-top: 10px">Four filaments plus gold. Order sample swatches before committing: "dark green" ranges from emerald to olive between brands. Judge them under warm light.</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <div style="font-family: Cinzel, serif; font-weight: 700; font-size: 15px; letter-spacing: 3px; color: #1F3B2D">TYPE</div>
+      <div style="display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #d8cdb4; padding-bottom: 10px">
+        <div style="font-family: 'IM Fell English', serif; font-style: italic; font-size: 38px; color: #1F3B2D; line-height: 1.1">The Missing Professor</div>
+        <div style="font-size: 13px; color: #5c5246">IM Fell English Italic · book titles · cap height ≥ 14 mm in relief, because its hairlines are thin</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #d8cdb4; padding-bottom: 10px">
+        <div style="font-family: Cinzel, serif; font-weight: 700; font-size: 24px; letter-spacing: 4px">LOCKED CHAPTERS</div>
+        <div style="font-size: 13px; color: #5c5246">Cinzel Bold · series name, spine, scales, labels · type size ≥ 6 mm (4.2 mm capitals)</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #d8cdb4; padding-bottom: 10px">
+        <div style="font-size: 21px">Wrenfield College, autumn 1899.</div>
+        <div style="font-size: 13px; color: #5c5246">IM Fell English · journal and printed paper · paper only</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 6px">
+        <div style="font-family: 'Homemade Apple', cursive; font-size: 20px; line-height: 1.6">The sky does not lie.</div>
+        <div style="font-size: 13px; color: #5c5246">Homemade Apple · Professor Harrow&#39;s hand · paper only</div>
+      </div>
+      <div style="font-family: Cinzel, serif; font-weight: 700; font-size: 15px; letter-spacing: 3px; color: #1F3B2D; margin-top: 4px">FDM RULES FOR GOLD</div>
+      <div style="font-size: 14px; line-height: 1.45">Line ≥ 0.8 mm · gap between gold ≥ 1.0 mm · dot ≥ 2.0 mm · relief 0.6 mm (confirm with coupon C4) · gold only on faces printed facing up.</div>
+      <div style="font-size: 13px; color: #5c5246; line-height: 1.4">All four typefaces are free for commercial use (Open Font License or Apache 2.0). Keep their licence files with the project.</div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
