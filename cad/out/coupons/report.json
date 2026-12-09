@@ -75,16 +75,16 @@
       "material": "PLA",
       "color": "any",
       "size_mm": [
-        81.0,
-        94.0,
+        93.0,
+        148.0,
         9.0
       ],
-      "solid_volume_cm3": 67.05,
-      "solid_mass_g": 83.1,
+      "solid_volume_cm3": 122.02,
+      "solid_mass_g": 151.3,
       "fits_bed": true,
       "valid": true,
       "issues": [],
-      "notes": "Row 1: 3 mm steel dowel (through). Row 2: 6x3 magnet pockets. Row 3: M3 heat-set insert holes (check your insert's datasheet). Row 4: 4x2 magnet pockets. Row 5: 2 mm steel dowel (through)."
+      "notes": "Rows tagged at the left. D3: 3 mm steel dowel (through). 6x3: magnet pockets. INS: M3 heat-set insert holes (check your insert's datasheet). 4x2: plug magnet pockets. D2: 2 mm steel dowel (through). 3x2: tile magnet pockets. M3 / M2: screw pilots (through); drive a screw in and out 5 times, then pull-test."
     },
     {
       "name": "C4_relief",
@@ -161,5 +161,5 @@
     "relief_swap": 1,
     "page_block": 1
   },
-  "total_solid_mass_g": 253.9
+  "total_solid_mass_g": 322.1
 }

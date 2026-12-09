@@ -83,30 +83,37 @@ def rotate_coupon() -> list[PrintPart]:
 # --- C3: hardware fits ------------------------------------------------------------
 
 def hardware_coupon() -> list[PrintPart]:
-    """Steel 3 mm and 2 mm dowel holes, 6x3 and 4x2 magnet pockets, M3 heat-set insert holes."""
-    pitch, row = 15.0, 18.0
+    """Steel 3 mm and 2 mm dowel holes, 6x3, 4x2 and 3x2 magnet pockets, M3 heat-set insert
+    holes, and M3 / M2 screw pilots. Each row is tagged at its left end."""
+    pitch, row, tag_w = 15.0, 18.0, 12.0
     rows = [
-        ("PIN", P.PIN3_HOLES, pt := 9.0),          # through holes
-        ("MAG", P.MAGNET_POCKETS, P.MAGNET_H + 0.2),
+        ("D3", P.PIN3_HOLES, pt := 9.0),           # 3 mm steel dowel, through
+        ("6x3", P.MAGNET_POCKETS, P.MAGNET_H + 0.2),
         ("INS", P.INSERT_HOLES, 6.0),
-        ("MAGS", P.MAGNET_S_POCKETS, P.MAGNET_S_H + 0.2),   # map-lock magnets (D31)
-        ("PIN2", P.PIN2_HOLES, pt),                # slider plunger pin (D34), through
+        ("4x2", P.MAGNET_S_POCKETS, P.MAGNET_S_H + 0.2),    # map-lock plug magnets (D31)
+        ("D2", P.PIN2_HOLES, pt),                  # slider plunger pin (D34), through
+        ("3x2", P.MAGNET_T_POCKETS, P.MAGNET_T_H + 0.2),    # tile magnets (D45)
+        ("M3", P.PILOT_M3_HOLES, pt),              # screw pilots, through so any length fits
+        ("M2", P.PILOT_M2_HOLES, pt),
     ]
     cols = max(len(sizes) for _, sizes, _ in rows)
-    px, py = cols * pitch + 6, len(rows) * row + 4
+    px, py = tag_w + cols * pitch + 6, len(rows) * row + 4
+    x0 = -px / 2 + tag_w + 3
     with BuildPart() as plate:
         Box(px, py, pt, align=MIN)
-        for r, (_, sizes, depth) in enumerate(rows):
+        for r, (tag, sizes, depth) in enumerate(rows):
             y = py / 2 - 2 - row * (r + 0.5)
+            engrave(plate, tag, Plane((-px / 2 + 2 + tag_w / 2, y, pt)), size=3.0)
             for i, d in enumerate(sizes):
-                x = -px / 2 + 3 + pitch * (i + 0.5)
+                x = x0 + pitch * (i + 0.5)
                 with Locations((x, y + 2.5, pt)):
                     Hole(radius=d / 2, depth=depth)
                 engrave(plate, f"{d:.1f}", Plane((x, y - 6.0, pt)), size=2.8)
     return [PrintPart("C3_hardware", plate.part, "PLA", "any",
-                      "Row 1: 3 mm steel dowel (through). Row 2: 6x3 magnet pockets. "
-                      "Row 3: M3 heat-set insert holes (check your insert's datasheet). "
-                      "Row 4: 4x2 magnet pockets. Row 5: 2 mm steel dowel (through).")]
+                      "Rows tagged at the left. D3: 3 mm steel dowel (through). 6x3: magnet pockets. "
+                      "INS: M3 heat-set insert holes (check your insert's datasheet). 4x2: plug magnet "
+                      "pockets. D2: 2 mm steel dowel (through). 3x2: tile magnet pockets. M3 / M2: screw "
+                      "pilots (through); drive a screw in and out 5 times, then pull-test.")]
 
 
 # --- C4: gold relief legibility -----------------------------------------------------

@@ -50,6 +50,10 @@ MAGNET_POCKETS = [6.0, 6.1, 6.2, 6.3, 6.4]
 MAGNET_S_POCKETS = [4.0, 4.1, 4.2, 4.3, 4.4]
 PIN2_HOLES = [1.9, 2.0, 2.1, 2.2, 2.3]
 INSERT_HOLES = [3.8, 4.0, 4.2, 4.4]
+MAGNET_T_H = 2.0                                # tile magnet height (D45; diameter 3, set in leaf.py TMAG_D)
+MAGNET_T_POCKETS = [3.0, 3.1, 3.2, 3.3, 3.4]    # tile magnet pockets (book uses 3.0)
+PILOT_M3_HOLES = [2.3, 2.5, 2.7, 2.9]           # M3 screw into printed pilot (book uses 2.5)
+PILOT_M2_HOLES = [1.4, 1.6, 1.8, 2.0]           # M2 screw into printed pilot (book uses 1.6)
 RELIEF_HEIGHTS = [0.4, 0.6, 0.8]
 RELIEF_FONT_SIZES = [4.0, 5.0, 6.0, 7.0]
 

@@ -37,6 +37,8 @@ The reels turn on a 6 mm steel axle. The compass turns on a 16 mm printed post (
 
 ## C3 Hardware
 
+Each row is tagged at its left end: D3, 6x3, INS, 4x2, D2, 3x2, M3, M2.
+
 | 3 mm steel dowel hole | 2.9 | 3.0 | 3.1 | 3.2 | 3.3 |
 |---|---|---|---|---|---|
 | Fit (press / snug / slip) | | | | | |
@@ -57,7 +59,25 @@ The reels turn on a 6 mm steel axle. The compass turns on a 16 mm printed post (
 |---|---|---|---|---|---|
 | Fit (press / snug / slip) | | | | | |
 
-→ `CLEAR_PRESS_PIN3` = ____ · `MAGNET_POCKET_D` = ____ · `INSERT_M3_HOLE_D` = ____ · `MAGNET_S_POCKET_D` = ____ · `CLEAR_PRESS_PIN2` = ____
+| 3×2 magnet pocket (tiles, D45) | 3.0 | 3.1 | 3.2 | 3.3 | 3.4 |
+|---|---|---|---|---|---|
+| Fit (press / glue / loose) | | | | | |
+
+The screw pilots go through the plate. Use the screws from the kits: M3 × 8 and M2 × 8 flat heads (both kits are machine screws, which cut their own thread in the pilot). Drive each one in fully, back it out, and repeat five times (each is a service cycle), then judge. The shopping list (§6) uses the M3 row to decide whether thread-forming screws can replace the 11 heat-set inserts. That test asks for a Ø7 boss, and a flat plate grips better than a boss, so treat a pass here as promising, not final.
+
+| M3 screw pilot (book uses 2.5) | 2.3 | 2.5 | 2.7 | 2.9 |
+|---|---|---|---|---|
+| Drive (hard / firm / easy) · holds after 5 cycles? (Y / N) | | | | |
+
+| M2 screw pilot (book uses 1.6) | 1.4 | 1.6 | 1.8 | 2.0 |
+|---|---|---|---|---|
+| Drive (hard / firm / easy) · holds after 5 cycles? (Y / N) | | | | |
+
+Pick the largest pilot that still holds firmly after five cycles. A pilot that cracks the plastic or needs real force to drive is too small. The mechanism parts are PETG, so repeat these two rows on a PETG print before you settle the numbers.
+
+→ `CLEAR_PRESS_PIN3` = ____ · `MAGNET_POCKET_D` = ____ · `INSERT_M3_HOLE_D` = ____ · `MAGNET_S_POCKET_D` = ____ · `CLEAR_PRESS_PIN2` = ____ · tile pocket (leaf.py `TMAG_D`) = ____ · M3 pilot = ____ · M2 pilot = ____
+
+The tile pocket and the two pilot sizes aren't in `params.py` yet: each module sets its own (`TMAG_D` in leaf.py; `pilot` in leaf.py, reels.py and compass.py; meridian.py cuts its own M2 pilots). When you have results, they move into `params.py` and the modules read them from there.
 
 Every magnet pocket gets a glued cap at assembly (D38), so a slip fit that needs glue is fine. A fit so tight that the magnet chips going in is not.
 
