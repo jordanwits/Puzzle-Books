@@ -1,6 +1,8 @@
 # Locked Chapters — Concept Evaluation & Development Roadmap
 
-*Version 1.2 · 2026-12-08 · Status: pre-prototype. Nothing here has been printed or tested yet.*
+*Version 1.3 · 2026-12-08 · Status: pre-prototype. Nothing here has been printed or tested yet.*
+
+*v1.3 change: every mechanism revised after the [engineering review](03-engineering-review.md) (decisions D30–D41). Puzzle 1 has a magnetic lock instead of the notch comb; the compass is built on a hollow post with a drive cam and two wheels; the meridian has decoy holes; the controls are flush with the face; the leaf is 10 mm and the cavity 36 mm. Only the reel-letter colouring is still open.*
 
 *v1.2 change: puzzle 2 and 3 descriptions and three parts-table rows brought in line with the current design (playable demo, canvas boards, decisions D20–D28).*
 
@@ -74,7 +76,7 @@ The honest read: the niche *mechanical escape book* exists and has a known refer
 |---|---|---|---|
 | What it is | Standard frame plus swappable puzzle "cartridges" | A stack of hinged leaves; solving each page unlocks the next | A rigid book-shaped tray with cover; puzzles on a deep inner face and hidden in the edges |
 | Book feel | Medium | **Highest**: you literally turn locked pages | Medium–high if the edges hide things |
-| Mechanism depth | Constrained by the cartridge interface | **Poor**: a 56 mm book with 4 leaves leaves ~9–11 mm per page; thin FDM mechanisms are fragile | **Best**: ~37 mm of usable depth |
+| Mechanism depth | Constrained by the cartridge interface | **Poor**: a 56 mm book with 4 leaves leaves ~9–11 mm per page; thin FDM mechanisms are fragile | **Best**: ~36 mm of usable depth |
 | Print / assembly | Good once it exists; expensive to design first | Many hinges and tolerance stack-up; each leaf needs a latch and a release | **Simplest**: few large parts, flat-printable, no supports |
 | Durability | Good | Weakest: leaves get levered by frustrated players | **Best** |
 | Puzzle variety | Risk of sameness (your own concern) | Linear by nature (page 1 → 2 → 3) | Flexible: parallel and non-linear paths are possible |
@@ -88,9 +90,9 @@ Your concept image already shows this hybrid: a **book enclosure (C)** with **on
 On modularity (A): don't build the cartridge system. Instead, build Book 1 under **platform conventions** that cost almost nothing now and become the chassis later:
 
 - Fixed exterior: 240 × 160 × 56 mm (a standard large-hardcover size), with an identical cover, spine and hinge interface across the collection.
-- A tray with a **standard mounting grid** (M3 heat-set inserts or screw bosses on a 10 mm grid) under a replaceable **face plate**. Each book is mostly a new face plate plus new mechanisms.
+- A replaceable **face plate that is also the mechanism plate** (D37): every lock, linkage and catch hangs from its underside on a standard mounting grid (M3 heat-set inserts on a 10 mm grid). The whole mechanism is built and tested on the bench, then dropped into the tray, which is only a shell. Each book is mostly a new face plate plus new mechanisms.
 - Standard **edge-compartment slots**: tail-edge drawer, fore-edge door, spine drawer. Each volume picks which to use.
-- Standard **lock modules** with a common release interface (each lock pulls or pushes a release lever by ≥3 mm). The compass in Book 1 can become an astrolabe or a hieroglyph wheel in Book 3 with new artwork and a different code.
+- Standard **lock modules** with a common release interface (each lock moves a release lever by ≥4 mm, against a catch with 2 mm of engagement). The compass in Book 1 can become an astrolabe or a hieroglyph wheel in Book 3 with new artwork and a different code.
 
 Each new volume should then add **at least two new mechanism types** to keep things fresh, which addresses your sameness concern.
 
@@ -114,7 +116,7 @@ Working through the book, you retrace her last night. She discovered *why* the s
 
 - The book (hinged cover, locked inner leaf, body face, three hidden edge compartments)
 - *Harrow's Field Journal*: a ~16-page A6 booklet in the cover pocket. Story vehicle, and holds clues
-- Hidden items revealed during play: a sealed letter, a star chart, a cipher disc, a brass key, the final letter and the medallion
+- Hidden items revealed during play: a sealed letter, a star chart, a cipher disc, a brass key, the final letter and the medallion (Ø30 mm)
 - A hint booklet (progressive, fold-sealed hints per puzzle) plus an optional QR link to a web hint page
 - A reset card
 
@@ -147,55 +149,71 @@ Six puzzles. Information and physical objects flow between them, and **three obj
                                                      final letter · medallion
 ```
 
-### P1: The Torn Survey (sliding-tile map with mechanical verification)
+### P1: The Torn Survey (sliding-tile map with a magnetic lock)
 
-- **Player experience:** inside the cover is the locked inner leaf: Harrow's survey map of the college grounds, cut into a 3×3 sliding puzzle (8 tiles, 1 gap) and scrambled. The journal entry: *"I tore my survey so Ashcombe's men could not read it."* With the map restored, a brass pull-tab at the bottom of the leaf can slide, and the leaf swings open.
-- **Mechanism:** tiles ride in a captive track (T-profile edges in a slotted frame, so they can't fall out). Each tile's back carries a unique **notch code**: a notch at one of three positions. A **locking comb bar** behind the bottom row has three teeth. It can slide only when the three *correct* tiles sit in the bottom row in the correct order, so all three teeth drop into notches. The comb bar is the pull-tab. At the end of its travel it withdraws the leaf's latch pin.
-- **Why it's meaningful:** you can't skip it. Partially solving the image doesn't open the leaf. And the finished map is the information for P2: a dotted route from the Chapel to the Observatory with landmark bearings, read off the map's compass star.
-- **Status:** the sliding puzzle is **PROVEN**. The notch-comb verification is **THEORETICAL** (it's a ward/comb principle, but I haven't seen it on a sliding puzzle). Verifying only the bottom row is deliberate: it keeps the mechanism simple and still forces a near-complete solve.
-- **Failure modes:** tiles binding from tolerance or flatness → tight-tolerance coupons first, PLA on PLA with 0.25–0.35 mm clearance, chamfered tile edges. Comb catching on wrong tiles → deep, distinct notch positions with ≥4 mm spacing. Wear on tile backs → PETG comb.
-- **Fallback if verification fails:** the leaf latch releases via a hidden magnet in the map's compass-star tile, which works only when that tile sits in its home corner. That's **PROVEN** (magnetic puzzle-box latch).
-- **Reset:** scramble the tiles. The latch re-engages automatically when the leaf closes (ramped latch pin).
+- **Player experience:** inside the cover is the locked inner leaf: Harrow's survey map of the college grounds, cut into a 3×3 sliding puzzle (8 tiles, 1 gap) and scrambled. The journal entry: *"I tore my survey so Ashcombe's men could not read it."* With the bottom row of the map restored, the brass **DRAW** tab at the bottom of the leaf slides, and the leaf swings open. Each bottom-row tile settles into its own square with a faint click.
+- **Tiles:** captive on chamfered tongue-and-groove edges (the classic 15-puzzle arrangement), which print without supports. One side rail of the frame screws on after the tiles are loaded.
+- **Lock (D31):** each of the three bottom-row tiles hides a 4 × 2 mm magnet, and each tile has it at a different spot (at least 12 mm apart in both directions). Under each bottom square sits a **plug**: a 4 × 2 mm magnet in a PETG cup, standing in a hole through the DRAW bar and pinning the bar to the leaf frame. Only that square's own tile puts its magnet over the plug, which lifts about 1.7 mm clear of the bar. With all three plugs lifted, DRAW slides and withdraws the leaf's latch bolt. An empty square, a tile with no magnet, or a magnet tile in the wrong square lifts nothing. DRAW has a light steel return spring, so the bolt re-extends when the tab is released.
+- **Load path:** a yank on DRAW is carried by the three plug cups bearing on the leaf frame (about 1.5 MPa at a 50 N pull, against ~50 MPa yield for PETG). The tiles carry nothing, so design rule 2 holds.
+- **Feel (your concern, D31):** a plug pulls back on its tile. The magnets are small and set ~3 mm apart on purpose. Estimates, to be measured on the rig: ~0.25 N of pull to start the lift, ~0.7–0.9 N once seated, and about **0.5 N (50 g) of extra push** to slide a tile out of its own square. It applies to three tiles, only in their own squares. The gap is the tuning knob: more gap, less pull. The floor is set by keeping at least 3× margin over the plug's return force.
+- **Return:** a light PETG finger presses each plug down with at least 3× its weight, so the lock also works with the book held upright or upside down. If the finger relaxes over years, gravity still returns the plug whenever the book lies flat.
+- **What it checks:** the bottom row only, which is 3 of the 8 tiles. The leaf can open with the top two rows unsolved. That's deliberate: it keeps the lock simple, and the route for P2 crosses the upper rows, so the player still has to finish the map to read it.
+- **Status:** the sliding puzzle is **PROVEN**. Magnetic latches are **PROVEN** as a principle (child-safety cabinet locks, magnetic puzzle boxes). This three-plug, position-coded version is **ADAPTED**, and its force numbers are hand estimates until the rig measures them. *(Replaces the notch-and-comb lock, which could not tell an empty square from a correct tile; see [engineering review](03-engineering-review.md) B3.)*
+- **Failure modes:** tiles binding → coupons first, 0.25–0.35 mm clearance, chamfered edges. A plug that doesn't lift → 3× force margin, and a polarity jig at assembly (a flipped magnet repels and never opens; the function test catches it). A pull that feels too strong → widen the gap. Map paper peeling where tiles rub → set the paper into a 0.3 mm recess in each tile.
+- **Rig tests:** all six orders of the three magnet tiles in the bottom row; the gap in each bottom square with the other two correct; the book flat, upright and upside down; slide-out force; 200 cycles.
+- **Reset:** close the leaf until it clicks (ramped latch bolt), then scramble the tiles. Assembly note: tiles go in solved, then get scrambled by sliding, so the puzzle is always solvable.
 
-### P2: The Observatory Compass (three-wheel gated combination lock)
+### P2: The Observatory Compass (combination lock: drive cam and two wheels)
 
-- **Player experience:** a large bronze compass rose (≈64 mm dial, 16 points) with a ratcheting click. On the back of the map leaf, Harrow's note: *"My dial keeps the bearings of my last walk to the Observatory. Three turns right to the first. Left, once past it, to the second. Right to the last."* Her last walk is the red dashed route on the solved map, labelled "my walk, 13 Nov.": Chapel → Old Well → Bell Tower → Observatory, with an arrow on each leg. Read against the map's compass star, the legs run exactly NE, S and W. So: three turns right to NE, left past NE to S, right to W. A solid *clunk*, and the tail-edge drawer pops out of the bottom page edge. (The route geometry and how it's read are on the canvas's "The survey map, solved" board.)
-- **Mechanism:** a **safe-style wheel pack**. Three printed wheels on a fixed hub, each with a gate (slot) on its rim and a drive pin. The dial drives wheel 1; each wheel picks up the next via drive pins after almost a full turn. That's why the direction alternates. When all three gates line up under the **fence** (a spring-loaded lever), the fence drops into them and the dial's final movement pulls the drawer latch. A PETG flexure or a small steel spring provides detent clicks.
-- **Status:** **PROVEN** (this is how safes and many printable combination locks work). Getting a good feel at ~60 mm in plastic is **ADAPTED**.
-- **Re-codable:** make each wheel two parts: a gated ring on a splined hub, so it can be re-indexed during service. That's what makes clue packs possible.
-- **Failure modes:** sloppy gates let players feel the fence and brute-force by touch → tight gate widths (≈1.5× fence tooth), a fence that only contacts the wheels when the dial is at "open", a light spring. Wheel wobble → wide bearing faces, a 6 mm steel or PETG axle. Over-rotation stress → the drive pins are the weak point, so make them 3 mm steel pins, not plastic.
-- **Reset:** close the drawer (its ramped latch catches), spin the dial.
+- **Player experience:** a large bronze compass rose (≈64 mm dial, 16 points) with a ratcheting click. The dial is flush with the face and turns with a fingertip in one of four dimples, like a rotary telephone (D30). On the back of the map leaf, Harrow's note: *"My dial keeps the bearings of my last walk to the Observatory. Three turns right to the first. Left, once past it, to the second. Right to the last."* Her last walk is the red dashed route on the solved map, labelled "my walk, 13 Nov.": Chapel → Old Well → Bell Tower → Observatory, with an arrow on each leg. Read against the map's compass star, the legs run exactly NE, S and W. So: three turns right to NE, left past NE to S, right to W. A solid *clunk*, and the tail-edge drawer pops out of the bottom page edge. (The route geometry and how it's read are on the canvas's "The survey map, solved" board.)
+- **Mechanism (D32, D33):** a safe lock, built the way real ones are.
+  - A **fixed hollow post** (Ø16 mm) stands at the centre. The dial is a ring that turns around it. The post's bore is the keyway for P5, so the keyhole never turns with the dial.
+  - A **drive cam** is fixed to the dial. Behind it, two **floating wheels** ride on the post, each with a gate in its rim. Ø3 mm steel drive pins on an 18 mm pin circle carry each wheel after about 340° of reversal, which is why the direction alternates.
+  - A **lever** carries the fence and has a nose that rides on the cam's rim, holding the fence off the wheels. When both gates are under the fence, the nose can drop into the cam's notch. The player's own turn of the dial then drags the lever, which pulls a slide that trips the drawer catch. The notch is placed so this happens during the last click *into* W, and the slide stops against the chassis.
+  - A steel ball and spring give the 16 clicks. The lever spring is steel and light.
+- **This layout is the only one the note fits.** One part fixed to the dial plus two floating wheels needs "three right, left once past, right". A standard safe pack with three floating wheels needs four, three and two turns, and the printed note would be wrong. The demo's dial model (170° of lost motion each side) matches the pin geometry above.
+- **Status:** **PROVEN** (this is how safes work). Getting a good feel at ~60 mm in plastic is **ADAPTED**.
+- **Re-codable:** each wheel is a gated ring on a 16-tooth splined hub, and the cam sits on the dial through the same spline, so all three bearings can be re-indexed during service. That's what makes clue packs possible.
+- **Failure modes:** players feeling the gates → the nose keeps the fence off the wheels except where the notch passes; tight gates (≈1.5× fence width); light spring. The third bearing is where the notch sits, so a player with the first two right who keeps turning will reach it. That's acceptable in a game. Wheel wobble → the Ø16 post gives wide bearing faces. Over-rotation → steel drive pins, and the slide's stop is in the chassis.
+- **Reset:** close the drawer (its ramped catch re-engages), spin the dial. The notch's sloped back face lifts the nose out again.
 
 ### P3: Harrow's Cipher (Alberti-style cipher disc plus star chart)
 
-- **Player experience:** the drawer holds a wax-sealed letter, a rolled star chart, and a two-ring **cipher disc** (bronze outer ring with A–Z; paper inner ring with the scrambled alphabet QXMRLBZVEKOWJGTAYDNSHCPFIU). The letter says: *"Set the A of my wheel beneath the initial of the Lion's heart, and read outward from the letters below,"* then gives the cipher **AMLZI**. The journal calls Regulus *Cor Leonis*, the heart of the Lion, and the chart circles and names it. Turning the inner A under the outer **R** and reading outward turns AMLZI into **REGIA** (Latin "royal"; Regulus is "the little king"). Without that setting the same letters read PCEGY.
-- **Mechanism:** two printed discs on a snap pivot. Trivial.
-- **Why it isn't "just a code on paper":** it needs three found items combined, the deduction to link "heart of the Lion" to the chart, and a physical tool. And the disc has a second use later (P6 uses the star chart again).
+- **Player experience:** the drawer holds a wax-sealed letter, a rolled star chart, and a two-ring **cipher disc** (Ø56 mm bronze body; outer ring A–Z and inner ring with the scrambled alphabet QXMRLBZVEKOWJGTAYDNSHCPFIU, both printed on paper, D35). The letter says: *"Set the A of my wheel beneath the initial of the Lion's heart, and read outward from the letters below,"* then gives the cipher **AMLZI**. The journal calls Regulus *Cor Leonis*, the heart of the Lion, and the chart circles and names it. Turning the inner A under the outer **R** and reading outward turns AMLZI into **REGIA** (Latin "royal"; Regulus is "the little king"). Without that setting the same letters read PCEGY.
+- **Mechanism:** two printed discs on a snap pivot. Trivial. The outer alphabet sits on a paper ring in a 0.3 mm recess, like the inner one. Gold letters on bronze would be about 2.7:1 contrast and dark brown on bronze about 2.4:1; ink on cream paper is over 10:1.
+- **Why it isn't "just a code on paper":** it needs three found items combined, the deduction to link "heart of the Lion" to the chart, and a physical tool. And the star chart has a second use later (P6).
 - **Status:** **PROVEN** (the Alberti disc dates from the 1460s).
 - **Failure mode:** puzzle frustration, not mechanics. Playtest the wording hard. This is where most hints will be used.
 
 ### P4: The Astronomer's Reels (5-reel word lock)
 
-- **Player experience:** five bronze letter reels at the top of the body face. Dial *REGIA* and the fore-edge "pages" swing open as a hidden door, revealing a **brass key** and a slip of paper: *"Where the needle points, the lock is kept."*
-- **Mechanism:** the **luggage-lock** principle. Each reel's inner hub has one flat or notch. When all five align, a **locking bar** can slide, and it pulls the fore-edge door's release lever.
+- **Player experience:** five bronze letter reels in a window at the top of the body face, sitting just below the surface and rolled with a thumb (D30). Dial *REGIA* and the fore-edge "pages" swing open as a hidden door, revealing a **brass key** and a slip of paper: *"Where the needle points, the lock is kept."*
+- **Mechanism:** the **luggage-lock** principle. Each reel's inner hub has one notch. A **locking bar** runs along the reel axis, pulled toward the fore edge by a steel spring (~3 N) with its tabs resting against the hubs. When the fifth notch lines up, the spring drives the bar ~4 mm and it pulls the fore-edge door's release lever. Nothing else has to be pressed: the door opens as the last reel clicks home. The bar is rigid, so it can't move until all five notches line up, and a player can't feel the reels one at a time.
 - **Engineering catch: legibility.** 26 letters on a reel that fits a 33 mm-deep book gives ~2.4 mm per letter. Unreadable, and impossible to print well. **Use 10 symbols per reel** on a ~24 mm reel (≈7.5 mm per face). Each reel carries only the letters needed plus decoys, which also cuts brute-force space to 10⁵.
-- **Re-codable:** luggage-lock clutch design (letter ring separate from the notched hub, spline-indexed). Proven in commercial locks; more parts. Prototype it in round 2. Version 1 of the lock can be fixed-code.
-- **Status:** **PROVEN** principle. Printed reels at 24 mm with clean raised letters are **ADAPTED**: print the reels on their side so letters are crisp layers, and use 0.2 mm raised characters in the gold color-change layer.
-- **Failure modes:** reels drifting off position → a detent spring per reel (a printed PETG leaf spring under the reels). Bar binding → a PETG bar with a generous lead-in chamfer.
+- **Two-part reels from the start (D36):** a notched hub in PLA+ or PETG carries the load from the bar spring; a bronze letter ring sits on it through a spline. Silk filament has weaker layer bonding, so it stays cosmetic. This is also the luggage-lock clutch layout, so the reels are re-codable from version 1.
+- **Status:** **PROVEN** principle. Printed reels at 24 mm are **ADAPTED**. *How the letters get their colour is still open* (coupon C5; see the note in [tolerances.md](tolerances.md)).
+- **Failure modes:** reels drifting off position → a steel ball and spring under each reel, clicking into ten notches on the hub. Bar binding → a PETG bar with a generous lead-in chamfer.
 
 ### P5: The Hidden Keyhole (warded key plus concealed lock)
 
-- **Player experience:** *"Where the needle points."* The compass's central star cap rotates freely, and turning it uncovers a keyhole beneath, which nobody notices until told. The brass key goes in, turns a quarter turn, and the **meridian slider** on the face goes from rigid to free.
-- **Mechanism:** a **warded lock**. The key's bit pushes a cam that withdraws a bolt from the slider carriage. Fixed wards stop look-alike objects (a pen, a screwdriver) from turning it. A detent holds the cam in each position.
+- **Player experience:** *"Where the needle points."* The gold star cap at the centre of the compass pivots aside on an off-centre pin and uncovers a keyhole, which nobody notices until told. The brass key goes in, turns a quarter turn, and the **meridian slider** on the face goes from rigid to free.
+- **Mechanism (D32):** a **warded lock** at the bottom of the compass's hollow post. The cap and keyhole are in the post's fixed top, so the key always enters at the same angle. The key (flat, 4 mm thick, ~5 mm bit) passes down a 5 × 10 mm keyway, about 25–30 mm, to a rotor under the wheel pack. Fixed wards stop look-alike objects (a pen, a screwdriver) from turning it. A quarter turn swings a crank that draws a **Ø3 mm steel bolt** out of the slider carriage. A steel ball detent holds the rotor in each position, and the key can only be removed in the locked position.
+- **The bolt:** it slides in a bore in the chassis, so a shove on the locked slider loads the chassis and the steel pin, never the rotor. The crank withdraws it positively; a spring extends it. Turned back with the slider somewhere else, the bolt rests against the carriage and snaps home when the slider returns to 0°.
 - **Status:** **PROVEN**.
-- **Failure modes:** **the key snapping.** It's the most-handled small part. Make it in PETG or PLA+, print it flat, use a ≥4 mm thick shank with no thin sections, and give it a chunky bow. Include a spare in the package or offer free replacements. Losing the key is handled by the support policy plus a hidden service override (§9).
+- **Failure modes:** **the key snapping.** It's the most-handled small part. Make it in PETG or PLA+, print it flat (its outline then carries the ward cuts in the accurate print plane), use a ≥4 mm thick shank with no thin sections, and give it a chunky bow. Include a spare in the package or offer free replacements. Losing the key is handled by the support policy plus a hidden service override (§9).
 
 ### P6: The Meridian (positional push-lock; final reveal)
 
-- **Player experience:** the freed slider moves along a scale marked in degrees of declination. The star chart (from P3) records Regulus' declination, and the slider must be set to that value, then pressed *in*. Click: a spring pushes the **spine drawer** up out of the head of the spine, inside the book's own spine. It holds Harrow's final letter and the medallion.
-- **Mechanism:** the slider carriage carries a pin. Along the travel sits a latch bar with a single gap. Pressing the slider in is blocked everywhere except at the gap, where it pushes the spine-drawer catch. A compression spring (off-the-shelf steel) under the spine drawer gives the pop.
-- **Status:** **ADAPTED** (push-button gate locks are common; this exact linkage is new).
-- **Failure modes:** the spring overpowering the catch over time, or PLA creep → PETG catch, metal spring, small catch engagement (≈1.5 mm) with a hardened (steel pin) contact face. A weak pop → spring choice during prototyping.
+- **Player experience:** the freed slider moves along a scale marked in degrees of declination, clicking at every 2°. It can be pressed in at any click, and nothing happens. The star chart (from P3) records Regulus' declination. Set the slider to that value and press: a spring pushes the **spine drawer** out of the head of the book, inside the book's own spine. It holds Harrow's final letter and the medallion.
+- **Mechanism (D34):**
+  - The carriage carries a sprung plunger (the flush knob, D30) with a **Ø2 mm steel pin**. A steel ball detent holds the carriage at each of the 26 positions (−20° to +30° in 2° steps, 3.6 mm apart).
+  - Under the slot is a **latch plate** with a blind hole at every position. The pin drops 3 mm into any of them, so every position feels the same, and a pressed slider can't slide. Between holes the pin lands on solid plate.
+  - Only the hole at **+12°** goes through. There the pin's last 2 mm pushes one arm of a **rock shaft**: a U-shaped PETG bar (10 × 10 mm section, printed flat) that pivots in two saddles and passes round the head side of the compass. Its other arm presses the spine-drawer catch down.
+  - A steel compression spring under the spine drawer gives the pop.
+- **Why the decoy holes:** with a single gap, pressing while sliding finds it in two seconds without the star chart. Now a brute-force attempt costs about 25 deliberate presses. That's acceptable in a game.
+- **Status:** **ADAPTED** (push-button gate locks and rock shafts are common; this combination is new).
+- **Failure modes:** twist in the rock shaft eating the stroke → the 10 × 10 section gives about 0.5 mm of lost motion at 2 N, against a 2 mm stroke. The spring overpowering the catch over time → PETG pawl on a steel striker pin, 2 mm engagement (see rule 5 below). A weak pop → spring choice during prototyping.
+- **During play the book lies flat**, so the drawer is pushed out sideways by the spring's stroke (20–30 mm) and the player draws it the rest of the way. It only "rises" when the book is standing.
 - **Why end here:** "the spine opens" is the best reveal in the product, hidden in the part of the book that sits on a shelf. It's your hero shot for marketing.
 
 ### Gameplay sanity check
@@ -215,9 +233,12 @@ Of six puzzles, only one is "decode something on paper", and it needs a physical
 ### Design rules that make it resettable and robust
 
 1. **Every compartment can be closed while its lock is locked.** Doors and drawers latch on ramped spring catches. Locks block the *release lever*, never the catch. Reset = close everything + scramble.
-2. **Locks never take player force.** A latch bar sits between the player's hand and the lock's internals, and the bar's stop is in the chassis, not in a puzzle part.
-3. **Every lock has a hidden service override** (e.g., a pin hole under the back-cover label). It saves customer support and returns.
-4. **Re-codable where cheap:** compass (spline hubs) in v1, reels in v1.1.
+2. **Locks never take player force.** Whatever the player pulls, pushes or turns stops against the chassis, not against a puzzle part: the DRAW bar on its plugs in the leaf frame, the compass slide on a chassis stop, the slider on a steel bolt in a chassis bore, the plunger pin on the latch plate.
+3. **Every lock has a hidden service override** (a pin hole under the back-cover label, reaching the release lever). The map leaf is on the front of the stack, so its override is different (D41): the keeper its latch bolt catches on is a slide on the face plate, and a service pin pushes that slide aside. It saves customer support and returns.
+4. **Re-codable where cheap:** compass (splined wheels and cam) and reels (two-part, D36), both in v1.
+5. **One catch design everywhere (D37).** Each of the three spring-loaded compartments is held by a PETG pawl hooked over a Ø3 mm steel striker pin pressed into the moving part. Engagement is 2 mm; the release lever moves ≥4 mm. The pawl hangs from the face plate with its lock, and the striker sits in a slotted block set with one screw, so the large tray's shrinkage and warp never enter the fit. No PLA face ever carries a spring's preload.
+6. **Clicks come from steel (D37).** Every detent is a steel ball on a steel spring: the dial, each reel, the slider, the key rotor. Plastic flexures under constant preload relax, most of all after a hot delivery truck.
+7. **Nothing stands above the face (D30).** The closed leaf lies directly on the face plate, so the dial, star cap, reels and slider knob are all flush or recessed. Nothing can snag, and nothing is pressed on in shipping.
 
 ---
 
@@ -244,14 +265,30 @@ Thickness stack, closed:
 | Layer | Thickness |
 |---|---|
 | Front cover (green, gold relief) | 3.5 mm |
-| Inner leaf (sliding map: 4 mm tiles + frame + comb bar) | 9 mm |
+| Inner leaf (sliding map and its magnetic lock; cross-section below) | 10 mm |
 | Face plate (mechanism face) | 2.5 mm |
-| Mechanism cavity | ~37 mm |
+| Mechanism cavity | ~36 mm |
 | Tray floor | 1.5 mm |
 | Back-cover skin (green, clip-on service panel) | 2.5 mm |
 | **Total** | **~56 mm** |
 
-The 37 mm cavity allows two levels: the mechanisms just under the face (compass wheel pack ~20 mm), and the release linkages on a lower level near the floor, so they can cross under the compass without colliding.
+The 36 mm cavity has two levels. The upper level holds the reels and the compass pack (dial, drive cam and two wheels, about 16 mm deep), with the compass lever and its slide beside the pack. The lower level (~20 mm) holds the P5 lock under the compass post and the P6 rock shaft. Nothing crosses under the compass; the routing is listed after the zone table.
+
+**Nothing stands above the face plate (D30).** The leaf lies directly on it, so every control sits in a well: the dial flush, with four fingertip dimples (Ø12 × 2.5 mm) set between the arms of the rose; the star cap flush, over a dished dial centre; the reel tops 0.5 mm below the surface in a scooped window; the slider knob flush, with a concave thumb pad.
+
+Leaf cross-section at the bottom row (D31):
+
+| Layer | Thickness |
+|---|---|
+| Tile (its magnet in the top 2 mm, under a glued cap and the map paper) | 4.0 mm |
+| Sliding clearance | 0.2 mm |
+| Floor | 0.8 mm |
+| Space for a lifted plug (2.4 mm plug, 1.7 mm travel) | 2.6 mm |
+| DRAW bar | 1.4 mm |
+| Back plate | 0.8 mm |
+| **Total** | **9.8 mm** (10 mm with the paper on both faces) |
+
+**Hinges (D39).** The spine is rigid, so the front cover can't lie flat like a real book's. It turns on a full-length Ø3 mm steel rod through alternating knuckles at the spine's top outer corner, opens to about 200°, and rests with its fore edge on the table (a slope of about 19°: 52.5 mm of drop over 160 mm). The open cover then puts no load on the hinge. The leaf turns on two short Ø3 mm pins at the top of its spine-side edge, 12 mm in from the spine wall, and that edge is rounded to a 10 mm quarter-circle so it clears as it swings. Opened, the leaf lies on the open cover with Harrow's note facing up. Both hinges go into the shelf-test dummy (§6 step 2), because the knuckle line has to pass as a real book's joint groove.
 
 ### Body face plan (book lying open, spine on the left)
 
@@ -287,35 +324,52 @@ Width budget across the middle zone (interior 149 mm):
 |---|---|
 | Spine drawer strip (incl. its wall) | ~22 mm |
 | Fore-edge door compartment (incl. its wall) | ~26 mm |
-| **Left for compass + slider** | **~99 mm** (needs ~85–90) |
+| **Left for compass + slider** | **~99 mm** (needs ~92: Ø64 dial in its well, 18 mm slider slot, margins) |
 
 The spine drawer ends ~155 mm from the head, so the tail drawer can span the full interior width below it.
 
 | Zone | Approx. footprint | Notes |
 |---|---|---|
-| Reels | 85 × 32 mm window, 5 reels Ø24 × 15 mm wide, axis along width | Lock bar runs to the fore-edge door lever. Ø26 is possible if legibility needs it |
-| Compass | Ø64–70 dial, wheel pack ~20 mm deep | Keyhole under the centre cap; fence pulls the drawer catch via a linkage on the lower level |
-| Meridian slider | 14 × 90 mm slot | Carriage pin → spine-drawer catch, via a bar on the lower level under the compass |
-| Tail drawer | ~140 × 68 × 30 mm (interior ~134 × 62 × 26) | Holds letter (folded), rolled chart, cipher disc Ø60 |
+| Reels | 85 × 32 mm window, 5 reels Ø24 × 15 mm wide, axis along width, tops 0.5 mm below the face | Spring-driven lock bar runs along the axis to the fore-edge door lever. Ø26 is possible if legibility needs it |
+| Compass | Ø64 flush dial on a fixed Ø16 hollow post; cam and two wheels, ~16 mm deep | Keyhole in the post's top, under the star cap. The lever and slide sit beside the pack on its tail side and run straight to the tail-drawer catch. P5 lock under the post |
+| Meridian slider | 18 × 90 mm slot, flush knob | Ø2 mm pin into the latch plate (26 holes, 3.6 mm apart). At +12° it presses the rock shaft, which passes round the head side of the compass to the spine-drawer catch |
+| Tail drawer | ~140 × 68 × 30 mm (interior ~134 × 62 × 26) | Holds letter (folded), rolled chart, cipher disc Ø56 |
 | Fore-edge door | ~24 × 110 × 32 mm cavity | Hinged on a steel pin at the tail end; key plus note |
-| Spine drawer | ~20 (width) × 34 (depth) × 150 (length) mm, slides out the head of the spine | Medallion **Ø32**, standing on edge, plus rolled final letter |
+| Spine drawer | ~20 (width) × 34 (depth) × 150 (length) mm, slides out the head of the spine | Medallion **Ø30**, standing on edge (the drawer is ~32.8 mm inside, so Ø32 would catch), plus rolled final letter |
 
-**Next step before modeling mechanisms:** three linkages cross under the face (fence → drawer, reel bar → door, slider → spine catch). Draw the outlines and release paths as a 2D plan in CAD first. It should confirm 240 × 160, or show that a slightly smaller size (e.g., 230 × 155) is enough.
+**Linkage routing (D34, D37).** Four linkages hang from the face plate, and none crosses another:
+
+- **Compass lever and slide:** at wheel level on the tail side of the compass, straight to the tail-drawer catch.
+- **Reel bar:** along the reel axis to the fore-edge door lever.
+- **P5 bolt link:** on the lower level, from the rotor under the compass post to the slider's 0° position.
+- **P6 rock shaft:** on the lower level, round the head side of the compass, from under the slider's +12° position to the spine-drawer catch.
+
+**Next step before modeling mechanisms:** draw these outlines as a 2D plan in CAD first. It should confirm 240 × 160 and the ~12 mm gap between the reels and the compass that the rock shaft needs.
 
 ### Part breakdown and print orientation
 
 | Part | Material and color | Orientation | Notes |
 |---|---|---|---|
 | Body tray (page edges and floor) | Matte PLA, parchment/cream | Floor down, open top, **no supports** | Walls printed vertically: **0.12–0.16 mm layer lines become the page edges.** That gives realistic pages at no finishing cost |
-| Face plate | Matte PLA, parchment tan | **Face up**; swap layer at the relief height | Lettering, rims, ticks and scales in **dark brown** (Engraving Brown) via a filament swap, not gold: gold on tan is unreadable (D26). Minor meridian ticks every 2° |
+| Face plate | Matte PLA, parchment tan | **Face up**; swap layer at the relief height | Wells for the dial, reel window and slider; M3 insert grid on the underside for every mechanism (D37). Lettering, rims, ticks and scales in **dark brown** (Engraving Brown) via a filament swap, not gold: gold on tan is unreadable (D26). Minor meridian ticks every 2° |
 | Front cover | Matte PLA, deep green + gold | **Face up**; raised relief 0.6–0.8 mm; **manual filament swap** at the relief start height | Gold titling and filigree with no AMS. One cover per plate (two don't fit), so one swap per cover. Ironing on the top surface |
 | Back cover + spine | Matte PLA, green + gold | Back cover flat, spine standing (L-profile); **spine onlay** printed separately, face up | The spine face prints vertically, so it can't take a gold swap: a 3 mm onlay printed face up with gold bands and title clips into a recess (D20). Spine drawer cavity inside |
 | Back-cover skin | Matte PLA, green | Flat | Clips on; gives service access |
-| Inner leaf, tiles | PLA, parchment; tiles in Page Ivory | Leaf and tiles face up | Map art printed on adhesive paper and applied to the tiles (D21). Frame lettering is the leaf's dark-brown swap layer. Back of the leaf carries a paper sheet with Harrow's ink sketch of the dial (the three turns, with blanks for the bearings) and her dial note (D29) |
-| Mechanism parts | PETG (springs, flexures, latches, key) / PLA+ (wheels, reels) | Per part | Batch by material: a single plate of mechanism parts for 3–4 units |
+| Inner leaf, tiles | PLA, parchment; tiles in Page Ivory | Leaf and tiles face up | The leaf is three layers screwed together: back plate, frame (plug bores, DRAW-bar channel) and floor. Three tiles carry a capped magnet. Map art printed on adhesive paper and set into a 0.3 mm recess in each tile (D21). Frame lettering is the leaf's dark-brown swap layer. Back of the leaf carries a paper sheet with Harrow's ink sketch of the dial (the three turns, with blanks for the bearings) and her dial note (D29) |
+| Mechanism parts | PETG (pawls, DRAW bar, plug cups, rock shaft, latch plate, key) / PLA+ (post, wheels, drive cam, reel hubs) / silk bronze for the dial ring and reel letter rings only (cosmetic, carries no load) | Per part | Batch by material: a single plate of mechanism parts for 3–4 units |
 | Drawer, door, spine drawer | PLA parchment / green | Flat | Fronts textured like page edges |
 
-**Hardware per unit (preliminary):** ~6× 6×3 mm neodymium magnets (cover closure, leaf), 4× 3 mm steel dowel pins (hinges, drive pins), 1× 6 mm axle, 2–3 compression springs, ~10× M3 screws + heat-set inserts, self-adhesive wax seal.
+**Hardware per unit (preliminary):**
+
+- **Magnets:** 4× 6×3 mm (cover closure) and 6× 4×2 mm (map lock: three tiles, three plugs).
+- **Steel pins:** ~12× Ø3 mm (2 drive pins, 3 striker pins, the slider bolt, leaf and door hinge pins), one Ø3 mm rod for the cover hinge, 1× Ø2 mm (slider plunger).
+- **Axle:** 1× Ø6 mm, for the reels only. The compass turns on its printed post.
+- **Detents:** 8× steel balls with springs (dial, five reels, slider, key rotor).
+- **Other springs:** ~11 (three compartment pops, three pawls, compass lever, reel bar, DRAW return, slider bolt, plunger).
+- **Fasteners:** ~14× M3 screws + heat-set inserts.
+- Self-adhesive wax seal.
+
+**Magnets are never printed in (D38).** A print pause would turn an overnight plate into an attended one. Each magnet sits in a pocket closed by a printed cap glued at assembly and pull-tested, under paper where it would show. The plug magnets are sealed inside the screwed-shut leaf.
 
 ---
 
@@ -324,11 +378,11 @@ The spine drawer ends ~155 mm from the head, so the tail drawer can span the ful
 Ordered by *(risk to the whole concept) × (how much of the design depends on it)*:
 
 1. **Tolerance coupons.** Sliding, rotating and press-fit gauges at 0.10–0.50 mm clearances in each filament you'll use. Everything else inherits these numbers. *(1–2 days)*
-2. **The shelf test: a dummy closed book.** Tray with page edges, cover with gold relief by color swap, spine. No mechanisms. Put it on a real bookshelf and show it to people who don't know about it. **If this doesn't look premium, the business premise needs rethinking, so learn it in week 2, not month 4.** *(~1 week)*
+2. **The shelf test: a dummy closed book.** Tray with page edges, cover with gold relief by color swap, spine, and both hinges (D39). No mechanisms. Put it on a real bookshelf and show it to people who don't know about it. **If this doesn't look premium, the business premise needs rethinking, so learn it in week 2, not month 4.** *(~1 week)*
 3. **Letter reels (P4).** The highest-risk small mechanism: legibility, detents, lock-bar reliability. *(1–2 weeks)*
-4. **Compass wheel pack (P2).** Feel and resistance to manipulation decide whether it's satisfying or annoying. *(1–2 weeks)*
-5. **Sliding map with comb verification (P1).** The theoretical part. Prototype it as a standalone test rig and keep the magnetic-tile fallback ready. *(1–2 weeks)*
-6. **Release linkages + edge compartments + spine drawer spring.** *(2 weeks)*
+4. **Compass (P2).** Build it as specified: hollow post with a dummy keyway, flush dial with dimples, drive cam and two wheels. Feel and resistance to manipulation decide whether it's satisfying or annoying. *(1–2 weeks)*
+5. **Sliding map with the magnetic lock (P1).** Measure the pull on the tiles first, because it sets the gap. Then run the rig tests listed under P1. *(1–2 weeks)*
+6. **Release linkages + edge compartments:** the standard catch (rule 5), the rock shaft and the meridian's latch plate, the spine drawer spring. *(2 weeks)*
 7. **Key and warded lock (P5).** Low risk, so last. *(days)*
 
 Build each mechanism as a **standalone test block**, not inside the book. Iterating on a 40 g test print takes 1 hour; iterating inside the full tray takes 8.
@@ -346,7 +400,7 @@ Build each mechanism as a **standalone test block**, not inside the book. Iterat
 | Front cover | 77–90 |
 | Back cover + spine | 98–118 |
 | Back-cover skin | 40–48 |
-| Inner leaf + tiles + comb | 70–83 |
+| Inner leaf + tiles + DRAW bar | 72–86 |
 | Drawers / door | 55–68 |
 | Mechanisms, key, disc, medallion | 60–80 |
 | **Total** | **~650–810 g** + ~10% failures/purge |
@@ -361,9 +415,9 @@ This is **over the 600 g target**. The v1 size (210 × 145 × 50) was ~515–645
 - **Optimization levers:** 0.6 mm nozzle for hidden structure (tray interior ribs, face-plate back); variable layer height (fine only on the outer walls); batching mechanism parts and small gold-relief parts across several units per plate; and fewer color swaps by grouping all green parts.
 - **Capacity:** one P2S running ~20 h/day ≈ **just under 1 unit/day → 20–25 units/month** after failures and downtime. Fine for validation, not for a holiday spike. The filament swaps mean cover plates need someone present at the swap layer, so schedule them for daytime and run unattended plates (tray, mechanisms) overnight.
 
-### Assembly target: 25–35 min
+### Assembly target: 30–40 min
 
-~10 screws into heat-set inserts (insert setting can be batched in advance), ~6 magnets press-fit or glued, ~4 pins, springs, the drawer, the paper goods, then a **functional test of every lock (~5 min)** before closing it up. Don't skip that test on any unit.
+The mechanism is built upside down on the face plate (D37): ~14 screws into heat-set inserts (insert setting can be batched in advance), 10 magnets capped in with a polarity jig, ~14 pins, 8 ball detents, ~11 springs. Then a **functional test of every lock (~5 min)** on the bench, before the plate goes into the tray. Don't skip that test on any unit. Then the drawers, the leaf (tiles loaded solved, then scrambled by sliding) and the paper goods.
 
 ### Finishing: zero painting
 
@@ -378,14 +432,14 @@ Color comes from filament plus layer color swaps. The only manual finish is opti
 | Item | Est. cost |
 |---|---|
 | Filament ~650–810 g + 10% waste (mixed matte PLA/PETG/silk ≈ $18/kg avg) | $13–16 |
-| Hardware (magnets, pins, springs, screws, inserts) | $2–3 |
+| Hardware (magnets, pins, balls, springs, screws, inserts) | $3–4 |
 | Paper goods (journal booklet, letter, star chart, envelope, wax seal, hint booklet) | $2–4 |
 | Medallion (printed silk bronze; metal coin later at MOQ ~100: $2–4) | $0.50 |
 | Packaging (rigid mailer, insert, tissue, sticker) | $4–6 |
 | Electricity + printer wear (nozzles, plate, maintenance) | $1–1.50 |
-| **Materials subtotal** | **~$23–31** |
+| **Materials subtotal** | **~$24–32** |
 | Labor (assembly + QC + packing, ~45–60 min @ $20/h) | $15–20 |
-| **True unit cost** | **~$38–51** |
+| **True unit cost** | **~$39–52** |
 
 ### What a sale actually nets (Etsy, US, free shipping)
 
@@ -393,11 +447,11 @@ Color comes from filament plus layer color swaps. The only manual finish is opti
 |---|---|---|
 | Etsy fees (transaction 6.5% + payment ~3% + $0.25 + listing $0.20) | –$6.20 | –$8.60 |
 | Shipping (~1.2 kg boxed, US ground) | –$11 to –$14 | –$11 to –$14 |
-| Materials (midpoint) | –$27 | –$27 |
-| **Left to pay you and the business** | **~$13–16** | **~$35–38** |
+| Materials (midpoint) | –$28 | –$28 |
+| **Left to pay you and the business** | **~$12–15** | **~$34–37** |
 | Offsite Ads, when triggered (12–15%) | –$7 to –$9 | –$10 to –$13 |
 
-At $59.99 an Offsite-Ads sale earns ~$4–9 for about an hour of hands-on work plus a day of printer time. **Recommendation: launch at $84.99**, a planned "Founder's Edition" price for the first numbered 50 that sits just under Cluebox. Test $74.99 only if conversion is poor. Personalized/proposal edition: $109–$129.
+At $59.99 an Offsite-Ads sale earns ~$3–8 for about an hour of hands-on work plus a day of printer time. **Recommendation: launch at $84.99**, a planned "Founder's Edition" price for the first numbered 50 that sits just under Cluebox. Test $74.99 only if conversion is poor. Personalized/proposal edition: $109–$129.
 
 Clue packs at $12–15 (~$2 cost, ships flat as a letter) and replacement parts are your high-margin lines.
 
@@ -407,11 +461,14 @@ Clue packs at $12–15 (~$2 cost, ships flat as a letter) and replacement parts 
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| **Heat deformation of PLA in shipping** (delivery trucks routinely exceed 55–60 °C in summer) | Med | High (warped covers, jammed mechanisms) | Hot-car test (a parked car in summer, or an oven at 55 °C) in beta. Make latches and flexures in PETG. Consider PETG for the tray if PLA fails |
+| **Heat deformation of PLA in shipping** (delivery trucks routinely exceed 55–60 °C in summer) | Med | High (warped covers, jammed mechanisms) | Hot-car test (a parked car in summer, or an oven at 55 °C) in beta. Pawls in PETG on steel pins, and no plastic springs or detents (rules 5 and 6). Consider PETG for the tray if PLA fails |
 | Tolerance drift (filament brand or batch, printer wear) | High | Med | Coupons per filament batch; buy filament in bulk from one supplier; critical sliding fits get a tuning feature (sandable land or adjustable shim) |
 | Large flat covers warping or curling | Med | Med | Ribs on the cover's inner face; brim; textured PEI; 3+ walls; let the bed cool before removal |
 | **Players forcing locks** | High | High (returns, bad reviews) | Rule: locks never take player force (§4); steel pins at stress points; hint system so stuck players don't resort to force; hidden service override |
-| PLA creep in spring-loaded catches over months | Med | Med | Metal springs, PETG catches, no constant-load PLA flexures |
+| PLA creep in spring-loaded catches over months | Med | Med | Steel springs; PETG pawls on steel striker pins (rule 5); steel ball detents (rule 6). Run the hot-car test with every spring preloaded |
+| Catch fit lost to tray shrinkage or warp | Med | High | Lock and pawl share the face plate; the striker adjusts on a slot; 2 mm engagement against ≥4 mm release travel (rule 5) |
+| Map lock pull too strong (tiles stick) or too weak (a plug doesn't lift) | Med | Med | The rig measures it; the gap is the tuning knob; 3× margin; N52 magnets from one supplier |
+| A magnet working loose | Low | High (safety) | Capped pockets, a pull test in QC, 14+ labelling (D6, D38) |
 | Lost or broken key | Med | Low | Thick PETG key, spare included, free replacement (STL-printed, ships as a letter) |
 | Players feeling the combination by touch | Med | Low–Med | Fence lifted off the wheels except at open; tight gates. Acceptable residual: it's a game, not a safe |
 | Mechanism dependencies → one failure stalls the whole game | Med | High | Service override on every lock; full lock test of every unit before shipping |
@@ -431,12 +488,12 @@ Assuming ~10–15 h/week of your time. Calendar estimates; adjust once phase 1 s
 - [ ] CAD fundamentals: sketches, constraints, parameters (put the 240/160/56 exterior, 3 mm cover overhang, wall thickness and clearances in a **parameter table** from day one, so a size change later is a single edit), assemblies, joints.
 - [ ] Print the tolerance coupons in each material and record the results in `docs/tolerances.md`.
 - [ ] Trademark search for the name. Decide the name before you make any branding.
-- [ ] **2D layout plan** of the body face: mechanism outlines and the three linkage paths, to confirm the 240 × 160 × 56 mm size (§5).
+- [ ] **2D layout plan** of the body face: mechanism outlines and the four linkage paths, to confirm the 240 × 160 × 56 mm size (§5).
 - **Exit:** clearance numbers known; name cleared or replaced; exterior size confirmed.
 
 ### Phase 1: Shelf test + mechanism rigs (weeks 3–10)
 - [ ] Dummy closed book (prototype #2 in §6). Shelf test with ≥5 people.
-- [ ] Standalone rigs: reels → compass → sliding-map comb → key lock.
+- [ ] Standalone rigs: reels → compass → sliding-map magnetic lock → key lock.
 - [ ] **Start filming now.** Mechanism test footage is your first marketing content (build-in-public on TikTok, Shorts, Instagram, r/3Dprinting, r/puzzles, r/EscapeRoom). Open a waitlist page. You know React, so a single page is an evening's work.
 - **Exit:** every mechanism works for 200+ cycles on the rig; the shelf test passes.
 

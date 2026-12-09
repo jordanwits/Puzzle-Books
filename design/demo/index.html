@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Missing Professor — Playable Demo</title>
-<meta name="claude:search" content="A playable browser simulation of The Missing Professor, a mechanical escape-room puzzle book. You open the cover, solve a sliding map, dial a three-wheel compass combination lock, decode a cipher with a rotating disc, set letter reels, find a hidden keyhole and set a meridian slider to open the spine. Top-down view of a green and gold Victorian book on a desk, with a side panel for inventory, hints and a live mechanism view.">
+<meta name="claude:search" content="A playable browser simulation of The Missing Professor, a mechanical escape-room puzzle book. You open the cover, solve a sliding map, dial a compass combination lock, decode a cipher with a rotating disc, set letter reels, find a hidden keyhole and set a meridian slider to open the spine. Top-down view of a green and gold Victorian book on a desk, with a side panel for inventory, hints and a live mechanism view.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=IM+Fell+English:ital@0;1&family=Petit+Formal+Script&display=swap" rel="stylesheet">
 <style>
@@ -59,8 +59,18 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #2b6cb0;outline-
 #inv button:hover{background:#dfd3b4}
 #inv:empty::after{content:"Nothing yet.";font-style:italic;color:#6B5E4C}
 #hintText{font-size:16px;color:#3F362B}
-#xray{background:#1F3B2D;border-radius:8px;padding:8px;color:#D9D2BF;font-size:14px}
-#xray svg{display:block;margin:0 auto;width:190px;height:190px}
+#mech{background:#1F3B2D;border-radius:8px;padding:8px;color:#D9D2BF;font-size:14px}
+.mv svg{display:block;margin:0 auto;width:100%;max-width:480px;height:auto}
+.panel.wide{width:min(520px,46vw)}
+.xcount{text-align:center;margin-top:4px}
+.nt{transition:none!important}
+.ghostKey{position:fixed;z-index:80;pointer-events:none;transform:translate(-50%,-30%)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button{flex:1 1 auto;min-height:34px;padding:6px 6px;font-size:10.5px;letter-spacing:.5px;background:#2c4a3b;color:#D9D2BF}
+.tabs button:hover{background:#365846}.tabs button[aria-selected=true]{background:#C9A44C;color:#1F3B2D}
+.xnote{font-size:12.5px;line-height:1.3;color:#B9C4B4;text-align:center;margin-top:4px}
+#mech .tl{transition:transform .16s}#mech .pl{transition:transform .25s,fill .25s}#mech .br{transition:transform .45s,opacity .3s}#mech .hl{transition:fill .3s}
+#xray svg{max-width:300px}
 .small{font-size:14px;color:#6B5E4C}
 
 .modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
@@ -135,13 +145,14 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #2b6cb0;outline-
    <g id="dial" transform="rotate(0 60 112)">
     <circle cx="60" cy="112" r="30" fill="url(#bzr)"/>
     <g transform="translate(60,112)" fill="#E9D7A4" opacity=".9"><path d="M0 26 L4 4 L0 0 L-4 4 Z"/><path d="M-26 0 L-4 -4 L0 0 L-4 4 Z"/><path d="M26 0 L4 -4 L0 0 L4 4 Z"/><path d="M16 -16 L3 -1 L1 -3 Z"/><path d="M-16 -16 L-1 -3 L-3 -1 Z"/><path d="M16 16 L1 3 L3 1 Z"/><path d="M-16 16 L-3 1 L-1 3 Z"/></g>
+    <g transform="translate(60,112)"><circle cx="7.85" cy="-18.94" r="5.2" fill="#3d2a14" opacity=".5"/><circle cx="18.94" cy="7.85" r="5.2" fill="#3d2a14" opacity=".5"/><circle cx="-7.85" cy="18.94" r="5.2" fill="#3d2a14" opacity=".5"/><circle cx="-18.94" cy="-7.85" r="5.2" fill="#3d2a14" opacity=".5"/><g fill="none" stroke="#D9B983" stroke-width=".35" opacity=".7"><circle cx="7.85" cy="-18.94" r="5.2"/><circle cx="18.94" cy="7.85" r="5.2"/><circle cx="-7.85" cy="18.94" r="5.2"/><circle cx="-18.94" cy="-7.85" r="5.2"/></g></g>
     <path d="M60 81 L65 108 L60 112 L55 108 Z" fill="#C9A44C" stroke="#2E2318" stroke-width=".4"/>
     <path d="M60 79.5 L63 85 L57 85 Z" fill="#8C2B24"/>
    </g>
    <circle id="dialHit" cx="60" cy="112" r="31" fill="transparent" style="cursor:grab;touch-action:none" tabindex="0" role="slider" aria-label="Compass dial. Arrow keys turn it one point." aria-valuetext="N"/>
-   <g id="keyhole" style="cursor:pointer" role="button" tabindex="0" aria-label="Keyhole"><circle cx="60" cy="112" r="6" fill="#2a1f13"/><circle cx="60" cy="110.6" r="1.6" fill="#000"/><path d="M59 111 L61 111 L61.8 115 L58.2 115 Z" fill="#000"/>
-    <g id="keyBow" style="display:none;transition:transform .5s;transform-origin:60px 112px" fill="url(#bz)"><path d="M60 102 L62 110 L70 112 L62 114 L60 122 L58 114 L50 112 L58 110 Z"/><circle cx="60" cy="112" r="4.2"/><circle cx="60" cy="112" r="1.8" fill="#2a1f13"/></g></g>
-   <g id="cap" style="cursor:pointer;transition:transform .6s;transform-origin:66.5px 112px" role="button" tabindex="0" aria-label="Gold star cap at the centre of the compass"><circle cx="60" cy="112" r="6.5" fill="url(#gcap)" stroke="#2E2318" stroke-width=".3"/><path d="M60 107.2 L61.2 110.8 L64.8 112 L61.2 113.2 L60 116.8 L58.8 113.2 L55.2 112 L58.8 110.8 Z" fill="#7B5A33"/></g>
+   <g id="keyhole" style="cursor:pointer;touch-action:none" role="button" tabindex="0" aria-label="Keyhole. Drag the brass key here from your list, then drag its bow round a quarter turn; or press Enter."><circle cx="60" cy="112" r="6" fill="#2a1f13"/><circle cx="60" cy="110.6" r="1.6" fill="#000"/><path d="M59 111 L61 111 L61.8 115 L58.2 115 Z" fill="#000"/>
+    <g id="keyBow" style="display:none;transition:transform .5s;transform-origin:60px 112px" fill="url(#bz)"><path d="M60 102 L62 110 L70 112 L62 114 L60 122 L58 114 L50 112 L58 110 Z"/><circle cx="60" cy="112" r="4.2"/><circle cx="60" cy="112" r="1.8" fill="#2a1f13"/><circle cx="60" cy="105" r="1.1" fill="#2a1f13"/></g></g>
+   <g id="cap" style="cursor:grab;touch-action:none;transition:transform .6s;transform-origin:66.5px 112px" role="button" tabindex="0" aria-label="Gold star cap at the centre of the compass. Drag it aside around the pin at its edge, or press Enter."><circle cx="60" cy="112" r="6.5" fill="url(#gcap)" stroke="#2E2318" stroke-width=".3"/><path d="M60 107.2 L61.2 110.8 L64.8 112 L61.2 113.2 L60 116.8 L58.8 113.2 L55.2 112 L58.8 110.8 Z" fill="#7B5A33"/></g>
    <g id="dialBtns" font-family="Cinzel,serif" font-weight="700" font-size="4" fill="#2E2318" text-anchor="middle">
     <g id="btnL" style="cursor:pointer" role="button" tabindex="0" aria-label="Turn dial one point left"><rect x="20" y="153" width="26" height="12" rx="3" fill="#b89d73" stroke="#2E2318" stroke-width=".4"/><text x="33" y="160.6">↺ LEFT</text></g>
     <g id="btnR" style="cursor:pointer" role="button" tabindex="0" aria-label="Turn dial one point right"><rect x="74" y="153" width="26" height="12" rx="3" fill="#b89d73" stroke="#2E2318" stroke-width=".4"/><text x="87" y="160.6">RIGHT ↻</text></g></g>
@@ -163,13 +174,15 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #2b6cb0;outline-
    <text x="77" y="30" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="5.5" letter-spacing=".5" fill="#2E2318">WRENFIELD GROUNDS</text>
    <rect x="11.5" y="40" width="131" height="131" fill="#6f5d42"/>
    <g id="tiles"></g>
-   <g id="draw" style="cursor:pointer;transition:transform .5s" role="button" tabindex="0" aria-label="Brass tab marked DRAW"><rect x="62" y="180" width="30" height="10" rx="2" fill="url(#bz)" stroke="#2a1f13" stroke-width=".4"/><text x="77" y="186.8" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="4" fill="#F1E6C8">DRAW</text></g>
+   <rect x="61" y="179" width="32" height="21" rx="2.6" fill="#3d2e1d" stroke="#2E2318" stroke-width=".6"/>
+   <path d="M74.5 194.2 L79.5 194.2 L77 197.4 Z" fill="#8a7350"/>
+   <g id="draw" style="cursor:grab;touch-action:none;transition:transform .5s" role="button" tabindex="0" aria-label="Brass tab marked DRAW, in a slot. Drag it toward the bottom edge of the page, or press Enter, to pull it."><rect x="62" y="180" width="30" height="10" rx="2" fill="url(#bz)" stroke="#2a1f13" stroke-width=".4"/><text x="77" y="186.8" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="4" fill="#F1E6C8">DRAW</text></g>
    <text x="77" y="212" text-anchor="middle" font-family="Cinzel,serif" font-size="4.6" letter-spacing=".8" fill="#2E2318">E · HARROW · MDCCCXCIX</text>
   </svg></div>
   <div class="face back"><svg viewBox="0 0 154 234">
    <rect width="154" height="234" fill="#C7AE86"/>
+   <g transform="translate(-6,-5)">
    <rect x="16" y="16" width="122" height="136" fill="#EFE6D0" stroke="#221C16" stroke-width=".5"/>
-   <text x="77" y="27" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.6" fill="#2b2118">To work the dial —</text>
    <g fill="none" stroke="#2b2118" stroke-linecap="round">
    <circle cx="77" cy="60" r="24" stroke-width="0.7"></circle>
    <circle cx="77" cy="60" r="20.5" stroke-width="0.35"></circle>
@@ -192,29 +205,47 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #2b6cb0;outline-
    <circle cx="77" cy="60" r="3.2" stroke-width="0.5"></circle>
    </g>
    <path d="M77 45 L74.6 57.6 L79.4 57.6 Z M92 60 L79.4 57.6 L79.4 62.4 Z M77 75 L79.4 62.4 L74.6 62.4 Z M62 60 L74.6 62.4 L74.6 57.6 Z" fill="none" stroke="#2b2118" stroke-width="0.45"></path>
-   <text x="77" y="33" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="4.5" fill="#2b2118">N</text>
    <path d="M37.92 114.46 A9 9 0 1 1 46.79 112.89" fill="none" stroke="#2b2118" stroke-width="0.7" stroke-linecap="round"></path>
    <path d="M45.59 113.9 L46.62 111.08 L48.55 113.37 Z" fill="#2b2118"></path>
    <circle cx="41" cy="106" r="1.1" fill="#2b2118"></circle>
-   <text x="41" y="123.0" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.4" fill="#2b2118">right,</text>
-   <text x="41" y="129.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.4" fill="#2b2118">three turns</text>
    <line x1="30" y1="138" x2="52" y2="138" stroke="#2b2118" stroke-width="0.4" stroke-dasharray="1 1"></line>
    <path d="M80.08 114.46 A9 9 0 1 0 71.21 112.89" fill="none" stroke="#2b2118" stroke-width="0.7" stroke-linecap="round"></path>
    <path d="M72.41 113.9 L69.45 113.37 L71.38 111.08 Z" fill="#2b2118"></path>
    <circle cx="77" cy="106" r="1.1" fill="#2b2118"></circle>
-   <text x="77" y="123.0" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.4" fill="#2b2118">left,</text>
-   <text x="77" y="129.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.4" fill="#2b2118">once past</text>
    <line x1="66" y1="138" x2="88" y2="138" stroke="#2b2118" stroke-width="0.4" stroke-dasharray="1 1"></line>
    <path d="M109.92 114.46 A9 9 0 1 1 118.79 112.89" fill="none" stroke="#2b2118" stroke-width="0.7" stroke-linecap="round"></path>
    <path d="M117.59 113.9 L118.62 111.08 L120.55 113.37 Z" fill="#2b2118"></path>
    <circle cx="113" cy="106" r="1.1" fill="#2b2118"></circle>
-   <text x="113" y="123.0" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.4" fill="#2b2118">right,</text>
-   <text x="113" y="129.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.4" fill="#2b2118">to the last</text>
    <line x1="102" y1="138" x2="124" y2="138" stroke="#2b2118" stroke-width="0.4" stroke-dasharray="1 1"></line>
-   <text x="41" y="93.5" text-anchor="middle" font-family="'IM Fell English', serif" font-style="italic" font-size="4.6" fill="#2b2118">i.</text>
-   <text x="77" y="93.5" text-anchor="middle" font-family="'IM Fell English', serif" font-style="italic" font-size="4.6" fill="#2b2118">ii.</text>
-   <text x="113" y="93.5" text-anchor="middle" font-family="'IM Fell English', serif" font-style="italic" font-size="4.6" fill="#2b2118">iii.</text>
-   <g font-family="'Petit Formal Script',cursive" font-size="6.2" fill="#1d1710"><text x="16" y="166">My dial keeps the bearings of my</text><text x="16" y="179">last walk to the Observatory.</text><text x="16" y="195">Three turns right to the first.</text><text x="16" y="208">Left, once past it, to the second.</text><text x="16" y="221">Right to the last.</text></g>
+   </g>
+   <text x="71" y="22" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.6" fill="#2b2118">To work the dial —</text>
+   <text x="71" y="28" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="4.5" fill="#2b2118">N</text>
+   <text x="35" y="118" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.4" fill="#2b2118">right,</text>
+   <text x="35" y="124.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.4" fill="#2b2118">three turns</text>
+   <text x="71" y="118" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.4" fill="#2b2118">left,</text>
+   <text x="71" y="124.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.4" fill="#2b2118">once past</text>
+   <text x="107" y="118" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.4" fill="#2b2118">right,</text>
+   <text x="107" y="124.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="5.4" fill="#2b2118">to the last</text>
+   <text x="35" y="88.5" text-anchor="middle" font-family="'IM Fell English', serif" font-style="italic" font-size="4.6" fill="#2b2118">i.</text>
+   <text x="71" y="88.5" text-anchor="middle" font-family="'IM Fell English', serif" font-style="italic" font-size="4.6" fill="#2b2118">ii.</text>
+   <text x="107" y="88.5" text-anchor="middle" font-family="'IM Fell English', serif" font-style="italic" font-size="4.6" fill="#2b2118">iii.</text>
+   <text x="12" y="157" text-anchor="start" font-family="'Petit Formal Script', cursive" font-size="6.2" fill="#1d1710">My dial keeps the bearings of my</text>
+   <text x="12" y="167.5" text-anchor="start" font-family="'Petit Formal Script', cursive" font-size="6.2" fill="#1d1710">last walk to the Observatory.</text>
+   <rect x="58" y="172.5" width="29" height="39" fill="none" stroke="#2b2118" stroke-width="0.5"/>
+   <rect x="59" y="173.5" width="27" height="37" fill="none" stroke="#2b2118" stroke-width="0.2"/>
+   <text x="30" y="177.5" font-family="'IM Fell English', serif" font-style="italic" font-size="4.6" fill="#2b2118" text-anchor="middle">i.</text>
+   <text x="30" y="186.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="6.2" fill="#1d1710">Three turns</text>
+   <text x="30" y="196.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="6.2" fill="#1d1710">right to</text>
+   <text x="30" y="206.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="6.2" fill="#1d1710">the first.</text>
+   <text x="113" y="177.5" font-family="'IM Fell English', serif" font-style="italic" font-size="4.6" fill="#2b2118" text-anchor="middle">ii.</text>
+   <text x="113" y="186.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="6.2" fill="#1d1710">Left, once</text>
+   <text x="113" y="196.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="6.2" fill="#1d1710">past it, to</text>
+   <text x="113" y="206.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="6.2" fill="#1d1710">the second.</text>
+   <text x="72.5" y="218" font-family="'IM Fell English', serif" font-style="italic" font-size="4.6" fill="#2b2118" text-anchor="middle">iii.</text>
+   <text x="72.5" y="227.5" text-anchor="middle" font-family="'Petit Formal Script', cursive" font-size="6.2" fill="#1d1710">Right to the last.</text>
+   <rect x="60" y="174.45" width="25" height="35.05" fill="#3a2c1c"/>
+   <rect x="64.2" y="183.5" width="16.6" height="11" rx="0.8" fill="#2b2b2e"/>
+   <rect x="70.2" y="186.5" width="4.6" height="9.5" fill="#7B5A33"/>
   </svg></div>
  </div>
 
@@ -246,8 +277,16 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #2b6cb0;outline-
  <div><div class="eyebrow" style="margin-bottom:6px">YOU ARE HOLDING</div><div id="inv" class="row"></div></div>
  <div class="row"><button id="btnLeaf" disabled>Turn the map leaf</button></div>
  <div><div class="row"><button id="btnHint" class="ghost">Hint</button><span class="small" id="hintCount"></span></div><div id="hintText"></div></div>
- <div><div class="row"><button id="btnXray" class="ghost" aria-pressed="false">Show compass mechanism</button></div>
-  <div id="xray" style="display:none;margin-top:8px"><svg viewBox="-50 -50 100 100" role="img" aria-label="Three combination wheels seen from the front. Each ring has a light gate; the lock opens when all three gates sit under the fence at the top."><g id="xr"></g><path d="M-4 -49 L4 -49 L0 -42 Z" fill="#C9A44C"/></svg><div style="text-align:center">Gates under the fence: <b id="xrN">0</b> of 3</div></div></div>
+ <div><div class="row"><button id="btnMech" class="ghost" aria-pressed="false">Show mechanism</button></div>
+  <div id="mech" style="display:none;margin-top:8px">
+   <div class="tabs" role="tablist" aria-label="Which mechanism to show"><button role="tab" data-m="map">1 Map</button><button role="tab" data-m="compass">2 Compass</button><button role="tab" data-m="reels">4 Reels</button><button role="tab" data-m="key">5 Key</button><button role="tab" data-m="meridian">6 Meridian</button></div>
+   <div class="mv" id="xmap"><svg viewBox="0 0 150 222" role="img" aria-label="The map lock. Top: looking through the map leaf, with a hidden magnet in three of the tiles and a plug under each bottom square standing in a hole in the DRAW bar. Middle: a cut through the bottom row, showing each plug lifted or down. Bottom: a side cut along the DRAW bar, drawn with the bottom edge of the page at the bottom, showing its hook behind a keeper on the face plate; sliding DRAW down moves the hook clear and the leaf can lift."><g id="xm"></g></svg><div class="xcount">Plugs lifted: <b id="xmN">0</b> of 3<span id="xmFree"></span></div><div class="xnote">Red dots are the magnets hidden in three tiles. Each ring is a plug that pins the DRAW bar until that square’s own tile lifts it. DRAW slides down, toward the bottom edge of the page, in every view. In the side cut, the gold hook on the bar holds the leaf against the face plate until DRAW slides it down off its keeper.</div></div>
+   <div class="mv" id="xray"><svg viewBox="-50 -50 100 100" role="img" aria-label="The compass lock seen from the front: the drive cam on the dial as the inner ring, and two wheels as the outer rings. Each has a light notch or gate; when all three sit under the lever at the top, the lever drops in and the dial pulls the drawer catch."><g id="xr"></g><path id="xrLever" class="br" d="M-4 -49 L4 -49 L0 -42 Z" fill="#C9A44C"/></svg><div class="xcount">Lined up under the lever: <b id="xrN">0</b> of 3</div><div class="xnote">Inner ring: the cam fixed to the dial, with its notch. Outer rings: the two wheels and their gates. The gold lever drops when all three line up, and the dial’s last click pulls the drawer catch.</div></div>
+   <div class="mv" id="xreel"><svg viewBox="0 0 150 110" role="img" aria-label="The reel lock. Top: the five reel hubs seen along the axle, each with one notch that turns with its reel, and the locking bar's tab waiting at the top. Bottom: the bar seen from above, with a spring pushing it; when all five notches line up it slides through them and its hook lets go of the door."><g id="xl"></g></svg><div class="xcount">Notches lined up: <b id="xlN">0</b> of 5</div><div class="xnote">Each hub has one notch. The bar is one rigid piece, so it can only slide when all five notches face it. Then its spring drives it through, and its hook lets go of the door’s pin.</div></div>
+   <div class="mv" id="xkey"><svg viewBox="0 0 150 104" role="img" aria-label="A cut through the centre of the compass: the star cap over a hollow post, the key going down the post to a rotor underneath, and a steel bolt running from the rotor into the slider's carriage. Turning the key draws the bolt out."><g id="xk"></g></svg><div class="xcount" id="xkT"></div><div class="xnote">The post never turns, so the key always goes in the same way. A quarter turn of the rotor draws the steel bolt out of the slider.</div></div>
+   <div class="mv" id="xmer"><svg viewBox="0 0 150 100" role="img" aria-label="A cut along the meridian slider: the knob and its pin above a plate with a shallow hole at every click and one hole that goes through. Below, the spine drawer held by a catch, with a spring behind it."><g id="xd"></g></svg><div class="xcount" id="xdT"></div><div class="xnote">Every click has a hole, so the slider presses in anywhere. Only one hole goes through. There the pin tips the rock shaft, which pushes the catch off the spine drawer’s pin.</div></div>
+   <div class="xnote" style="margin-top:8px">Puzzle 3 has no hidden mechanism: the cipher disc in your list is the tool.</div>
+  </div></div>
  <div class="row"><button id="btnSound" class="ghost" aria-pressed="true">Sound: on</button><button id="btnReset" class="ghost">Reset the book</button></div>
  <p class="small" style="margin:0">A simulation of the design, not the finished object. Every lock follows its planned mechanism, so wrong moves fail the way they would in the real book.</p>
 </aside>
@@ -261,7 +300,9 @@ const $=s=>document.querySelector(s), NS="http://www.w3.org/2000/svg";
 const PTS=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
 const RING="AEGILNORST", TARGET="REGIA", OUT="ABCDEFGHIJKLMNOPQRSTUVWXYZ", INNER="QXMRLBZVEKOWJGTAYDNSHCPFIU";
 const LOST=170, GATE={a:270,b:350,c:65}, TOL=11.5, REG_DEC=12;
-let S, timer=null, soundOn=true, actx=null;
+/* map lock: where the magnet sits in each bottom-row tile, in a 30-unit square. The plug under each bottom square sits at the same spot. */
+const MAG={6:[7,15],7:[15.5,24],8:[24,6]};
+let S, timer=null, soundOn=true, actx=null, mechTab="map", RA=[0,0,0,0,0], DRAWF=0, KEYF=0;
 
 /* ---------- sound ---------- */
 function snd(kind){ if(!soundOn) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();
@@ -273,9 +314,9 @@ function snd(kind){ if(!soundOn) return; try{ actx=actx||new (window.AudioContex
 function scramble(){ let a=[0,1,2,3,4,5,6,7,8],g=0,prev=-1;
   for(let i=0;i<140;i++){ const n=[g-3,g+3,g%3?g-1:-1,g%3<2?g+1:-1].filter(p=>p>=0&&p<9&&p!==prev); const p=n[Math.floor(Math.random()*n.length)]; a[g]=a[p];a[p]=0;prev=g;g=p; }
   return (a[6]===6&&a[7]===7&&a[8]===8)?scramble():a; }
-function fresh(){ return {coverOpen:false,journalTaken:false,leafUnlocked:false,leafOpen:false,tiles:scramble(),dial:{a:0,b:60,c:-80},drawerOpen:false,drawerTaken:false,
-  reels:[8,9,1,4,4],doorOpen:false,doorTaken:false,capOpen:false,keyIn:false,keyTurned:false,dec:0,spineOpen:false,spineTaken:false,inv:[],hint:{},t0:null,tEnd:null,disc:9,page:0}; }
-function stage(){ return !S.coverOpen?0:!S.leafUnlocked?1:!S.drawerOpen?2:!S.doorOpen?3:!S.keyTurned?4:!S.spineOpen?5:6; }
+function fresh(){ return {coverOpen:false,journalTaken:false,leafSolved:false,leafUnlocked:false,leafOpen:false,tiles:scramble(),dial:{a:0,b:60,c:-80},drawerOpen:false,drawerTaken:false,
+  reels:[8,9,1,4,4],doorOpen:false,doorTaken:false,capOpen:false,keyIn:false,keyTurned:false,dec:0,pressDown:false,spineOpen:false,spineTaken:false,inv:[],hint:{},t0:null,tEnd:null,disc:9,page:0}; }
+function stage(){ return !S.coverOpen?0:!S.leafSolved?1:!S.drawerOpen?2:!S.doorOpen?3:!S.keyTurned?4:!S.spineOpen?5:6; }
 function say(m){ $("#status").textContent=m; }
 function give(id){ if(!S.inv.includes(id)){ S.inv.push(id); renderInv(); } }
 
@@ -294,16 +335,131 @@ function build(){
   for(let i=0;i<5;i++){ const x=25+18*i;
     el("clipPath",{id:"rc"+i},rg).appendChild(el("rect",{x:x,y:17,width:16,height:30}));
     el("rect",{x:x,y:17,width:16,height:30,fill:"url(#bz)"},rg);
-    const g=el("g",{"clip-path":`url(#rc${i})`,"font-family":"'IM Fell English',serif","text-anchor":"middle",fill:"#F1DFA8"},rg);
+    const g=el("g",{"font-family":"'IM Fell English',serif","text-anchor":"middle",fill:"#F1DFA8"},el("g",{"clip-path":`url(#rc${i})`},rg));
     el("text",{x:x+8,y:23,"font-size":7,opacity:.35,id:"rp"+i},g); el("text",{x:x+8,y:35.5,"font-size":11,id:"rl"+i},g); el("text",{x:x+8,y:47.5,"font-size":7,opacity:.35,id:"rn"+i},g);
-    const up=el("rect",{x:x,y:17,width:16,height:15,fill:"transparent",style:"cursor:pointer",tabindex:0,role:"button","aria-label":`Reel ${i+1}: previous letter`},rg);
-    const dn=el("rect",{x:x,y:32,width:16,height:15,fill:"transparent",style:"cursor:pointer",tabindex:0,role:"button","aria-label":`Reel ${i+1}: next letter`},rg);
-    act(up,()=>spin(i,-1)); act(dn,()=>spin(i,1)); }
+    reelDrag(el("rect",{id:"rk"+i,x:x,y:17,width:16,height:30,fill:"transparent",style:"cursor:ns-resize;touch-action:none",tabindex:0,role:"spinbutton","aria-label":`Letter reel ${i+1}. Drag up or down to roll it, or use the arrow keys.`},rg),g,i); }
   const tg=$("#tiles");
   for(let id=1;id<=8;id++){ const g=el("g",{class:"tile",id:"t"+id,style:"cursor:pointer;transition:transform .16s",tabindex:0,role:"button","aria-label":"Map tile"},tg);
     el("svg",{x:0,y:0,width:42,height:42,viewBox:`${(id%3)*42} ${Math.floor(id/3)*42} 42 42`},g).appendChild(el("use",{href:"#mapArt"}));
     el("rect",{width:42,height:42,fill:"none",stroke:"#4a3d2c","stroke-width":.5},g); act(g,()=>moveTile(id)); }
+  buildM(); buildR(); buildK(); buildD();
 }
+function buildM(){ const g=$("#xm"), cap={"text-anchor":"middle","font-family":"Cinzel,serif","font-size":3.6,"letter-spacing":.5,fill:"#B9C4B4"};
+  /* plan view: looking through the leaf from the front */
+  el("text",{x:75,y:5,...cap},g,"LOOKING THROUGH THE MAP");
+  el("rect",{x:30,y:8,width:90,height:90,fill:"#6f5d42"},g);
+  const bar=el("g",{id:"xmBar",class:"br"},g);
+  el("rect",{x:27,y:70,width:96,height:26,rx:2,fill:"#7B5A33",stroke:"#C9A44C","stroke-width":.5},bar);
+  el("rect",{x:70,y:96,width:10,height:4,fill:"#7B5A33"},bar);
+  el("rect",{x:62,y:99,width:26,height:6.4,rx:1.5,fill:"url(#bz)",stroke:"#2a1f13","stroke-width":.4},bar);
+  el("text",{x:75,y:103.8,"text-anchor":"middle","font-family":"Cinzel,serif","font-weight":700,"font-size":3.4,fill:"#F1E6C8"},bar,"DRAW");
+  for(let c=0;c<3;c++){ const [mx,my]=MAG[6+c]; el("circle",{cx:30+30*c+mx,cy:68+my,r:4.1,fill:"#1F3B2D"},bar); }
+  for(let id=1;id<=8;id++){ const t=el("g",{id:"xt"+id,class:"tl"},g);
+    el("svg",{x:.5,y:.5,width:29,height:29,viewBox:`${(id%3)*42} ${Math.floor(id/3)*42} 42 42`,opacity:.62},t).appendChild(el("use",{href:"#mapArt"}));
+    el("rect",{x:.5,y:.5,width:29,height:29,fill:"none",stroke:"#2E2318","stroke-width":.4},t);
+    if(MAG[id]) el("circle",{cx:MAG[id][0],cy:MAG[id][1],r:2.3,fill:"#8C2B24",stroke:"#221C16","stroke-width":.3},t); }
+  /* plugs are drawn over the tiles as rings, so they stay visible */
+  for(let c=0;c<3;c++){ const [mx,my]=MAG[6+c]; el("circle",{id:"xmP"+c,class:"pl",cx:30+30*c+mx,cy:68+my,r:3.6,fill:"#2E2318","fill-opacity":.45,stroke:"#F4EEDF","stroke-width":.7},g); }
+  /* section view: a cut through the bottom row */
+  el("text",{x:75,y:117,...cap},g,"CUT THROUGH THE BOTTOM ROW");
+  for(let c=0;c<3;c++){ const t=el("g",{id:"xs"+c},g);
+    el("rect",{x:30.5+30*c,y:120,width:29,height:10,fill:"#EDE3CB",stroke:"#4a3d2c","stroke-width":.4},t);
+    el("rect",{id:"xsM"+c,x:0,y:121.2,width:6,height:4,fill:"#8C2B24"},t);
+    el("line",{id:"xsL"+c,x1:30+30*c+MAG[6+c][0],x2:30+30*c+MAG[6+c][0],y1:125.6,y2:132.6,stroke:"#C9A44C","stroke-width":.7,"stroke-dasharray":"1.4 1"},g); }
+  el("rect",{x:26,y:131,width:98,height:1.8,fill:"#CDBF9F"},g);
+  el("rect",{x:26,y:141,width:98,height:7,rx:1,fill:"#7B5A33"},g);
+  for(let c=0;c<3;c++) el("rect",{id:"xsH"+c,class:"hl",x:30+30*c+MAG[6+c][0]-4,y:141,width:8,height:7,fill:"#1F3B2D"},g);
+  el("rect",{x:26,y:149,width:98,height:1.6,fill:"#CDBF9F"},g);
+  for(let c=0;c<3;c++) el("rect",{id:"xsP"+c,class:"pl",x:30+30*c+MAG[6+c][0]-3.2,y:138,width:6.4,height:7.6,rx:.8,fill:"#2E2318",stroke:"#B9C4B4","stroke-width":.4},g);
+  /* cut along the DRAW bar, seen from the side and drawn the same way up as the page: the bottom edge is at the bottom, so the bar slides down here too */
+  el("text",{x:75,y:160.5,...cap},g,"SIDE CUT ALONG THE DRAW BAR");
+  const lb={"font-family":"Cinzel,serif","font-size":2.9,"letter-spacing":.3,fill:"#B9C4B4"};
+  el("rect",{x:79,y:165,width:4,height:46,fill:"#b89d73"},g);
+  el("rect",{x:72.6,y:186,width:6.4,height:3,fill:"#2E2318"},g); el("rect",{x:72,y:186,width:2.2,height:9.5,fill:"#2E2318"},g);
+  el("text",{x:86,y:169,...lb},g,"FACE PLATE"); el("text",{x:86,y:190,...lb},g,"KEEPER"); el("text",{x:86,y:198.5,...lb,fill:"#EBD28A"},g,"HOOK");
+  el("text",{x:48,y:169,"text-anchor":"end",...lb},g,"MAP LEAF"); el("text",{x:48,y:178.4,"text-anchor":"end",...lb},g,"DRAW TAB");
+  el("text",{x:48,y:190,"text-anchor":"end",...lb},g,"← FRONT, FACING YOU");
+  el("text",{x:75,y:218.5,...cap,"font-size":3},g,"↓ BOTTOM EDGE OF THE PAGE");
+  const lf=el("g",{id:"xmLeaf",class:"br"},g);
+  el("path",{d:"M62 165 H79 V183 H71 V205 H79 V211 H62 Z",fill:"#C7AE86",stroke:"#8f7a58","stroke-width":.4},lf);
+  el("polyline",{id:"xmSpr",class:"br",points:"67,200 68.3,201.5 65.7,203 68.3,204.5 65.7,206 68.3,207.5 67,209",fill:"none",stroke:"#2E2318","stroke-width":.6,style:"transform-origin:67px 209px"},lf);
+  const hk=el("g",{id:"xmHook",class:"br"},lf);
+  el("rect",{x:65.5,y:166,width:3,height:34,fill:"#7B5A33"},hk);
+  el("rect",{x:61,y:175.5,width:4.5,height:3,fill:"#7B5A33"},hk); el("rect",{x:58.6,y:172,width:3.4,height:10,rx:.8,fill:"url(#bz)",stroke:"#2a1f13","stroke-width":.3},hk);
+  el("rect",{x:68.5,y:196,width:8.5,height:3,fill:"#C9A44C"},hk); el("rect",{x:74.5,y:191,width:2.5,height:5,fill:"#C9A44C"},hk);
+}
+function zig(x0,x1,y,amp,n){ let p=`${x0},${y}`; for(let i=1;i<n;i++) p+=` ${(x0+(x1-x0)*i/n).toFixed(2)},${(y+(i%2?amp:-amp)).toFixed(2)}`; return p+` ${x1},${y}`; }
+const CAP={"text-anchor":"middle","font-family":"Cinzel,serif","font-size":3.6,"letter-spacing":.5,fill:"#B9C4B4"}, LBL={"font-family":"Cinzel,serif","font-size":2.9,"letter-spacing":.3,fill:"#B9C4B4"};
+function buildR(){ const g=$("#xl");
+  el("text",{x:75,y:5,...CAP},g,"LOOKING ALONG THE AXLE");
+  for(let i=0;i<5;i++){ const h=el("g",{transform:`translate(${23+26*i},22)`},g);
+    el("circle",{r:10,fill:"#A27C4A",stroke:"#5E4224","stroke-width":.5},h);
+    const n=el("g",{id:"rh"+i,class:"pl"},h); el("rect",{x:-2.4,y:-10.6,width:4.8,height:5.2,fill:"#1F3B2D"},n); el("circle",{cy:6,r:.9,fill:"#5E4224"},n);
+    el("circle",{r:3,fill:"#B9C4B4"},h);
+    el("rect",{id:"rt"+i,class:"hl",x:-1.7,y:-12.6,width:3.4,height:6.4,fill:"#2E2318",stroke:"#EBD28A","stroke-width":.45},h);
+    el("text",{id:"rhL"+i,x:23+26*i,y:40.5,"text-anchor":"middle","font-family":"'IM Fell English',serif","font-size":6,fill:"#EEDFB0"},g); }
+  el("text",{x:75,y:50,...CAP},g,"FROM ABOVE");
+  for(let i=0;i<5;i++){ el("rect",{x:17+26*i,y:55,width:12,height:19,rx:1,fill:"#A27C4A",stroke:"#5E4224","stroke-width":.4},g);
+    el("rect",{id:"rs"+i,class:"br",x:16.6+26*i,y:68.5,width:12.8,height:6,fill:"#1F3B2D"},g); }
+  el("rect",{x:1,y:66,width:1.5,height:16,fill:"#B9C4B4"},g);
+  el("polyline",{id:"rSpr",class:"br",points:zig(2.5,9,78,1.6,6),fill:"none",stroke:"#B9C4B4","stroke-width":.6,style:"transform-origin:2.5px 78px"},g);
+  const d=el("g",{id:"rDoor",class:"br"},g);
+  el("rect",{x:118,y:96,width:30,height:11,fill:"#E9DFC6",stroke:"#b9ab8a","stroke-width":.4},d); el("text",{x:133,y:103.4,"text-anchor":"middle",...LBL,fill:"#2E2318"},d,"DOOR");
+  el("rect",{x:135.8,y:88,width:1.4,height:8,fill:"#B9C4B4"},d); el("circle",{cx:136.5,cy:88,r:1.9,fill:"#B9C4B4"},d);
+  const b=el("g",{id:"rBar",class:"br"},g);
+  el("rect",{x:9,y:76.5,width:132,height:3,fill:"#2E2318",stroke:"#EBD28A","stroke-width":.3},b);
+  for(let i=0;i<5;i++) el("rect",{x:12.8+26*i,y:69,width:3.4,height:8,fill:"#2E2318",stroke:"#EBD28A","stroke-width":.3},b);
+  el("rect",{x:138.5,y:76.5,width:2.5,height:16,fill:"#C9A44C"},b); el("rect",{x:133.5,y:90.5,width:5,height:2,fill:"#C9A44C"},b);
+  el("text",{x:10,y:89,...LBL},g,"SPRING"); }
+function buildK(){ const g=$("#xk");
+  el("text",{x:75,y:5,...CAP},g,"CUT THROUGH THE CENTRE OF THE COMPASS");
+  el("rect",{x:8,y:16,width:134,height:1,fill:"#C7AE86",opacity:.5},g);
+  [[30,62],[78,110]].forEach(([a,b])=>{ el("rect",{x:a,y:14,width:b-a,height:5,fill:"#7B5A33"},g);
+    [22,29,36].forEach((y,j)=>el("rect",{x:a+(a<70?8:0),y:y,width:b-a-8,height:4.5,fill:"#A27C4A",opacity:j?.45:.7},g)); });
+  el("text",{x:14,y:13,...LBL},g,"DIAL"); el("text",{x:14,y:26,...LBL},g,"CAM"); el("text",{x:14,y:36,...LBL},g,"WHEELS");
+  el("rect",{x:62,y:14,width:4,height:52,fill:"#EDE3CB"},g); el("rect",{x:74,y:14,width:4,height:52,fill:"#EDE3CB"},g);
+  el("text",{x:14,y:56,...LBL},g,"HOLLOW POST"); el("line",{x1:39,y1:55,x2:61.5,y2:55,stroke:"#B9C4B4","stroke-width":.3},g);
+  el("rect",{x:50,y:66,width:40,height:26,rx:1.5,fill:"#16291f",stroke:"#EDE3CB","stroke-width":.6},g);
+  el("rect",{x:53,y:70,width:8,height:1.6,fill:"#EDE3CB"},g); el("rect",{x:79,y:70,width:8,height:1.6,fill:"#EDE3CB"},g);
+  el("text",{x:70,y:98,"text-anchor":"middle",...LBL},g,"WARDED LOCK");
+  [[96,74.6],[96,81.4]].forEach(([x,y])=>el("rect",{x:x,y:y,width:10,height:2,fill:"#EDE3CB",opacity:.75},g));
+  el("text",{x:101,y:72.6,"text-anchor":"middle",...LBL},g,"CHASSIS");
+  el("rect",{id:"kvBolt",class:"br",x:76,y:77.2,width:44.5,height:3.6,fill:"#B9C4B4"},g);
+  el("text",{x:101,y:88,"text-anchor":"middle",...LBL},g,"STEEL BOLT");
+  const r=el("g",{transform:"translate(70,79)"},g); el("circle",{r:6.5,fill:"#7B5A33",stroke:"#5E4224","stroke-width":.4},r);
+  const c=el("g",{id:"kvCrank",class:"br"},r); el("rect",{x:-1,y:-1,width:6,height:2,fill:"#5E4224"},c); el("circle",{cx:5,r:1.7,fill:"#B9C4B4"},c);
+  el("rect",{id:"kvCar",class:"hl",x:117,y:19,width:7,height:66,fill:"#A27C4A",stroke:"none","stroke-width":.8},g);
+  el("rect",{x:113,y:11,width:15,height:8.5,rx:1.5,fill:"url(#bz)",stroke:"#2a1f13","stroke-width":.3},g);
+  el("text",{x:120.5,y:8.5,"text-anchor":"middle",...LBL},g,"SLIDER");
+  const k=el("g",{id:"kvKey",class:"br",style:"opacity:0"},g);
+  el("rect",{x:68.6,y:13,width:2.8,height:63,fill:"#C9A774"},k); el("rect",{id:"kvBit",x:71.4,y:71,width:3.6,height:5.5,fill:"#C9A774"},k);
+  el("circle",{cx:70,cy:10,r:4.6,fill:"#C9A774",stroke:"#5E4224","stroke-width":.4},k); el("circle",{cx:70,cy:10,r:1.7,fill:"#1F3B2D"},k);
+  el("rect",{id:"kvCap",class:"br",x:60,y:11.2,width:20,height:2.8,rx:1.2,fill:"#C9A44C",stroke:"#2E2318","stroke-width":.3},g); }
+function buildD(){ const g=$("#xd");
+  el("text",{x:75,y:5,...CAP},g,"CUT ALONG THE MERIDIAN SLIDER");
+  el("text",{x:10,y:11.5,"text-anchor":"middle",...LBL},g,"−20"); el("text",{x:60,y:11.5,"text-anchor":"middle",...LBL},g,"0"); el("text",{x:140,y:11.5,"text-anchor":"middle",...LBL},g,"+30");
+  el("rect",{x:5,y:17,width:140,height:3,rx:1.5,fill:"#2E2318",stroke:"#5E4224","stroke-width":.3},g);
+  el("rect",{x:5,y:30,width:140,height:8,fill:"#7B5A33"},g);
+  for(let k=0;k<26;k++) el("rect",{x:10+5*k-1.3,y:30,width:2.6,height:k===(REG_DEC+20)/2?8:4.6,fill:"#1F3B2D"},g);
+  el("text",{x:8,y:44,...LBL},g,"PLATE: A HOLE AT EVERY CLICK");
+  const arm=el("g",{id:"mvArm",class:"br",style:"transform-origin:132px 41.5px"},g);
+  el("rect",{x:86,y:40.3,width:46,height:2.4,fill:"#C9A44C"},arm); el("circle",{cx:132,cy:41.5,r:3,fill:"#C9A44C",stroke:"#2E2318","stroke-width":.3},arm);
+  el("text",{x:138,y:49,"text-anchor":"end",...LBL},g,"ROCK SHAFT");
+  const car=el("g",{id:"mvCar",class:"tl"},g), dn=el("g",{id:"mvPin",class:"pl"},car);
+  el("rect",{x:9.1,y:19,width:1.8,height:10.6,fill:"#B9C4B4"},dn);
+  el("rect",{x:5.5,y:12.5,width:9,height:9,rx:1.5,fill:"url(#bz)",stroke:"#2a1f13","stroke-width":.3},dn);
+  el("circle",{id:"mvBolt",cx:10,cy:17,r:1.7,fill:"#B9C4B4",stroke:"#2E2318","stroke-width":.3},dn);
+  el("text",{x:75,y:59,...CAP},g,"AT THE SPINE DRAWER");
+  el("rect",{x:6,y:64,width:1.5,height:16,fill:"#B9C4B4"},g);
+  el("polyline",{id:"mvSpr",class:"br",points:zig(7.5,36,72,2.4,9),fill:"none",stroke:"#B9C4B4","stroke-width":.7,style:"transform-origin:7.5px 72px"},g);
+  const dr=el("g",{id:"mvDrw",class:"br"},g);
+  el("rect",{x:36,y:65,width:84,height:14,rx:1,fill:"#7B5A33",stroke:"#5E4224","stroke-width":.4},dr); el("circle",{cx:102,cy:72,r:4.6,fill:"#C9A44C"},dr);
+  el("text",{x:64,y:73.4,"text-anchor":"middle",...LBL,fill:"#EEDFB0"},dr,"SPINE DRAWER");
+  el("rect",{x:51.3,y:79,width:1.4,height:5,fill:"#B9C4B4"},dr); el("circle",{cx:52,cy:84,r:1.9,fill:"#B9C4B4"},dr);
+  const pw=el("g",{id:"mvPawl",class:"br"},g);
+  el("rect",{x:54.2,y:81,width:3,height:7,fill:"#C9A44C"},pw); el("rect",{x:54.2,y:86,width:34,height:2.2,fill:"#C9A44C"},pw); el("circle",{cx:88,cy:87.1,r:2.2,fill:"#C9A44C",stroke:"#2E2318","stroke-width":.3},pw);
+  el("text",{x:93,y:88.2,...LBL},g,"CATCH");
+  el("text",{x:146,y:73,"text-anchor":"end",...LBL},g,"HEAD →"); }
 function turnPage(el,on){
   if(on){ if(el.classList.contains("turned")) return; el.classList.add("turned");
     const done=()=>{ if(el.classList.contains("turned")) el.classList.add("flat"); };
@@ -317,55 +473,117 @@ function render(){
   $("#stage").classList.toggle("open",S.coverOpen);
   turnPage($("#cover"),S.coverOpen); turnPage($("#leaf"),S.leafOpen);
   S.tiles.forEach((id,pos)=>{ if(id) $("#t"+id).style.transform=`translate(${13+(pos%3)*43}px,${41.5+Math.floor(pos/3)*43}px)`; });
-  $("#draw").style.transform=S.leafUnlocked?"translate(0,9px)":"";
+  applyDraw(S.leafUnlocked?1:DRAWF);
   for(let i=0;i<5;i++){ const k=S.reels[i]; $("#rl"+i).textContent=RING[k]; $("#rp"+i).textContent=RING[(k+9)%10]; $("#rn"+i).textContent=RING[(k+1)%10]; }
   $("#dial").setAttribute("transform",`rotate(${S.dial.a} 60 112)`);
   $("#dialHit").setAttribute("aria-valuetext",PTS[((Math.round(S.dial.a/22.5)%16)+16)%16]);
-  $("#cap").style.transform=S.capOpen?"rotate(150deg)":"";
-  $("#keyBow").style.display=S.keyIn?"":"none"; $("#keyBow").style.transform=S.keyTurned?"rotate(90deg)":"";
+  applyCap(S.capOpen?1:0);
+  $("#keyBow").style.display=S.keyIn?"":"none"; applyKey(S.keyTurned?1:KEYF);
+  for(let i=0;i<5;i++) $("#rk"+i).setAttribute("aria-valuetext",RING[S.reels[i]]);
   $("#knob").setAttribute("y",119-S.dec*1.7-4); $("#knob").setAttribute("aria-valuetext",(S.dec>0?"+":"")+S.dec+" degrees");
   $("#tail").classList.toggle("out",S.drawerOpen); $("#door").classList.toggle("out",S.doorOpen); $("#spine").classList.toggle("out",S.spineOpen);
   $("#pocketJournal").style.display=S.journalTaken?"none":""; $("#pocketLabel").textContent=S.journalTaken?"":"Begin with my journal."; $("#tailItems").style.display=S.drawerTaken?"none":""; $("#doorItems").style.display=S.doorTaken?"none":""; $("#spineItems").style.display=S.spineTaken?"none":"";
-  $("#btnLeaf").disabled=!S.leafUnlocked; $("#btnLeaf").textContent=S.leafOpen?"Turn back to the map":"Turn the map leaf";
-  renderX(); renderHint();
+  $("#btnLeaf").disabled=!S.leafOpen; $("#btnLeaf").textContent=S.leafOpen?"Turn back to the map":"Turn the map leaf (drag DRAW down)";
+  renderX(); renderM(); renderR(); renderK(); renderD(); renderHint();
 }
 const ITEMS={journal:"Field journal",letter:"Sealed letter",chart:"Star chart",disc:"Cipher disc",key:"Brass key",note:"Note from the door",final:"Harrow’s last letter",medal:"Society medallion"};
-function renderInv(){ const box=$("#inv"); box.innerHTML=""; S.inv.forEach(id=>{ const b=document.createElement("button"); b.textContent=ITEMS[id]; b.onclick=()=>show(id); box.appendChild(b); }); }
+function renderInv(){ const box=$("#inv"); box.innerHTML=""; S.inv.forEach(id=>{ const b=document.createElement("button"); b.textContent=ITEMS[id]; b.onclick=()=>{ if(!b.dataset.dragged) show(id); }; if(id==="key") carryKey(b); box.appendChild(b); }); }
+const KEYSVG=`<svg viewBox="-10 -11 20 66" width="30" height="99"><g fill="#A27C4A" stroke="#2a1f13" stroke-width=".5"><path d="M0 -10 L2 -2.5 L9 0 L2 2.5 L0 10 L-2 2.5 L-9 0 L-2 -2.5 Z"/><circle r="4.5"/><rect x="-1.6" y="8" width="3.2" height="46"/><rect x="1.6" y="44" width="6" height="3"/><rect x="1.6" y="50" width="4.5" height="3"/></g></svg>`;
+function carryKey(b){ b.style.touchAction="none"; b.style.cursor="grab"; b.title="Drag the key to where it belongs"; let p0=null, ghost=null;
+  const drop=()=>{ if(ghost){ ghost.remove(); ghost=null; } p0=null; };
+  b.addEventListener("pointerdown",e=>{ p0=[e.clientX,e.clientY]; b.setPointerCapture(e.pointerId); });
+  b.addEventListener("pointermove",e=>{ if(!p0) return;
+    if(!ghost&&Math.hypot(e.clientX-p0[0],e.clientY-p0[1])>6){ ghost=document.createElement("div"); ghost.className="ghostKey"; ghost.innerHTML=KEYSVG; document.body.appendChild(ghost); }
+    if(ghost){ ghost.style.left=e.clientX+"px"; ghost.style.top=e.clientY+"px"; } });
+  b.addEventListener("pointerup",e=>{ if(!p0) return; const carried=!!ghost; drop(); if(!carried) return;
+    b.dataset.dragged="1"; setTimeout(()=>{ delete b.dataset.dragged; },80);
+    const t=document.elementFromPoint(e.clientX,e.clientY);
+    if(t&&t.closest("#keyhole")){ if(S.keyIn) say("The key is already in the lock."); else insertKey(); }
+    else if(t&&t.closest("#cap")) say("The key meets only the gold cap. Nothing opens to take it.");
+    else say("Nothing here takes the key."); });
+  b.addEventListener("pointercancel",drop); }
 function gatesAligned(){ const n=x=>((x%360)+360)%360, off=(v,t)=>{ const d=Math.abs(n(v)-t); return Math.min(d,360-d); };
   return [off(S.dial.a,GATE.a)<=TOL,off(S.dial.b,GATE.b)<=TOL,off(S.dial.c,GATE.c)<=TOL]; }
+/* how far the cap is swung aside and the key is turned (0..1), shown on the face and in the mechanism view together */
+function applyCap(f){ $("#cap").style.transform=f?`rotate(${150*f}deg)`:""; $("#kvCap").style.transform=f?`translate(${23*f}px,0)`:""; }
+function applyKey(f){ $("#keyBow").style.transform=f?`rotate(${90*f}deg)`:""; $("#kvCrank").style.transform=f?`rotate(${-90*f}deg)`:""; $("#kvBolt").style.transform=f?`translate(${-10*f}px,0)`:""; $("#kvBit").setAttribute("width",3.6-2.4*f); }
+function applyDraw(f){ $("#draw").style.transform=f?`translate(0,${9*f}px)`:""; $("#xmBar").style.transform=f?`translate(0,${7*f}px)`:"";
+  $("#xmHook").style.transform=f?`translate(0,${7*f}px)`:""; $("#xmSpr").style.transform=f?`scaleY(${1-.78*f})`:""; }
+function plugsUp(){ return [6,7,8].map(p=>S.tiles[p]===p); }
+function renderM(){ const up=plugsUp(), pulled=S.leafUnlocked;
+  S.tiles.forEach((id,pos)=>{ if(id) $("#xt"+id).style.transform=`translate(${30+(pos%3)*30}px,${8+Math.floor(pos/3)*30}px)`; });
+  for(let c=0;c<3;c++){ const id=S.tiles[6+c], gold=up[c]?"#C9A44C":"#2E2318";
+    $("#xmP"+c).setAttribute("fill",gold); $("#xmP"+c).setAttribute("stroke",up[c]?"#EBD28A":"#F4EEDF"); $("#xmP"+c).setAttribute("stroke-width",up[c]?1.1:.7);
+    $("#xs"+c).style.display=id?"":"none";
+    const m=$("#xsM"+c); m.style.display=MAG[id]?"":"none"; if(MAG[id]) m.setAttribute("x",30+30*c+MAG[id][0]-3);
+    $("#xsL"+c).style.display=up[c]?"":"none";
+    $("#xsP"+c).setAttribute("fill",gold); $("#xsP"+c).style.transform=up[c]?"translate(0,-5px)":"";
+    $("#xsH"+c).setAttribute("fill",pulled?"#7B5A33":"#1F3B2D"); }
+  $("#xmLeaf").style.transform=S.leafOpen?"translate(-7px,0)":"";
+  const n=up.filter(Boolean).length; $("#xmN").textContent=n; $("#xmFree").textContent=S.leafOpen?". The leaf is open.":pulled?". The hook is off its keeper.":n===3?". DRAW is free.":""; }
+function renderR(){ let n=0; for(let i=0;i<5;i++){ const ok=RING[S.reels[i]]===TARGET[i]; if(ok) n++;
+    $("#rh"+i).style.transform=`rotate(${RA[i]*36}deg)`; $("#rt"+i).setAttribute("fill",ok?"#C9A44C":"#2E2318"); $("#rhL"+i).textContent=RING[S.reels[i]]; $("#rs"+i).style.opacity=ok?1:0; }
+  $("#rBar").style.transform=S.doorOpen?"translate(6px,0)":""; $("#rSpr").style.transform=S.doorOpen?"scaleX(1.92)":""; $("#rDoor").style.transform=S.doorOpen?"translate(0,7px)":"";
+  $("#xlN").textContent=n; }
+function renderK(){ const k=$("#kvKey"); k.style.opacity=S.keyIn?1:0; k.style.transform=S.keyIn?"":"translate(0,-24px)";
+  $("#kvCar").setAttribute("stroke",S.keyTurned?"#EBD28A":"none");
+  $("#xkT").textContent=S.keyTurned?"Bolt withdrawn. The slider is free.":S.keyIn?"Key seated on the rotor. The bolt holds the slider.":S.capOpen?"Keyhole open. The bolt holds the slider.":"The cap covers the keyhole. The bolt holds the slider."; }
+function renderD(){ const k=(S.dec+20)/2, hit=S.dec===REG_DEC, down=S.pressDown||S.spineOpen;
+  $("#mvCar").style.transform=`translate(${5*k}px,0)`; $("#mvPin").style.transform=down?`translate(0,${hit?8.6:4.4}px)`:"";
+  $("#mvBolt").style.display=S.keyTurned?"none":"";
+  $("#mvArm").style.transform=S.spineOpen?"rotate(-4.5deg)":""; $("#mvPawl").style.transform=S.spineOpen?"translate(0,5px)":"";
+  $("#mvDrw").style.transform=S.spineOpen?"translate(20px,0)":""; $("#mvSpr").style.transform=S.spineOpen?"scaleX(1.7)":"";
+  $("#xdT").textContent=`Slider at ${S.dec>0?"+":S.dec<0?"−":""}${Math.abs(S.dec)}°. `+(!S.keyTurned?"Held by the bolt from puzzle 5.":S.spineOpen?"The pin went through and tipped the rock shaft.":down?"The pin drops into a shallow hole.":"It presses in at any click."); }
+function stageTab(){ const st=stage(); return st<=1?"map":st===2?"compass":st===3?"reels":st===4?"key":"meridian"; }
+function showTab(t){ mechTab=t; const ids={map:"#xmap",compass:"#xray",reels:"#xreel",key:"#xkey",meridian:"#xmer"};
+  for(const m in ids) $(ids[m]).style.display=m===t?"":"none";
+  document.querySelectorAll("#mech .tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===t)); }
 function renderX(){ const g=$("#xr"); g.innerHTML=""; const al=gatesAligned(); let n=0;
-  [["c",42,"Back"],["b",31,"Middle"],["a",20,"Front"]].forEach(([k,r],i)=>{ const ang=S.dial[k]-GATE[k]; if(al[2-i]) n++;
+  [["c",42,"Back wheel"],["b",31,"Front wheel"],["a",20,"Drive cam"]].forEach(([k,r],i)=>{ const ang=S.dial[k]-GATE[k]; if(al[2-i]) n++;
     el("circle",{r:r,fill:"none",stroke:al[2-i]?"#C9A44C":"#7B5A33","stroke-width":8},g);
     el("rect",{x:-3,y:-r-4.2,width:6,height:8.4,fill:"#EEDFB0",transform:`rotate(${ang})`},g); });
-  $("#xrN").textContent=n; }
+  $("#xrN").textContent=n; $("#xrLever").style.transform=n===3?"translate(0,6px)":""; }
 const HINTS={0:["Open the book: click its cover."],
- 1:["Take the field journal from the pocket inside the cover and read it. The brass DRAW tab only moves when the map’s bottom row is right.","The top-left corner of the map is the missing piece. The compass star belongs in the centre.","Bottom row, left to right: the Observatory, the dashed path with its arrow, the Bell Tower. Then pull DRAW."],
+ 1:["Take the field journal from the pocket inside the cover and read it. The brass DRAW tab only slides when the map’s bottom row is right.","The top-left corner of the map is the missing piece. The compass star belongs in the centre.","Bottom row, left to right: the Observatory, the dashed path with its arrow, the Bell Tower. Then drag DRAW down its slot."],
  2:["Read the note on the back of the map leaf. Her last walk is the red dashed line on the map.","Compare the arrow on each leg of the walk with the map’s compass star: three bearings, in walking order.","Turn right three full turns and stop at NE. Turn left, pass NE once, and stop at S. Turn right and stop at W."],
  3:["Look at everything from the drawer: the letter, the star chart and the cipher disc. The journal helps too.","The heart of the Lion is the star Regulus. Turn the disc until its inner A sits under the outer R.","The cipher AMLZI reads REGIA. Set the five reels to R, E, G, I, A."],
- 4:["Read the note that came with the key.","The needle is the compass. Look closely at the gold cap in its centre.","Click the gold cap to swing it aside. Click the keyhole to insert the key, and again to turn it."],
+ 4:["Read the note that came with the key.","The needle is the compass. Look closely at the gold cap in its centre.","Drag the gold cap aside, round the pin at its edge. Drag the brass key from your list onto the keyhole, then drag its bow round a quarter turn."],
  5:["The freed slider measures something shown on the star chart.","How high does Regulus sit on the chart’s scale?","Drag the slider to +12, then click it to press it in."],
  6:["You have solved the book."]};
 function renderHint(){ const st=stage(), lv=S.hint[st]||0, list=HINTS[st]; $("#hintText").textContent=lv?list.slice(0,lv).join(" "):"";
   $("#hintCount").textContent=lv?`${Math.min(lv,list.length)} of ${list.length} shown`:""; $("#btnHint").disabled=lv>=list.length; }
 
-/* ---------- puzzle 1: sliding map + comb ---------- */
+/* ---------- puzzle 1: sliding map + magnetic lock ---------- */
 function moveTile(id){ if(S.leafOpen) return; const p=S.tiles.indexOf(id), g=S.tiles.indexOf(0);
   const adj=(Math.abs(p-g)===3)||(Math.abs(p-g)===1&&Math.floor(p/3)===Math.floor(g/3));
-  if(!adj) return; if(S.leafUnlocked){ say("The leaf is already unlatched; the tiles still slide."); }
-  S.tiles[g]=id; S.tiles[p]=0; snd("slide"); render(); }
-function combFree(){ return S.tiles[6]===6&&S.tiles[7]===7&&S.tiles[8]===8; }
-function pullDraw(){ if(S.leafUnlocked) return;
-  if(!combFree()){ snd("thud"); const d=$("#draw"); d.style.transform="translate(0,1.5px)"; setTimeout(()=>{ if(!S.leafUnlocked) d.style.transform=""; },160); say("The DRAW tab gives a hair’s width and stops. Something behind the bottom row of the map is blocking it."); return; }
-  S.leafUnlocked=true; snd("clunk"); render();
+  if(!adj||S.leafUnlocked) return;
+  S.tiles[g]=id; S.tiles[p]=0; snd("slide"); render();
+  if(MAG[id]&&g===id){ setTimeout(()=>snd("tick"),130); say("That tile settles into its square with a faint click."); } }
+function drawFree(){ return plugsUp().every(Boolean); }
+function drawDrag(){ const d=$("#draw"), parts=["#draw","#xmBar","#xmHook","#xmSpr"]; let y0=null, hit=false, moved=false;
+  const live=on=>parts.forEach(q=>$(q).classList.toggle("nt",on));
+  const end=()=>{ y0=null; live(false); d.style.cursor="grab"; };
+  d.addEventListener("pointerdown",e=>{ if(S.leafUnlocked||S.leafOpen) return; d.setPointerCapture(e.pointerId); y0=e.clientY; hit=false; moved=false; live(true); d.style.cursor="grabbing"; });
+  d.addEventListener("pointermove",e=>{ if(y0==null) return; const u=Math.max(0,(e.clientY-y0)*234/$("#leafFront").getBoundingClientRect().height); if(u>.6) moved=true;
+    if(drawFree()){ DRAWF=Math.min(1,u/9); applyDraw(DRAWF); if(DRAWF>=1){ end(); pullDraw(); } }
+    else { DRAWF=Math.min(u,1.5)/9; applyDraw(DRAWF); if(u>=1.5&&!hit){ hit=true; snd("thud"); say("The DRAW tab gives a hair’s width and stops. Something behind the bottom row of the map is blocking it."); } } });
+  const up=()=>{ if(y0==null) return; const part=DRAWF>.2; end(); DRAWF=0; if(S.leafUnlocked) return; render();
+    if(!moved) say("DRAW is a sliding tab, not a button. Drag it toward the bottom edge of the page.");
+    else if(part&&drawFree()){ snd("slide"); say("The tab slides part of the way and springs back. Draw it all the way down."); } };
+  d.addEventListener("pointerup",up); d.addEventListener("pointercancel",up);
+  d.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "||e.key==="ArrowDown"){ e.preventDefault(); pullDraw(); } }); }
+function pullDraw(){ if(S.leafUnlocked) return; DRAWF=0;
+  if(!drawFree()){ snd("thud"); const d=$("#draw"); d.style.transform="translate(0,1.5px)"; setTimeout(()=>{ if(!S.leafUnlocked) d.style.transform=""; },160); say("The DRAW tab gives a hair’s width and stops. Something behind the bottom row of the map is blocking it."); return; }
+  S.leafUnlocked=true; S.leafSolved=true; snd("clunk"); render();
   const whole=S.tiles.every((v,i)=>v===i);
   say(whole?"The tab slides and a latch lets go. The map leaf swings open.":"The tab slides and a latch lets go. The leaf opens, though the map above the bottom row is still in pieces. You can turn back and finish it.");
   setTimeout(()=>{ S.leafOpen=true; render(); },450); }
 
-/* ---------- puzzle 2: three-wheel pack ---------- */
+/* ---------- puzzle 2: drive cam (a, fixed to the dial) + two floating wheels (b, c) ---------- */
 function setA(v){ const d=S.dial, before=Math.round(d.a/22.5); d.a=v; d.b=Math.min(Math.max(d.b,d.a-LOST),d.a+LOST); d.c=Math.min(Math.max(d.c,d.b-LOST),d.b+LOST);
   if(Math.round(d.a/22.5)!==before) snd("tick"); }
 function settle(){ setA(Math.round(S.dial.a/22.5)*22.5); render();
-  if(!S.drawerOpen && gatesAligned().every(Boolean)){ S.drawerOpen=true; snd("clunk"); say("Three gates line up, the fence drops, and a drawer springs out of the bottom edge of the pages."); render(); } }
+  if(!S.drawerOpen && gatesAligned().every(Boolean)){ S.drawerOpen=true; snd("clunk"); say("Both gates line up, the lever drops into the cam’s notch, and the last click of the dial pulls the catch. A drawer springs out of the bottom edge of the pages."); render(); } }
 function stepDial(n){ if(!S.leafOpen) return; setA(S.dial.a+n*22.5); settle(); }
 function dialDrag(){ const hit=$("#dialHit"); let last=null;
   const ang=e=>{ const r=$("#bezel").getBoundingClientRect(); return Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))*180/Math.PI; };
@@ -376,21 +594,60 @@ function dialDrag(){ const hit=$("#dialHit"); let last=null;
   hit.addEventListener("keydown",e=>{ if(e.key==="ArrowRight"){ e.preventDefault(); stepDial(1);} if(e.key==="ArrowLeft"){ e.preventDefault(); stepDial(-1);} }); }
 
 /* ---------- puzzle 4: reels ---------- */
-function spin(i,d){ S.reels[i]=(S.reels[i]+d+10)%10; snd("tick"); render();
+function spin(i,d){ S.reels[i]=(S.reels[i]+d+10)%10; RA[i]+=d; snd("tick"); render();
   if(!S.doorOpen && S.reels.map(k=>RING[k]).join("")===TARGET){ S.doorOpen=true; snd("clunk"); say("The locking bar slides. A section of the page edge swings out on the right: a hidden compartment."); render(); } }
 
 /* ---------- puzzle 5: cap, keyhole, key ---------- */
 function toggleCap(){ if(S.keyIn){ say("The key is in the way."); return; } S.capOpen=!S.capOpen; snd("slide"); render(); say(S.capOpen?"The gold cap pivots aside. Beneath it is a keyhole.":"The cap swings back over the keyhole."); }
+function insertKey(){ if(!S.capOpen||S.keyIn||!S.inv.includes("key")) return; S.keyIn=true; snd("slide"); say("The brass key slides down into the centre of the compass. Its bit meets the wards and seats. Now turn it."); render(); }
+function turnKey(){ if(!S.keyIn||S.keyTurned) return; KEYF=0; S.keyTurned=true; snd("clunk"); say("A quarter turn. Something withdraws inside, and the meridian slider is no longer rigid. It slides, and it can be pressed in."); render(); }
+/* keyboard and test path: one step per call */
 function useKeyhole(){ if(!S.capOpen) return;
   if(!S.inv.includes("key")){ say("A keyhole. You have nothing that fits it."); snd("thud"); return; }
-  if(!S.keyIn){ S.keyIn=true; snd("slide"); say("The brass key slips into the keyhole. Its bit meets the wards and seats."); render(); return; }
-  if(!S.keyTurned){ S.keyTurned=true; snd("clunk"); say("A quarter turn. Something withdraws inside, and the meridian slider is no longer rigid. It slides, and it can be pressed in."); render(); } }
+  if(!S.keyIn){ insertKey(); return; }
+  turnKey(); }
+/* angle of the pointer round a point on the instrument face, in degrees clockwise; null when too close to the point to tell */
+function faceAngle(e,cx,cy){ const r=$("#face").getBoundingClientRect(), k=r.height/234, dx=e.clientX-(r.left+cx*k), dy=e.clientY-(r.top+cy*k); return Math.hypot(dx,dy)<3?null:Math.atan2(dy,dx)*180/Math.PI; }
+function swing(a0,a){ let d=a-a0; while(d>180) d-=360; while(d<-180) d+=360; return d; }
+function capDrag(){ const c=$("#cap"), parts=["#cap","#kvCap"]; let on=false, a0=null, ang=0, base=0, moved=false;
+  const live=v=>parts.forEach(q=>$(q).classList.toggle("nt",v));
+  c.addEventListener("pointerdown",e=>{ if(S.keyIn){ say("The key is in the way."); return; } c.setPointerCapture(e.pointerId); on=true; a0=faceAngle(e,66.5,112); base=ang=S.capOpen?150:0; moved=false; live(true); c.style.cursor="grabbing"; });
+  c.addEventListener("pointermove",e=>{ if(!on) return; const a=faceAngle(e,66.5,112); if(a==null) return; if(a0==null){ a0=a; return; }
+    ang=Math.max(0,Math.min(150,ang+swing(a0,a))); a0=a; if(Math.abs(ang-base)>4) moved=true; applyCap(ang/150); });
+  const up=()=>{ if(!on) return; on=false; live(false); c.style.cursor="grab"; const open=ang>75;
+    if(!moved){ render(); say("The cap turns on a pin at its edge. Push it aside: drag it round."); return; }
+    if(open!==S.capOpen){ S.capOpen=open; snd("slide"); say(open?"The gold cap pivots aside. Beneath it is a keyhole.":"The cap swings back over the keyhole."); }
+    render(); };
+  c.addEventListener("pointerup",up); c.addEventListener("pointercancel",up);
+  c.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggleCap(); } }); }
+function keyDrag(){ const h=$("#keyhole"), parts=["#keyBow","#kvCrank","#kvBolt"]; let on=false, a0=null, ang=0, moved=false;
+  const live=v=>parts.forEach(q=>$(q).classList.toggle("nt",v));
+  h.addEventListener("pointerdown",e=>{ moved=false; if(!S.capOpen||!S.keyIn||S.keyTurned) return; h.setPointerCapture(e.pointerId); on=true; a0=faceAngle(e,60,112); ang=0; live(true); });
+  h.addEventListener("pointermove",e=>{ if(!on) return; const a=faceAngle(e,60,112); if(a==null) return; if(a0==null){ a0=a; return; }
+    ang=Math.max(0,Math.min(90,ang+swing(a0,a))); a0=a; if(ang>4) moved=true; KEYF=ang/90; applyKey(KEYF);
+    if(ang>=85){ on=false; live(false); turnKey(); } });
+  const up=()=>{ if(!on) return; on=false; live(false); KEYF=0; render(); if(moved){ snd("tick"); say("The key turns part of the way and springs back. Give it a full quarter turn."); } };
+  h.addEventListener("pointerup",up); h.addEventListener("pointercancel",up);
+  h.addEventListener("click",()=>{ if(moved||!S.capOpen) return;
+    if(!S.inv.includes("key")){ say("A keyhole. You have nothing that fits it."); snd("thud"); }
+    else if(!S.keyIn) say("Bring the key to the keyhole: drag it here from your list.");
+    else if(!S.keyTurned) say("The key is seated. Twist it: drag its bow round a quarter turn."); });
+  h.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); useKeyhole(); } }); }
+function reelDrag(hit,g,i){ const PITCH=12; let y0=null, steps=0, moved=false;
+  hit.addEventListener("pointerdown",e=>{ hit.setPointerCapture(e.pointerId); y0=e.clientY; steps=0; moved=false; });
+  hit.addEventListener("pointermove",e=>{ if(y0==null) return; const u=(e.clientY-y0)*234/$("#face").getBoundingClientRect().height; if(Math.abs(u)>1) moved=true;
+    const want=Math.round(u/PITCH); while(steps<want){ steps++; spin(i,-1); } while(steps>want){ steps--; spin(i,1); }
+    g.setAttribute("transform",`translate(0,${(u-steps*PITCH).toFixed(2)})`); });
+  const up=()=>{ if(y0==null) return; y0=null; g.removeAttribute("transform"); if(!moved) say("The reels roll under your thumb. Drag one up or down."); };
+  hit.addEventListener("pointerup",up); hit.addEventListener("pointercancel",up);
+  hit.addEventListener("keydown",e=>{ if(e.key==="ArrowUp"){ e.preventDefault(); spin(i,1); } if(e.key==="ArrowDown"){ e.preventDefault(); spin(i,-1); } }); }
 
 /* ---------- puzzle 6: meridian ---------- */
 function press(){ if(!S.keyTurned){ snd("thud"); say("The meridian slider is rigid. Something holds it from inside."); return; }
   if(S.spineOpen) return;
-  if(S.dec===REG_DEC){ S.spineOpen=true; S.tEnd=Date.now(); snd("clunk"); setTimeout(()=>snd("chime"),350); say("The slider sinks into a gap in the latch bar. A spring lifts a drawer out of the head of the spine."); render(); }
-  else { snd("thud"); say("The slider will not press in here. Something solid sits behind it."); } }
+  S.pressDown=true;
+  if(S.dec===REG_DEC){ S.spineOpen=true; S.tEnd=Date.now(); snd("clunk"); setTimeout(()=>snd("chime"),350); say("The slider presses in, and this time something gives beneath it. A spring pushes a drawer out of the head of the spine."); render(); }
+  else { snd("tick"); say("The slider presses in with a soft click and springs back. Nothing happens here."); render(); setTimeout(()=>{ S.pressDown=false; render(); },380); } }
 function knobDrag(){ const k=$("#knob"); let start=null, moved=false;
   const toDec=e=>{ const r=$("#slot").getBoundingClientRect(); const y=64+(e.clientY-r.top)/r.height*92; return Math.max(-20,Math.min(30,Math.round((119-y)/1.7/2)*2)); };
   k.addEventListener("pointerdown",e=>{ k.setPointerCapture(e.pointerId); start=e.clientY; moved=false; });
@@ -418,9 +675,9 @@ function chartSVG(){ let g=""; for(let d=0;d<=30;d+=2){ const y=210-d*6, M=d%10=
   <text x="330" y="40" text-anchor="middle" font-family="'IM Fell English',serif" font-style="italic" font-size="17" fill="#221C16">Leo</text>
   <text x="216" y="232" text-anchor="middle" font-family="Cinzel,serif" font-size="8" letter-spacing="1" fill="#5c5246">DECLINATION · FINE LINES EVERY 2°</text></svg>`; }
 function discSVG(){ const step=360/26; let o="",n="";
-  for(let i=0;i<26;i++){ const a=i*step; o+=`<text transform="rotate(${a}) translate(0,-25)" text-anchor="middle" dominant-baseline="central" font-family="Cinzel,serif" font-weight="700" font-size="4.6" fill="#F1DFA8">${OUT[i]}</text>`;
+  for(let i=0;i<26;i++){ const a=i*step; o+=`<text transform="rotate(${a}) translate(0,-25)" text-anchor="middle" dominant-baseline="central" font-family="Cinzel,serif" font-weight="700" font-size="4.6" fill="#221C16">${OUT[i]}</text>`;
     n+=`<text transform="rotate(${a}) translate(0,-17.8)" text-anchor="middle" dominant-baseline="central" font-family="'IM Fell English',serif" font-size="4.2" fill="#221C16">${INNER[i]}</text>`; }
-  return `<svg viewBox="-32 -32 64 64" width="440" role="img" aria-label="Cipher disc. Outer ring A to Z in gold; inner ring a scrambled alphabet that turns."><circle r="30" fill="#6b4c2a"/><circle r="29.3" fill="none" stroke="#C9A44C" stroke-width=".5"/><circle r="21.6" fill="#E9DFC6"/>${o}<g id="discIn" style="transition:transform .25s" transform="rotate(${S.disc*step})">${n}<circle r="13.6" fill="none" stroke="#b9ab8a" stroke-width=".3"/><path d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z" fill="#7B5A33"/></g><circle r="1.4" fill="#C9A44C"/></svg>`; }
+  return `<svg viewBox="-32 -32 64 64" width="440" role="img" aria-label="Cipher disc. Outer paper ring A to Z; inner ring a scrambled alphabet that turns."><circle r="30" fill="#6b4c2a"/><circle r="29.3" fill="none" stroke="#C9A44C" stroke-width=".5"/><circle r="25.1" fill="none" stroke="#E9DFC6" stroke-width="6.4"/><circle r="21.6" fill="#E9DFC6"/><circle r="21.75" fill="none" stroke="#6b4c2a" stroke-width=".5"/>${o}<g id="discIn" style="transition:transform .25s" transform="rotate(${S.disc*step})">${n}<circle r="13.6" fill="none" stroke="#b9ab8a" stroke-width=".3"/><path d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z" fill="#7B5A33"/></g><circle r="1.4" fill="#C9A44C"/></svg>`; }
 const PAGES=[
  `<p class="hand">Field Journal of E. Harrow<br>Wrenfield Observatory, 1899</p><p class="hand">If this book has reached you, then I could not. Begin with my survey. I tore it so that Ashcombe’s men could not read it; mend it, and my instruments will answer you.</p>`,
  `<p class="hand">13 November. Sky clear by ten. All Europe waits on the Leonids, and Lord Ashcombe has invited the newspapers up to my roof to watch his meteor storm.</p><p class="hand">I walked up from the Chapel as I always do: by the Old Well, down past the Bell Tower, and so to the Observatory.</p>`,
@@ -432,7 +689,7 @@ function show(id){ const b=$("#mBody"); let h="";
   if(id==="chart") h=`<h2>Star chart</h2>${chartSVG()}`;
   if(id==="disc") h=`<h2>Cipher disc</h2>${discSVG()}<div class="row" style="justify-content:center;margin-top:12px"><button id="dL">◀ Turn inner ring left</button><button id="dR">Turn inner ring right ▶</button></div><p class="small" style="text-align:center">Find a cipher letter on the inner ring; the letter outside it is its meaning. Arrow keys also turn the ring.</p>`;
   if(id==="note") h=`<h2>The note from the door</h2><p class="hand" style="font-size:22px">Where the needle points, the lock is kept.</p>`;
-  if(id==="key") h=`<h2>Brass key</h2><p>A warded brass key, about 80 mm long. Its bow is shaped like a compass star.</p>`;
+  if(id==="key") h=`<h2>Brass key</h2><p>A warded brass key, about 80 mm long. Its bow is shaped like a compass star. Drag it from your list to where it belongs.</p>`;
   if(id==="final"){ const ms=(S.tEnd||Date.now())-(S.t0||Date.now()), m=Math.floor(ms/60000), s=Math.floor(ms/1000)%60;
     h=`<h2>Harrow’s last letter</h2><p class="hand">My dear Assistant. You have done what the Fellows of Wrenfield could not. I am alive, and writing from an observatory a long way from Ashcombe’s reach.</p><p class="hand">The storm failed because Jupiter had pulled the meteor stream aside. Ashcombe meant to publish my proof as his own and to bury me with the blame. So I took the proof, and left you the trail.</p><p class="hand">Keep the medallion. It belongs to the Society of the Hidden Shelf, who hide one another’s work in books. They will find you. E. H.</p><p style="text-align:center;margin-top:14px"><b>Solved in ${m} min ${String(s).padStart(2,"0")} s.</b> The medallion is in your list.</p>`; }
   if(id==="medal") h=`<h2>Society medallion</h2><svg viewBox="0 0 360 360" width="260" role="img" aria-label="Bronze medallion with a closed book, a keyhole and a star"><circle cx="180" cy="180" r="170" fill="#7B5A33"/><circle cx="180" cy="180" r="152" fill="none" stroke="#E6C878" stroke-width="6"/><rect x="116" y="150" width="128" height="136" rx="6" fill="none" stroke="#F1DFA8" stroke-width="10"/><line x1="116" y1="176" x2="244" y2="176" stroke="#F1DFA8" stroke-width="8"/><circle cx="180" cy="222" r="13" fill="#F1DFA8"/><path d="M171 230 L189 230 L194 262 L166 262 Z" fill="#F1DFA8"/><path d="M180 50 L190 90 L230 102 L190 114 L180 154 L170 114 L130 102 L170 90 Z" fill="#F1DFA8"/></svg><p style="text-align:center">One of six. Its back shows a single filled sixth of a hexagon.</p>`;
@@ -445,21 +702,22 @@ function hide(){ $("#modal").classList.remove("show"); }
 /* ---------- wiring ---------- */
 function openCover(){ if(S.coverOpen) return; S.coverOpen=true; S.t0=Date.now(); snd("slide"); render(); setTimeout(()=>{ $("#cover").style.zIndex=3; },1150);
   say("Inside the cover: marbled paper, a college bookplate, and a pocket holding a field journal. Over the pages lies a locked leaf, a map cut into sliding tiles."); }
-function reset(){ S=fresh(); $("#cover").style.zIndex=""; renderInv(); render(); hide(); $("#time").textContent="0:00"; say("A parcel, weeks after Professor Harrow vanished. Inside: one of her bound journals, locked shut with her own instruments."); }
+function reset(){ S=fresh(); RA=S.reels.map((k,i)=>k-RING.indexOf(TARGET[i])); $("#cover").style.zIndex=""; renderInv(); render(); hide(); $("#time").textContent="0:00"; say("A parcel, weeks after Professor Harrow vanished. Inside: one of her bound journals, locked shut with her own instruments."); }
 function tick(){ if(S.t0){ const ms=(S.tEnd||Date.now())-S.t0; $("#time").textContent=Math.floor(ms/60000)+":"+String(Math.floor(ms/1000)%60).padStart(2,"0"); } }
 function fit(){ const w=$(".stageWrap").clientWidth, h=window.innerHeight-24; document.documentElement.style.setProperty("--u",Math.max(1.2,Math.min(w/384,h/365))+"px"); }
-function boot(){ build(); S=fresh(); dialDrag(); knobDrag();
-  act($("#cover"),openCover); act($("#pocketJournal"),e=>takeJournal()); $("#pocket").addEventListener("click",()=>takeJournal()); act($("#draw"),pullDraw); act($("#btnL"),()=>stepDial(-1)); act($("#btnR"),()=>stepDial(1));
-  act($("#cap"),toggleCap); act($("#keyhole"),useKeyhole); act($("#tail"),takeTail); act($("#door"),takeDoor); act($("#spine"),takeSpine);
-  $("#btnLeaf").onclick=()=>{ S.leafOpen=!S.leafOpen; snd("slide"); render(); };
+function boot(){ build(); S=fresh(); dialDrag(); knobDrag(); drawDrag(); capDrag(); keyDrag();
+  act($("#cover"),openCover); act($("#pocketJournal"),e=>takeJournal()); $("#pocket").addEventListener("click",()=>takeJournal()); act($("#btnL"),()=>stepDial(-1)); act($("#btnR"),()=>stepDial(1));
+  act($("#tail"),takeTail); act($("#door"),takeDoor); act($("#spine"),takeSpine);
+  $("#btnLeaf").onclick=()=>{ if(!S.leafOpen) return; S.leafOpen=false; S.leafUnlocked=false; snd("slide"); render(); say("You turn back to the map. The leaf clicks shut and DRAW springs home. Drag DRAW down to open it again."); };
   $("#btnHint").onclick=()=>{ const st=stage(); S.hint[st]=(S.hint[st]||0)+1; renderHint(); };
-  $("#btnXray").onclick=e=>{ const x=$("#xray"), on=x.style.display==="none"; x.style.display=on?"":"none"; e.target.setAttribute("aria-pressed",on); e.target.textContent=on?"Hide compass mechanism":"Show compass mechanism"; };
+  $("#btnMech").onclick=e=>{ const x=$("#mech"), on=x.style.display==="none"; x.style.display=on?"":"none"; e.target.setAttribute("aria-pressed",on); e.target.textContent=on?"Hide mechanism":"Show mechanism"; $(".panel").classList.toggle("wide",on); fit(); if(on) showTab(stageTab()); };
+  document.querySelectorAll("#mech .tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.m));
   $("#btnSound").onclick=e=>{ soundOn=!soundOn; e.target.textContent="Sound: "+(soundOn?"on":"off"); e.target.setAttribute("aria-pressed",soundOn); };
   $("#btnReset").onclick=reset; $("#mClose").onclick=hide; $("#modal").addEventListener("click",e=>{ if(e.target.id==="modal") hide(); });
   document.addEventListener("keydown",e=>{ if(!$("#modal").classList.contains("show")) return; if(e.key==="Escape") hide();
     if($("#mBody").dataset.id==="disc"){ if(e.key==="ArrowLeft") turnDisc(-1); if(e.key==="ArrowRight") turnDisc(1); } });
-  window.addEventListener("resize",fit); fit(); reset(); timer=setInterval(tick,500);
-  window.__sim={get S(){return S;},setA,settle,stepDial,spin,press,pullDraw,openCover,toggleCap,useKeyhole,takeTail,takeDoor,takeSpine,render,gatesAligned,combFree}; }
+  window.addEventListener("resize",fit); fit(); reset(); showTab(mechTab); timer=setInterval(tick,500);
+  window.__sim={get S(){return S;},setA,settle,stepDial,spin,press,pullDraw,openCover,toggleCap,useKeyhole,takeTail,takeDoor,takeSpine,render,gatesAligned,drawFree,plugsUp,moveTile,insertKey,turnKey}; }
 boot();
 </script>
 </body>

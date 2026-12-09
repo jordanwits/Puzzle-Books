@@ -76,15 +76,15 @@
       "color": "any",
       "size_mm": [
         81.0,
-        58.0,
+        94.0,
         9.0
       ],
-      "solid_volume_cm3": 41.13,
-      "solid_mass_g": 51.0,
+      "solid_volume_cm3": 67.05,
+      "solid_mass_g": 83.1,
       "fits_bed": true,
       "valid": true,
       "issues": [],
-      "notes": "Row 1: 3 mm steel dowel (through). Row 2: 6x3 magnet pockets. Row 3: M3 heat-set insert holes (check your insert's datasheet)."
+      "notes": "Row 1: 3 mm steel dowel (through). Row 2: 6x3 magnet pockets. Row 3: M3 heat-set insert holes (check your insert's datasheet). Row 4: 4x2 magnet pockets. Row 5: 2 mm steel dowel (through)."
     },
     {
       "name": "C4_relief",
@@ -161,5 +161,5 @@
     "relief_swap": 1,
     "page_block": 1
   },
-  "total_solid_mass_g": 221.8
+  "total_solid_mass_g": 253.9
 }

@@ -27,6 +27,8 @@ Use: **J** jammed · **T** tight (slides with force) · **G** good (free, no rat
 
 ## C2 Rotating fit (6 mm pin, clearance per side, mm)
 
+The reels turn on a 6 mm steel axle. The compass turns on a 16 mm printed post (D32); start it from the same clearance and adjust on the compass rig.
+
 | 0.10 | 0.15 | 0.20 | 0.25 | 0.30 | 0.40 |
 |---|---|---|---|---|---|
 | | | | | | |
@@ -47,7 +49,17 @@ Use: **J** jammed · **T** tight (slides with force) · **G** good (free, no rat
 |---|---|---|---|---|
 | Result | | | | |
 
-→ `CLEAR_PRESS_PIN3` = ____ · `MAGNET_POCKET_D` = ____ · `INSERT_M3_HOLE_D` = ____
+| 4×2 magnet pocket (map lock, D31) | 4.0 | 4.1 | 4.2 | 4.3 | 4.4 |
+|---|---|---|---|---|---|
+| Fit (press / glue / loose) | | | | | |
+
+| 2 mm steel dowel hole (slider plunger, D34) | 1.9 | 2.0 | 2.1 | 2.2 | 2.3 |
+|---|---|---|---|---|---|
+| Fit (press / snug / slip) | | | | | |
+
+→ `CLEAR_PRESS_PIN3` = ____ · `MAGNET_POCKET_D` = ____ · `INSERT_M3_HOLE_D` = ____ · `MAGNET_S_POCKET_D` = ____ · `CLEAR_PRESS_PIN2` = ____
+
+Every magnet pocket gets a glued cap at assembly (D38), so a slip fit that needs glue is fine. A fit so tight that the magnet chips going in is not.
 
 ## C4 Gold relief legibility
 

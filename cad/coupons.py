@@ -56,7 +56,8 @@ def slide_coupon() -> list[PrintPart]:
 # --- C2: rotating fit -------------------------------------------------------------
 
 def rotate_coupon() -> list[PrintPart]:
-    """Holes of diameter axle + 2*clearance; models the compass and reel axles."""
+    """Holes of diameter axle + 2*clearance; models the reel axle. The compass turns on a
+    16 mm printed post (D32) and starts from the same clearance."""
     pitch, plate_t = 14.0, 8.0
     n = len(P.COUPON_CLEARANCES)
     px, py = n * pitch + 6, 28.0
@@ -82,15 +83,17 @@ def rotate_coupon() -> list[PrintPart]:
 # --- C3: hardware fits ------------------------------------------------------------
 
 def hardware_coupon() -> list[PrintPart]:
-    """Steel 3 mm dowel holes, 6x3 magnet pockets, M3 heat-set insert holes."""
+    """Steel 3 mm and 2 mm dowel holes, 6x3 and 4x2 magnet pockets, M3 heat-set insert holes."""
     pitch, row = 15.0, 18.0
-    cols = max(len(P.PIN3_HOLES), len(P.MAGNET_POCKETS), len(P.INSERT_HOLES))
-    px, py, pt = cols * pitch + 6, 3 * row + 4, 9.0
     rows = [
-        ("PIN", P.PIN3_HOLES, pt),                 # through holes
+        ("PIN", P.PIN3_HOLES, pt := 9.0),          # through holes
         ("MAG", P.MAGNET_POCKETS, P.MAGNET_H + 0.2),
         ("INS", P.INSERT_HOLES, 6.0),
+        ("MAGS", P.MAGNET_S_POCKETS, P.MAGNET_S_H + 0.2),   # map-lock magnets (D31)
+        ("PIN2", P.PIN2_HOLES, pt),                # slider plunger pin (D34), through
     ]
+    cols = max(len(sizes) for _, sizes, _ in rows)
+    px, py = cols * pitch + 6, len(rows) * row + 4
     with BuildPart() as plate:
         Box(px, py, pt, align=MIN)
         for r, (_, sizes, depth) in enumerate(rows):
@@ -102,7 +105,8 @@ def hardware_coupon() -> list[PrintPart]:
                 engrave(plate, f"{d:.1f}", Plane((x, y - 6.0, pt)), size=2.8)
     return [PrintPart("C3_hardware", plate.part, "PLA", "any",
                       "Row 1: 3 mm steel dowel (through). Row 2: 6x3 magnet pockets. "
-                      "Row 3: M3 heat-set insert holes (check your insert's datasheet).")]
+                      "Row 3: M3 heat-set insert holes (check your insert's datasheet). "
+                      "Row 4: 4x2 magnet pockets. Row 5: 2 mm steel dowel (through).")]
 
 
 # --- C4: gold relief legibility -----------------------------------------------------
