@@ -86,14 +86,14 @@ All heads are countersunk and sit flush: under the endpapers, on the instrument 
 | M3 × 8 countersunk, machine | 11 | Face plate into those inserts |
 | M3 × 6 countersunk, into Ø2.5 pilots | 17 | Leaf gutter rail (7) and keeper guide (4), reel bearing blocks (4) and pawl hanger (2) |
 | M3 × 8 countersunk, into Ø2.5 pilots | 2 | Compass slide end stop and rest stop |
-| M2 × 6 countersunk self-tapping | 11 | Leaf back plate at the latch end (4), reel bar stop (1), meridian saddle base from below (2), meridian saddle caps (4, *assumed*) |
-| M2 × 8 countersunk self-tapping | 13 | Leaf fore-edge rail (4), compass bracket standoffs (4), key-lock housing and bolt guide into the bracket (5, *length assumed*) |
-| M2 × 10 countersunk self-tapping | 4 | Meridian latch-plate frame |
+| M2 × 6 countersunk, into Ø1.6 pilots | 11 | Leaf back plate at the latch end (4), reel bar stop (1), meridian saddle base from below (2), meridian saddle caps (4, *assumed*) |
+| M2 × 8 countersunk, into Ø1.6 pilots | 13 | Leaf fore-edge rail (4), compass bracket standoffs (4), key-lock housing and bolt guide into the bracket (5, *length assumed*) |
+| M2 × 10 countersunk, into Ø1.6 pilots | 4 | Meridian latch-plate frame |
 | M2 × 10 countersunk machine + M2 nut + Ø5 washer | 2 | Compass slide guide studs (through-bolts) |
 
 **About 20 of these heads show on the instrument face** (build report §4). Choose a black-oxide finish so they read as an instrument's screws.
 
-**Into printed pilots:** the M3 positions use the same countersunk machine screws as the inserts; an M3 cuts its own thread in a 2.5 mm pilot, which is normal for printed parts. The M2 positions use self-tapping screws made for plastic, which grip better in a 1.6 mm pilot and survive being taken out for service. Coupon C3 should pull-test both.
+**Into printed pilots:** every pilot position uses a countersunk machine screw from the kits in §4, which cuts its own thread in the plastic: Ø2.5 pilots for M3, Ø1.6 for M2. That is normal for printed parts and fine for the prototype. Screws made for plastic (thread-forming) hold better when a part is taken out for service, and are the production upgrade (§4 links M2 sizes). Coupon C3 tests both pilot sizes, with five drive-in-and-out cycles.
 
 ### Glue and story objects
 
