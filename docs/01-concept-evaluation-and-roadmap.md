@@ -1,6 +1,8 @@
 # Locked Chapters — Concept Evaluation & Development Roadmap
 
-*Version 1.1 · 2026-12-08 · Status: pre-prototype. Nothing here has been printed or tested yet.*
+*Version 1.2 · 2026-12-08 · Status: pre-prototype. Nothing here has been printed or tested yet.*
+
+*v1.2 change: puzzle 2 and 3 descriptions and three parts-table rows brought in line with the current design (playable demo, canvas boards, decisions D20–D28).*
 
 *v1.1 change: exterior enlarged from 210 × 145 × 50 to **240 × 160 × 56 mm**, because the v1 layout didn't fit (see D3/D12 in the [decision log](decision-log.md)). Also corrected an error: only one cover fits per print plate, not two.*
 
@@ -157,7 +159,7 @@ Six puzzles. Information and physical objects flow between them, and **three obj
 
 ### P2: The Observatory Compass (three-wheel gated combination lock)
 
-- **Player experience:** a large bronze compass rose (≈64 mm dial, 16 points) with a ratcheting click. The map route reads: *Chapel → north-east to the Old Well → south to the Bell Tower → west to the Observatory.* As the journal says, *"I turn as the path turns"*: right to NE, left past it to S, right to W. A solid *clunk*, and the tail-edge drawer pops out of the bottom page edge.
+- **Player experience:** a large bronze compass rose (≈64 mm dial, 16 points) with a ratcheting click. On the back of the map leaf, Harrow's note: *"My dial keeps the bearings of my last walk to the Observatory. Three turns right to the first. Left, once past it, to the second. Right to the last."* Her last walk is the red dashed route on the solved map, labelled "my walk, 13 Nov.": Chapel → Old Well → Bell Tower → Observatory, with an arrow on each leg. Read against the map's compass star, the legs run exactly NE, S and W. So: three turns right to NE, left past NE to S, right to W. A solid *clunk*, and the tail-edge drawer pops out of the bottom page edge. (The route geometry and how it's read are on the canvas's "The survey map, solved" board.)
 - **Mechanism:** a **safe-style wheel pack**. Three printed wheels on a fixed hub, each with a gate (slot) on its rim and a drive pin. The dial drives wheel 1; each wheel picks up the next via drive pins after almost a full turn. That's why the direction alternates. When all three gates line up under the **fence** (a spring-loaded lever), the fence drops into them and the dial's final movement pulls the drawer latch. A PETG flexure or a small steel spring provides detent clicks.
 - **Status:** **PROVEN** (this is how safes and many printable combination locks work). Getting a good feel at ~60 mm in plastic is **ADAPTED**.
 - **Re-codable:** make each wheel two parts: a gated ring on a splined hub, so it can be re-indexed during service. That's what makes clue packs possible.
@@ -166,7 +168,7 @@ Six puzzles. Information and physical objects flow between them, and **three obj
 
 ### P3: Harrow's Cipher (Alberti-style cipher disc plus star chart)
 
-- **Player experience:** the drawer holds a wax-sealed letter in cipher, a rolled star chart, and a two-ring **cipher disc** (bronze outer ring, parchment inner ring). The chart marks one constellation (Leo, the Leonids' radiant) with one star circled and labeled with a letter. The letter says the key is *"the heart of the Lion."* Setting the disc's inner A to that star's letter and decoding the cipher's final line gives a **5-letter word** (e.g., *REGIA*, from the star Regulus: "Cor Leonis", "royal").
+- **Player experience:** the drawer holds a wax-sealed letter, a rolled star chart, and a two-ring **cipher disc** (bronze outer ring with A–Z; paper inner ring with the scrambled alphabet QXMRLBZVEKOWJGTAYDNSHCPFIU). The letter says: *"Set the A of my wheel beneath the initial of the Lion's heart, and read outward from the letters below,"* then gives the cipher **AMLZI**. The journal calls Regulus *Cor Leonis*, the heart of the Lion, and the chart circles and names it. Turning the inner A under the outer **R** and reading outward turns AMLZI into **REGIA** (Latin "royal"; Regulus is "the little king"). Without that setting the same letters read PCEGY.
 - **Mechanism:** two printed discs on a snap pivot. Trivial.
 - **Why it isn't "just a code on paper":** it needs three found items combined, the deduction to link "heart of the Lion" to the chart, and a physical tool. And the disc has a second use later (P6 uses the star chart again).
 - **Status:** **PROVEN** (the Alberti disc dates from the 1460s).
@@ -305,11 +307,11 @@ The spine drawer ends ~155 mm from the head, so the tail drawer can span the ful
 | Part | Material and color | Orientation | Notes |
 |---|---|---|---|
 | Body tray (page edges and floor) | Matte PLA, parchment/cream | Floor down, open top, **no supports** | Walls printed vertically: **0.12–0.16 mm layer lines become the page edges.** That gives realistic pages at no finishing cost |
-| Face plate | Matte PLA, tan/aged brass | Face down on the **textured plate** | Gold rings around features via a layer color change |
+| Face plate | Matte PLA, parchment tan | **Face up**; swap layer at the relief height | Lettering, rims, ticks and scales in **dark brown** (Engraving Brown) via a filament swap, not gold: gold on tan is unreadable (D26). Minor meridian ticks every 2° |
 | Front cover | Matte PLA, deep green + gold | **Face up**; raised relief 0.6–0.8 mm; **manual filament swap** at the relief start height | Gold titling and filigree with no AMS. One cover per plate (two don't fit), so one swap per cover. Ironing on the top surface |
-| Back cover + spine | Matte PLA, green + gold | Back cover flat, spine standing (L-profile) | Gilt spine bands via the same color-change trick; spine drawer cavity inside |
+| Back cover + spine | Matte PLA, green + gold | Back cover flat, spine standing (L-profile); **spine onlay** printed separately, face up | The spine face prints vertically, so it can't take a gold swap: a 3 mm onlay printed face up with gold bands and title clips into a recess (D20). Spine drawer cavity inside |
 | Back-cover skin | Matte PLA, green | Flat | Clips on; gives service access |
-| Inner leaf, tiles | PLA, parchment; map printed as raised gold lines or a printed paper inlay | Tiles face up | Option: print map art on adhesive paper and laminate it on. Cheaper and more detailed than 3D lines |
+| Inner leaf, tiles | PLA, parchment; tiles in Page Ivory | Leaf and tiles face up | Map art printed on adhesive paper and applied to the tiles (D21). Frame lettering is the leaf's dark-brown swap layer. Back of the leaf carries the paper telescope plate and Harrow's dial note |
 | Mechanism parts | PETG (springs, flexures, latches, key) / PLA+ (wheels, reels) | Per part | Batch by material: a single plate of mechanism parts for 3–4 units |
 | Drawer, door, spine drawer | PLA parchment / green | Flat | Fronts textured like page edges |
 
