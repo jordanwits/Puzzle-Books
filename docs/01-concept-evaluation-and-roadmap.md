@@ -311,7 +311,7 @@ The spine drawer ends ~155 mm from the head, so the tail drawer can span the ful
 | Front cover | Matte PLA, deep green + gold | **Face up**; raised relief 0.6–0.8 mm; **manual filament swap** at the relief start height | Gold titling and filigree with no AMS. One cover per plate (two don't fit), so one swap per cover. Ironing on the top surface |
 | Back cover + spine | Matte PLA, green + gold | Back cover flat, spine standing (L-profile); **spine onlay** printed separately, face up | The spine face prints vertically, so it can't take a gold swap: a 3 mm onlay printed face up with gold bands and title clips into a recess (D20). Spine drawer cavity inside |
 | Back-cover skin | Matte PLA, green | Flat | Clips on; gives service access |
-| Inner leaf, tiles | PLA, parchment; tiles in Page Ivory | Leaf and tiles face up | Map art printed on adhesive paper and applied to the tiles (D21). Frame lettering is the leaf's dark-brown swap layer. Back of the leaf carries the paper telescope plate and Harrow's dial note |
+| Inner leaf, tiles | PLA, parchment; tiles in Page Ivory | Leaf and tiles face up | Map art printed on adhesive paper and applied to the tiles (D21). Frame lettering is the leaf's dark-brown swap layer. Back of the leaf carries a paper sheet with Harrow's ink sketch of the dial (the three turns, with blanks for the bearings) and her dial note (D29) |
 | Mechanism parts | PETG (springs, flexures, latches, key) / PLA+ (wheels, reels) | Per part | Batch by material: a single plate of mechanism parts for 3–4 units |
 | Drawer, door, spine drawer | PLA parchment / green | Flat | Fronts textured like page edges |
 
