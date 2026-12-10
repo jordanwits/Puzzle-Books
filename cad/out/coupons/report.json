@@ -147,8 +147,8 @@
         40.0,
         30.0
       ],
-      "solid_volume_cm3": 70.79,
-      "solid_mass_g": 87.8,
+      "solid_volume_cm3": 70.72,
+      "solid_mass_g": 87.7,
       "fits_bed": true,
       "valid": true,
       "issues": [],
@@ -161,5 +161,5 @@
     "relief_swap": 1,
     "page_block": 1
   },
-  "total_solid_mass_g": 322.1
+  "total_solid_mass_g": 322.0
 }

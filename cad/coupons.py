@@ -190,7 +190,7 @@ def page_block() -> list[PrintPart]:
         Box(w, d, h, align=MIN)
         with Locations((0, -d / 2 - r + sag, 0)):
             Cylinder(r, h, align=MIN, mode=Mode.SUBTRACT)
-        engrave(blk, "PAGE", Plane((0, 6, h)), size=5.0)
+        engrave(blk, "PAGE", Plane((0, 4, h)), size=12.0, depth=0.8)   # 5 mm / 0.4 deep was hard to read
     return [PrintPart("C6_page_block", blk.part, "PLA", "cream",
                       "Print this plate 3 times: 0.12 / 0.16 / 0.20 mm layers. Concave face = fore edge.",
                       plate="page_block")]
