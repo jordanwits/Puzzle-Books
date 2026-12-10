@@ -91,12 +91,16 @@ Every magnet pocket gets a glued cap at assembly (D38), so a slip fit that needs
 
 Readable at arm's length? Clean edges? Did the swap line land exactly at the relief?
 
+First print (2026-12-10, Georgia, 4–7 mm): rejected. Georgia's hairline strokes and serifs are thinner than one printed line, so the letters broke up. The coupon now uses **Sitka Bold** (Sitka Small Bold, a Windows font) at 5–8 mm; `cad/tools/font_check.py` measures how much of each font's lettering is too thin to print. Sitka's licence for a product you sell still needs settling before final art.
+
 | Font size ↓ / Relief height → | 0.4 | 0.6 | 0.8 |
 |---|---|---|---|
-| 4 mm | | | |
-| 5 mm | | | |
-| 6 mm | | | |
-| 7 mm | | | |
+| 5 mm | too small: letters disconnect | too small: letters disconnect | too small: letters disconnect |
+| 6 mm | good | good | good |
+| 7 mm | good | good | good |
+| 8 mm | good | good | good |
+
+Second print (2026-12-10, Sitka Bold, 0.20 mm layers, filament swap at 2.0 mm): **6 mm is the smallest raised lettering that prints whole**, at every relief height. 5 mm fails at every height, matching `font_check.py`, which measured most of a 5 mm Sitka letter as thinner than 0.8 mm. Relief height: all three print cleanly; **0.6 mm chosen** (D47), the height the cover and spine already use.
 
 ## C5 Letter reels
 

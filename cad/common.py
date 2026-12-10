@@ -51,8 +51,16 @@ def emboss(builder: BuildPart, text: str, plane: Plane, size: float, height: flo
 def _text(text, plane, size, font, align, rotation):
     # Built privately and passed explicitly: a sketch opened inside a helper
     # function is not handed to the caller's BuildPart automatically.
+    # A font given as a file path is loaded from that file. By name, OCCT silently
+    # substitutes Arial when it cannot find the font, so a missing file must fail loudly.
+    if font.lower().endswith((".ttf", ".ttc", ".otf")):
+        if not Path(font).exists():
+            raise FileNotFoundError(f"font file not found: {font}")
+        kw = dict(font_path=font)
+    else:
+        kw = dict(font=font)
     with BuildSketch(plane, mode=Mode.PRIVATE) as sk:
-        Text(text, font_size=size, font=font, align=align, rotation=rotation)
+        Text(text, font_size=size, align=align, rotation=rotation, **kw)
     return sk.sketch
 
 

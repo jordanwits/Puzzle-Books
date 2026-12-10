@@ -96,8 +96,8 @@
         62.0,
         2.8
       ],
-      "solid_volume_cm3": 14.54,
-      "solid_mass_g": 18.0,
+      "solid_volume_cm3": 14.68,
+      "solid_mass_g": 18.2,
       "fits_bed": true,
       "valid": true,
       "issues": [],
@@ -113,7 +113,7 @@
         24.8,
         14.0
       ],
-      "solid_volume_cm3": 6.12,
+      "solid_volume_cm3": 6.13,
       "solid_mass_g": 7.6,
       "fits_bed": true,
       "valid": true,
@@ -130,7 +130,7 @@
         24.0,
         14.0
       ],
-      "solid_volume_cm3": 6.07,
+      "solid_volume_cm3": 6.06,
       "solid_mass_g": 7.5,
       "fits_bed": true,
       "valid": true,
@@ -147,7 +147,7 @@
         40.0,
         30.0
       ],
-      "solid_volume_cm3": 70.72,
+      "solid_volume_cm3": 70.69,
       "solid_mass_g": 87.7,
       "fits_bed": true,
       "valid": true,
@@ -161,5 +161,5 @@
     "relief_swap": 1,
     "page_block": 1
   },
-  "total_solid_mass_g": 322.0
+  "total_solid_mass_g": 322.2
 }

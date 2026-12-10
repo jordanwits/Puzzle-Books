@@ -129,14 +129,14 @@ def relief_coupon() -> list[PrintPart]:
         Box(px, py, base_t, align=MIN)
         for ci, h in enumerate(P.RELIEF_HEIGHTS):
             x = -px / 2 + 12 + col_pitch * (ci + 0.5)
-            engrave(plate, fmt(h), Plane((x, py / 2 - 4.5, base_t)), size=3.0, depth=0.3)
+            engrave(plate, fmt(h), Plane((x, py / 2 - 4.5, base_t)), size=4.5, depth=0.6, font=P.LABEL_FONT_BOLD)
             for ri, fs in enumerate(P.RELIEF_FONT_SIZES):
                 y = py / 2 - 12 - row_pitch * (ri + 0.5) + 4
                 emboss(plate, "REGIA", Plane((x, y, base_t)), size=fs, height=h,
                        font=P.SERIF_FONT)
         for ri, fs in enumerate(P.RELIEF_FONT_SIZES):
             y = py / 2 - 12 - row_pitch * (ri + 0.5) + 4
-            engrave(plate, f"{fs:g}", Plane((-px / 2 + 5, y, base_t)), size=3.0, depth=0.3)
+            engrave(plate, f"{fs:g}", Plane((-px / 2 + 5, y, base_t)), size=4.5, depth=0.6, font=P.LABEL_FONT_BOLD)
     return [PrintPart("C4_relief", plate.part, "PLA", "green + gold",
                       f"Print face up. Filament swap to gold at Z = {base_t} mm. "
                       "Columns: relief height (mm). Rows: font size (mm).", plate="relief_swap")]

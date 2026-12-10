@@ -55,7 +55,7 @@ MAGNET_T_POCKETS = [3.0, 3.1, 3.2, 3.3, 3.4]    # tile magnet pockets (book uses
 PILOT_M3_HOLES = [2.3, 2.5, 2.7, 2.9]           # M3 screw into printed pilot (book uses 2.5)
 PILOT_M2_HOLES = [1.4, 1.6, 1.8, 2.0]           # M2 screw into printed pilot (book uses 1.6)
 RELIEF_HEIGHTS = [0.4, 0.6, 0.8]
-RELIEF_FONT_SIZES = [4.0, 5.0, 6.0, 7.0]
+RELIEF_FONT_SIZES = [5.0, 6.0, 7.0, 8.0]      # Sitka Bold breaks up below 5 mm (cad/tools/font_check.py)
 
 # --- Mechanism nominals (from the concept doc, §4-5) -------------------------
 AXLE_D = 6.0              # reel axle (the compass turns on its post, D32)
@@ -105,4 +105,6 @@ MEDALLION_D = 30.0        # D40
 # --- Text --------------------------------------------------------------------
 LABEL_FONT = "Arial"
 LABEL_DEPTH = 0.4         # engraved labels
-SERIF_FONT = "Georgia"    # display text (reels, covers) until final fonts are licensed
+SERIF_FONT = "C:/Windows/Fonts/SitkaB.ttc"   # Sitka Small Bold: display text (reels, covers). Georgia's hairlines
+                          # broke up in print. A Windows font: licence for sale to be settled before final art
+LABEL_FONT_BOLD = "C:/Windows/Fonts/arialbd.ttf"   # coupon labels that must stay legible
