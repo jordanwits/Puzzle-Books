@@ -15,25 +15,31 @@ Printer: Bambu Lab P2S · Nozzle: 0.4 mm · Default layer height: ____
 
 ## C1 Sliding fit (clearance per side, mm)
 
-Filament: ______
+Filament: PLA, Bambu Studio "PLA Basic" profile (brand and colour not noted) · 0.20 mm layers · Standard speed · printed 2026-12-09
 
 | 0.10 | 0.15 | 0.20 | 0.25 | 0.30 | 0.40 |
 |---|---|---|---|---|---|
-| | | | | | |
+| G | play | more play | more play | more play | most play |
 
 Use: **J** jammed · **T** tight (slides with force) · **G** good (free, no rattle) · **L** loose (rattles)
 
-→ `CLEAR_SLIDE` = ____
+0.10 was the best fit: it slides freely with the least play and never jams. Every larger slot has more play than the one before it. 0.10 is also the smallest slot on the coupon, so the test doesn't show where sliding would start to bind.
+
+→ `CLEAR_SLIDE` = 0.10 on this coupon (PLA, 28 mm channel). Applied to the book model (D46) as `layout.CLEAR_SHORT` = 0.10 for short sliders and `layout.CLEAR_LONG` = 0.15 for the drawers and the meridian slider. Confirm both with a PETG reprint of this coupon before printing mechanism parts.
 
 ## C2 Rotating fit (6 mm pin, clearance per side, mm)
 
 The reels turn on a 6 mm steel axle. The compass turns on a 16 mm printed post (D32); start it from the same clearance and adjust on the compass rig.
 
+Filament: PLA, Bambu Studio "PLA Basic" profile · 0.20 mm layers · Standard speed · printed 2026-12-09 · tested with the printed C2 pin
+
 | 0.10 | 0.15 | 0.20 | 0.25 | 0.30 | 0.40 |
 |---|---|---|---|---|---|
-| | | | | | |
+| jams | tight | good: slides in, turns freely, minimal play | | | |
 
-→ `CLEAR_ROTATE` = ____
+The 0.25, 0.30 and 0.40 holes weren't reported; they're presumably looser.
+
+→ `CLEAR_ROTATE` = 0.20, which matches the model's current `layout.CLEAR_ROT`, so the model doesn't change. This was tested with a printed pin. The reels turn on a steel axle, so check the 0.20 hole with a 6 mm steel rod when you have one.
 
 ## C3 Hardware
 

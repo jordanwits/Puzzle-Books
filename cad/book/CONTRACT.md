@@ -37,8 +37,10 @@ Do not commit, and do not use the browser.
   variables with those meanings.
 - **Stay inside your envelope** (`layout.ENVELOPE[<module>]`) with every fixed part. Other
   modules own the space outside it.
-- **Clearances:** sliding fits 0.25 mm per side, rotating fits 0.20 mm per side
-  (`layout.CLEAR`, `layout.CLEAR_ROT`). Press fits and glued joints are modelled size-for-size
+- **Clearances (D46):** side-to-side sliding fits 0.10 mm per side for short sliders and 0.15 mm
+  for long ones such as the drawers (`layout.CLEAR_SHORT`, `layout.CLEAR_LONG`); rotating fits
+  0.20 mm per side (`layout.CLEAR_ROT`); vertical gaps, round holes and fixed gaps 0.25 mm
+  (`layout.CLEAR`). Press fits and glued joints are modelled size-for-size
   and declared with `Part.touches`.
 - **Printable geometry:** walls at least 1.2 mm (0.8 mm for skins), no feature under 0.8 mm,
   and shapes that print without supports in some sensible orientation. Say so in a note where

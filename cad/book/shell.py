@@ -192,7 +192,7 @@ def make_tray(tray_cuts=()):
         t = t.cut(cyl((x, y, L.Z_FACE0 - BOSS_HOLE_DEPTH), (x, y, L.Z_FACE0 + 1), BOSS_HOLE))
     # openings
     td = L.TAIL_DRAWER
-    t = t.cut(box(td["x0"] - L.CLEAR, L.TRAY_Y0 - 1, L.Z_FLOOR, td["x1"] + L.CLEAR, L.IN_Y0 + 0.01, L.TAILZONE_WALL_Z1))
+    t = t.cut(box(td["x0"] - L.CLEAR_LONG, L.TRAY_Y0 - 1, L.Z_FLOOR, td["x1"] + L.CLEAR_LONG, L.IN_Y0 + 0.01, L.TAILZONE_WALL_Z1))
     t = t.cut(box(L.SPINE_CH_X0, L.IN_Y1 - 0.01, L.Z_FLOOR, L.SPINE_CH_X1, L.TRAY_Y1 + 1, 38.5))
     d = L.DOOR
     t = t.cut(box(d["x0"], d["y0"] - L.CLEAR, d["z0"] - L.CLEAR, L.TRAY_X1 + 1, d["y1"] + L.CLEAR, d["z1"] + L.CLEAR))

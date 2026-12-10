@@ -274,13 +274,13 @@ def make_frame():
     body = body.fuse(tongue("x", BX0, +1, BY0, BY1))
     body = body.fuse(tongue("y", BY0, +1, BX0, BX1))
     body = body.cut(groove("y", BY1, +1, BX0 - 0.5, BX1))
-    c = L.CLEAR
+    c, cs = L.CLEAR, L.CLEAR_SHORT   # rails: short sliding fit; crossbar ends, tab and lug keep 0.25 so only the rails guide
     x0, y0, x1, y1 = CROSS
     t0, ty0, t1, ty1 = TAB
     lx0, ly0, lx1, ly1 = LUG
     cuts = [
         box(x0 - c, y0 - TRAVEL - c, Z_BACK1 - 0.01, x1 + c, y1 + c, Z_CH1),             # crossbar channel
-        *[box(a - c, ty0 - TRAVEL - c, Z_BACK1 - 0.01, b + c, y0 + 1, Z_CH1) for a, b in RAILS],
+        *[box(a - cs, ty0 - TRAVEL - c, Z_BACK1 - 0.01, b + cs, y0 + 1, Z_CH1) for a, b in RAILS],  # the rails guide the DRAW bar
         box(t0 - c, ty0 - TRAVEL - c, Z_BACK1 - 0.01, t1 + c, ty1, Z_TOP + 1),           # tab slot (home stop at ty1)
         box(lx0 - c, ly0 - TRAVEL - c, Z_BACK1 - 0.01, lx1 + c, ly1 + c, 48.85),         # spring lug
         ycyl(SPR["x"], SPR["z"], 3.9 / 2, SPR["y0"] - 0.25, ly1),                        # spring bore

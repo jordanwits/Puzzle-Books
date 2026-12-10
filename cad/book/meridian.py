@@ -27,6 +27,7 @@ from kit import Label, Module, Node, Part, box, cyl
 
 C = L.C
 CL, CLR = L.CLEAR, L.CLEAR_ROT
+CLS, CLL = L.CLEAR_SHORT, L.CLEAR_LONG   # side-to-side sliding fits: knob (short), carriage (long)
 
 # ----------------------------------------------------------------------------- key numbers
 C0 = L.SL_Y0DEG                       # carriage centre at rest (0 deg)
@@ -47,8 +48,9 @@ FOL_TOP = PIN_TIP - FREE              # 27.5
 # carriage (local Y about its centre)
 CAR_HALF = 7.75                       # body half length (envelope Y 76..182 at the travel ends)
 SHOE_HALF = 6.75                      # part that runs in the slot (slot Y 77..181)
-CAR_X1 = 119.0                        # body right face; wall starts at 119.25
-SHOE_X0 = L.SL_SLOT["x0"] + CL        # 103.25
+WALL_X0 = 119.25
+CAR_X1 = WALL_X0 - CLL                # 119.10, body right face (guiding face on the wall)
+SHOE_X0 = L.SL_SLOT["x0"] + CLL       # 103.15 (guiding face in the slot)
 FLOOR_Z0, FLOOR_Z1 = PLATE["z1"] + CL, 31.5
 FRAME_TOP = L.Z_FACE0 - CL            # 39.75
 KEEL = L.KEEL
@@ -58,12 +60,11 @@ KEEL_X1B = 103.25                     # cheek under the latch plate: ramps 3.75 
 KEEL_CHEEK_Z1 = 25.5                  # cheek top, 0.5 below the latch plate
 KEEL_RAMP_Z1 = 30.0                   # ramps cut from the keel bottom up to here
 POCKET = (106.8, 117.8)
-KNOB_X = (POCKET[0] + CL, POCKET[1] - CL)       # 107.05 .. 117.55
+KNOB_X = (POCKET[0] + CLS, POCKET[1] - CLS)     # 106.90 .. 117.70
 KNOB_HALF = 5.0
 KNOB_H = 4.0
 KNOB_SPRING_X = 115.2
 TONGUE = dict(x0=CAR_X1, x1=119.85, z0=34.75, z1=36.25)
-WALL_X0 = 119.25
 GROOVE = dict(x1=120.1, z0=34.5, z1=36.5)
 
 # detent: Ø3 ball in a 90 deg V notch 1.2 deep
@@ -261,8 +262,8 @@ def _carriage_frame():
     s = s.fuse(box(KEEL["x1"] - 0.01, c - CAR_HALF, FLOOR_Z1, CAR_X1, c + CAR_HALF, FRAME_TOP))  # body
     s = s.fuse(box(SHOE_X0, c - SHOE_HALF, FRAME_TOP - 0.01, CAR_X1, c + SHOE_HALF, L.Z_FACE1))  # shoe
     s = s.fuse(box(TONGUE["x0"] - 0.01, c - CAR_HALF, TONGUE["z0"], TONGUE["x1"], c + CAR_HALF, TONGUE["z1"]))
-    s = s.cut(box(POCKET[0], c - 6.25, FLOOR_Z1 - 0.1, POCKET[1], c + 6.25, FRAME_TOP))
-    s = s.cut(box(POCKET[0], c - 5.25, FRAME_TOP - 0.1, POCKET[1], c + 5.25, L.Z_FACE1 + 0.1))
+    s = s.cut(box(POCKET[0], c - (KNOB_HALF + 1.0 + CLS), FLOOR_Z1 - 0.1, POCKET[1], c + (KNOB_HALF + 1.0 + CLS), FRAME_TOP))
+    s = s.cut(box(POCKET[0], c - (KNOB_HALF + CLS), FRAME_TOP - 0.1, POCKET[1], c + (KNOB_HALF + CLS), L.Z_FACE1 + 0.1))
     s = s.cut(zcyl(BALL_X, c, FLOOR_Z0 - 0.5, BORE_TOP, BALL_D + 0.2))                  # detent bore
     # keel cheek under the bolt: thickened to X 103.25 so the end ramps are 3.75 mm deep in X
     s = s.fuse(box(KEEL["x1"] - 0.01, c - KEEL_RAMP_HALF, KEEL_Z0, KEEL_X1B, c + KEEL_RAMP_HALF, KEEL_CHEEK_Z1))

@@ -36,18 +36,20 @@ IN_X0, IN_X1 = 5.5, 154.5       # tray interior
 IN_Y0, IN_Y1 = 5.5, 234.5
 # The tray is Z 2.5..40 (floor 1.5). The face plate (X 3..157, Y 3..237, Z 40..42.5) sits on its walls.
 
-CLEAR = 0.25                    # sliding clearance per side (params.CLEAR_SLIDE)
-CLEAR_ROT = 0.20                # rotating clearance per side
+CLEAR = 0.25                    # general gap per side: vertical (Z) gaps, round holes, fixed gaps
+CLEAR_SHORT = 0.10              # side-to-side sliding fit, short slider (<= ~30 mm of guide); C1 coupon, PLA
+CLEAR_LONG = 0.15               # side-to-side sliding fit, long slider (drawers, meridian slider); C1 coupon + margin
+CLEAR_ROT = 0.20                # rotating clearance per side (C2 coupon confirmed 0.20)
 
 # ----------------------------------------------------------------------------- zones in plan
 # Spine drawer strip (spine side)
 SPINE_CH_X0, SPINE_CH_X1 = 5.5, 25.5          # drawer channel
 SPINE_PART_X0, SPINE_PART_X1 = 25.5, 27.5     # partition wall, from Y = TAILZONE_WALL_Y1 to the head wall
-SPINE_DRAWER = dict(x0=5.75, x1=25.25, y0=87.0, y1=237.0, z0=4.25, z1=38.25)   # 19.5 x 150 x 34
+SPINE_DRAWER = dict(x0=SPINE_CH_X0 + CLEAR_LONG, x1=SPINE_CH_X1 - CLEAR_LONG, y0=87.0, y1=237.0, z0=4.25, z1=38.25)   # 19.7 x 150 x 34
 SPINE_SPRING = dict(x=15.5, z=21.0, y_fixed=75.0, y_drawer=87.0, stroke=25.0)  # axis +Y; pushes drawer rear
 # Striker on the spine drawer: a Ø3 steel pin, axis along X, sticking out of the drawer's +X side
 # through a slot in the partition. The rock shaft's left-arm tooth sits on its +Y (head) side.
-SPINE_STRIKER = dict(y=140.0, z=30.0, x0=25.25, x1=31.5, d=3.0)
+SPINE_STRIKER = dict(y=140.0, z=30.0, x0=SPINE_DRAWER["x1"], x1=31.5, d=3.0)
 SPINE_PIN_CORRIDOR = dict(x0=27.5, x1=33.0, y0=138.0, y1=237.0, z0=27.0, z1=33.0)  # KEEP CLEAR (pin travels here)
 
 # Tail drawer (full width, at the tail)

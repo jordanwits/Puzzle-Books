@@ -23,7 +23,8 @@ import layout as L  # noqa: E402
 from kit import Label, Module, Node, Part, box, cyl  # noqa: E402
 
 C = L.C
-CL = L.CLEAR            # 0.25 sliding clearance per side
+CL = L.CLEAR            # 0.25 general gap (vertical gaps, fixed gaps)
+CLL = L.CLEAR_LONG      # 0.15 side clearance for the long sliders (both drawers)
 CR = L.CLEAR_ROT        # 0.20 rotating clearance per side
 
 # ============================================================================ tail drawer
@@ -65,12 +66,12 @@ PL_POCKET_D = 4.0                        # spring pocket inside the plunger
 PL_NOSE_T = 2.0
 
 # ============================================================================ spine drawer
-SD = L.SPINE_DRAWER                      # x 5.75..25.25, y 87..237, z 4.25..38.25
+SD = L.SPINE_DRAWER                      # x 5.65..25.35, y 87..237, z 4.25..38.25
 SD_T = 1.2
 SD_FRONT_Y0 = L.IN_Y1                    # 234.5: front panel is the head wall's thickness
 SD_FRONT_X1 = 31.75                      # panel widened to cover the striker's exit (see notes)
 SD_FLOOR = SD["z0"] + SD_T               # 5.45
-SS = L.SPINE_STRIKER                     # y 140, z 30, x 25.25..31.5
+SS = L.SPINE_STRIKER                     # y 140, z 30, x 25.35..31.5
 SS_PRESS = 3.75
 SP = L.SPINE_SPRING                      # x 15.5, z 21, y_fixed 75, y_drawer 87, stroke 25
 CUP_BORE, CUP_OD, CUP_Y1 = 7.2, 9.6, 101.0     # spring cup moulded into the drawer's rear wall
@@ -171,7 +172,7 @@ def tail_drawer_shape():
 
 
 def tail_rail_shape(right=False):
-    xr = TD["x0"] - CL                                       # rail face 9.75
+    xr = TD["x0"] - CLL                                      # rail face 9.85 (guiding face)
     r = box(L.IN_X0, L.IN_Y0, RAIL_Z[0], xr, L.TAILZONE_WALL_Y0, RAIL_Z[1])
     r = r.fuse(box(xr - 0.01, TONGUE_Y0, TONGUE_Z[0], TD["x0"] + 1.0 - CL, L.TAILZONE_WALL_Y0, TONGUE_Z[1]))
     cx = _ball_cx()
@@ -389,9 +390,9 @@ def final_letter_parts():
 def tray_cuts():
     hx, hy = HINGE
     return [
-        box(TD["x0"] - CL, L.TRAY_Y0 - 0.1, L.Z_FLOOR, TD["x1"] + CL, L.IN_Y0 + 0.1, L.Z_FACE0),              # tail opening
+        box(TD["x0"] - CLL, L.TRAY_Y0 - 0.1, L.Z_FLOOR, TD["x1"] + CLL, L.IN_Y0 + 0.1, L.Z_FACE0),            # tail opening
         box(BORE["x0"], L.TAILZONE_WALL_Y0 - 0.1, LIP_Z[0], BORE["x1"], L.TAILZONE_WALL_Y1 + 0.1, LIP_Z[1]),  # plunger hole
-        box(L.IN_X0, L.IN_Y1 - 0.1, L.Z_FLOOR, SD_FRONT_X1 + CL, L.TRAY_Y1 + 0.1, SD["z1"] + CL),           # head opening
+        box(L.IN_X0, L.IN_Y1 - 0.1, L.Z_FLOOR, SD_FRONT_X1 + CLL, L.TRAY_Y1 + 0.1, SD["z1"] + CL),          # head opening
         box(L.SPINE_PART_X0 - 0.1, SS["y"] - 2.0, SS["z"] - 2.0, L.SPINE_PART_X1 + 0.1, L.IN_Y1 + 0.1, SS["z"] + 2.0),  # slot
         door_relief(),
         cyl((hx, hy, L.Z_FLOOR), (hx, hy, L.Z_FACE0), HINGE_PIN_D),                                       # pin holes
@@ -433,7 +434,7 @@ NOTES = [
     "DEVIATION: the spine drawer's front panel is widened to x 31.75 so the striker leaves through the panel's own opening instead of a visible notch in the head page edge.",
     "DEVIATION: the tail striker's pillar stands 0.3 mm proud of the drawer's rear face (y 71.3), because the pin at y 69 leaves only 0.5 mm of skin behind it at y 71.",
     "DEVIATION: plungers ride on clamped stretch nodes (the only clamped motion kit offers); the hidden part inside each tube stretches, the visible nose moves exactly with the compartment for the spring's stroke and then stops. Collision checks see them at rest; selftest checks them extended.",
-    "REQUEST: shell, apply Module.tray_cuts: tail opening X 9.75..150.25 Z 4..40, plunger hole in the tail-zone wall, head opening X 5.5..32 Z 4..38.5, striker slot in the spine partition Y 138..234.5 Z 28..32, hinge relief, hinge-pin holes.",
+    "REQUEST: shell, apply Module.tray_cuts: tail opening X 9.85..150.15 Z 4..40, plunger hole in the tail-zone wall, head opening X 5.5..32 Z 4..38.5, striker slot in the spine partition Y 138..234.5 Z 28..32, hinge relief, hinge-pin holes.",
     "The soft stop of the tail drawer is a Ø3 steel ball in each rail riding in a track in the drawer side; the track ends in a 27-degree ramp just past 60 mm, so the drawer stops at 60 and pulls free with a firmer tug.",
     "The spine drawer has no runners of its own: the channel walls (tray side wall and partition) guide it with 0.25 clearance each side.",
 ]

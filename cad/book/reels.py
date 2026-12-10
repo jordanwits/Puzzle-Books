@@ -43,7 +43,7 @@ R_SEAT, R_TOOTH, TOOTH_W = 8.5, 9.3, 2.0       # ring seat spline
 NOTCH_DEPTH, NOTCH_HALF = 1.2, 55.0            # V notch: depth at the rim, half included angle (deg)
 TAB_T, TAB_W = 2.0, 1.8                        # tab thickness along X, width across
 R_TAB_TIP = 6.3
-KEY_W, R_KEY_FLOOR = TAB_W + 2 * L.CLEAR, R_TAB_TIP - L.CLEAR
+KEY_W, R_KEY_FLOOR = TAB_W + 2 * L.CLEAR_SHORT, R_TAB_TIP - L.CLEAR   # keyway sides: short sliding fit
 PSI_TAB = -72.0                                # tab direction (= hub direction of face 2 at rest)
 BALL_D = 3.0
 BALL_DX = -7.3                                 # ball centre X relative to the reel centre
@@ -222,8 +222,8 @@ def bearing_block(x0, x1, pid):
         b = b.fuse(box(110.5, 190.5, PAD_Z0, 117.5, 196.0, L.Z_FACE0))
         b = b.fuse(box(x0, 216.0 - 1, PAD_Z0, x1, 229.5, L.Z_FACE0))
         b = b.fuse(box(x0, 220.5, PAD_Z0, 117.5, 229.5, L.Z_FACE0))
-    a, c = BAR_A, L.CLEAR
-    sy0, sy1, sz0, sz1 = a["y0"] - c, a["y1"] + c, a["z0"] - c, a["z1"] + c
+    a, c, cs = BAR_A, L.CLEAR, L.CLEAR_SHORT     # side walls (Y) are a short sliding fit; top/bottom (Z) keep the general gap
+    sy0, sy1, sz0, sz1 = a["y0"] - cs, a["y1"] + cs, a["z0"] - c, a["z1"] + c
     b = b.cut(box(x0 - 1, sy0, sz0, x1 + 1, sy1, sz1))
     if pid == "reels_block_l":                    # lead-in on the slot's +X mouth, where the bar end re-enters
         k = SLOT_LEAD
@@ -690,9 +690,9 @@ def selftest():
     v_ch = _vol(tipped, blk)
     a = BAR_A
     square = Pos(s_mouth - 0.1, e, -e) * box(BAR_X0, a["y0"], a["z0"], BAR_X0 + 6, a["y1"], a["z1"])
-    c_ = L.CLEAR
+    c_, cs_ = L.CLEAR, L.CLEAR_SHORT
     plain = box(BLK_L[0], 190.5, RAIL["z0"], BLK_L[1], 216.0, L.Z_FACE0).cut(
-        box(BLK_L[0] - 1, a["y0"] - c_, a["z0"] - c_, BLK_L[1] + 1, a["y1"] + c_, a["z1"] + c_))
+        box(BLK_L[0] - 1, a["y0"] - cs_, a["z0"] - c_, BLK_L[1] + 1, a["y1"] + cs_, a["z1"] + c_))
     v_sq = _vol(square, plain)
     res.append(("bar end 1.5 mm off line in Y and Z is caught by the chamfers (a square end in a square slot would hit the block)",
                 v_ch < 0.01 and v_sq > 0.5, f"chamfered end 0.1 mm into the mouth: {v_ch:.3f} mm3; square end: {v_sq:.2f} mm3"))

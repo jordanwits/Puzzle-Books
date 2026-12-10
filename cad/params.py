@@ -31,7 +31,7 @@ BACK_SKIN_T = 2.5         # clip-on back-cover skin
 assert abs(COVER_T + LEAF_T + FACE_T + CAVITY_T + FLOOR_T + BACK_SKIN_T - BOOK_T) < 1e-6
 
 # --- Fit clearances (per side unless noted) -- MEASURE ----------------------
-CLEAR_SLIDE = 0.25        # sliding parts (drawers, tiles, slider)
+CLEAR_SLIDE = 0.25        # coupon default only; the book model uses layout.CLEAR_SHORT / CLEAR_LONG (D46)
 CLEAR_ROTATE = 0.20       # rotating parts on an axle (diametral clearance / 2)
 CLEAR_PRESS_PIN3 = 3.0    # hole diameter for a 3 mm steel dowel press fit
 MAGNET_D = 6.0            # magnet nominal diameter

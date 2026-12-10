@@ -276,6 +276,6 @@ Each module carries its own notes (`Module.notes`). They are reproduced here une
 - DEVIATION: the spine drawer's front panel is widened to x 31.75 so the striker leaves through the panel's own opening instead of a visible notch in the head page edge.
 - DEVIATION: the tail striker's pillar stands 0.3 mm proud of the drawer's rear face (y 71.3), because the pin at y 69 leaves only 0.5 mm of skin behind it at y 71.
 - DEVIATION: plungers ride on clamped stretch nodes (the only clamped motion kit offers); the hidden part inside each tube stretches, the visible nose moves exactly with the compartment for the spring's stroke and then stops. Collision checks see them at rest; selftest checks them extended.
-- REQUEST: shell, apply Module.tray_cuts: tail opening X 9.75..150.25 Z 4..40, plunger hole in the tail-zone wall, head opening X 5.5..32 Z 4..38.5, striker slot in the spine partition Y 138..234.5 Z 28..32, hinge relief, hinge-pin holes.
+- REQUEST: shell, apply Module.tray_cuts: tail opening X 9.85..150.15 Z 4..40, plunger hole in the tail-zone wall, head opening X 5.5..32 Z 4..38.5, striker slot in the spine partition Y 138..234.5 Z 28..32, hinge relief, hinge-pin holes.
 - The soft stop of the tail drawer is a Ø3 steel ball in each rail riding in a track in the drawer side; the track ends in a 27-degree ramp just past 60 mm, so the drawer stops at 60 and pulls free with a firmer tug.
-- The spine drawer has no runners of its own: the channel walls (tray side wall and partition) guide it with 0.25 clearance each side.
+- The spine drawer has no runners of its own: the channel walls (tray side wall and partition) guide it with 0.15 clearance each side (D46; was 0.25).

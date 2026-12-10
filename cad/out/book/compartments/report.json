@@ -41,7 +41,7 @@
     71.5,
     30.0
    ],
-   "volume_mm3": 4617.9
+   "volume_mm3": 4706.5
   },
   {
    "id": "comp_tail_ball_l",
@@ -83,7 +83,7 @@
     71.5,
     30.0
    ],
-   "volume_mm3": 4617.9
+   "volume_mm3": 4706.5
   },
   {
    "id": "comp_tail_ball_r",
@@ -160,28 +160,28 @@
    "node": "spine_drawer",
    "role": "printed",
    "bbox": [
-    5.75,
+    5.65,
     87.0,
     4.25,
     31.75,
     237.0,
     38.25
    ],
-   "volume_mm3": 22236.7
+   "volume_mm3": 22338.0
   },
   {
    "id": "comp_spine_striker",
    "node": "spine_drawer",
    "role": "hardware",
    "bbox": [
-    21.5,
+    21.6,
     138.5,
     28.5,
     31.5,
     141.5,
     31.5
    ],
-   "volume_mm3": 70.7
+   "volume_mm3": 70.0
   },
   {
    "id": "comp_spine_seat",
@@ -553,7 +553,7 @@
   "DEVIATION: the spine drawer's front panel is widened to x 31.75 so the striker leaves through the panel's own opening instead of a visible notch in the head page edge.",
   "DEVIATION: the tail striker's pillar stands 0.3 mm proud of the drawer's rear face (y 71.3), because the pin at y 69 leaves only 0.5 mm of skin behind it at y 71.",
   "DEVIATION: plungers ride on clamped stretch nodes (the only clamped motion kit offers); the hidden part inside each tube stretches, the visible nose moves exactly with the compartment for the spring's stroke and then stops. Collision checks see them at rest; selftest checks them extended.",
-  "REQUEST: shell, apply Module.tray_cuts: tail opening X 9.75..150.25 Z 4..40, plunger hole in the tail-zone wall, head opening X 5.5..32 Z 4..38.5, striker slot in the spine partition Y 138..234.5 Z 28..32, hinge relief, hinge-pin holes.",
+  "REQUEST: shell, apply Module.tray_cuts: tail opening X 9.85..150.15 Z 4..40, plunger hole in the tail-zone wall, head opening X 5.5..32 Z 4..38.5, striker slot in the spine partition Y 138..234.5 Z 28..32, hinge relief, hinge-pin holes.",
   "The soft stop of the tail drawer is a \u00d83 steel ball in each rail riding in a track in the drawer side; the track ends in a 27-degree ramp just past 60 mm, so the drawer stops at 60 and pulls free with a firmer tug.",
   "The spine drawer has no runners of its own: the channel walls (tray side wall and partition) guide it with 0.25 clearance each side."
  ]
