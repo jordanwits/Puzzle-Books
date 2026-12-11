@@ -470,8 +470,8 @@
         24.0,
         10.0
       ],
-      "solid_volume_cm3": 15.53,
-      "solid_mass_g": 19.3,
+      "solid_volume_cm3": 32.1,
+      "solid_mass_g": 39.8,
       "fits_bed": true,
       "valid": true,
       "issues": [],
@@ -504,8 +504,8 @@
         24.0,
         10.0
       ],
-      "solid_volume_cm3": 15.54,
-      "solid_mass_g": 19.3,
+      "solid_volume_cm3": 32.1,
+      "solid_mass_g": 39.8,
       "fits_bed": true,
       "valid": true,
       "issues": [],
@@ -538,8 +538,8 @@
         24.0,
         10.0
       ],
-      "solid_volume_cm3": 15.54,
-      "solid_mass_g": 19.3,
+      "solid_volume_cm3": 32.11,
+      "solid_mass_g": 39.8,
       "fits_bed": true,
       "valid": true,
       "issues": [],
@@ -572,5 +572,5 @@
     "tile_bed": 1,
     "snap_lip": 1
   },
-  "total_solid_mass_g": 627.8
+  "total_solid_mass_g": 689.3
 }

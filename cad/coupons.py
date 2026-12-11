@@ -350,16 +350,20 @@ def snap_lip() -> list[PrintPart]:
     """Full-width strips of the leaf frame and its back plate, cut from the model at Y 118-142,
     which takes in a row of four press pegs. Three lip widths: the model's 0.6 and one either
     side. The frame strip prints top face down, as the frame does, so the lips are a 0.6 mm
-    overhang on the last two layers; the plate prints with its show face down and pegs up."""
+    overhang on the last two layers; the plate prints with its show face down and pegs up.
+    The strip's tile bed and floor pocket are filled in: upside down, the real cross-section
+    would leave the 4.1 mm bed floor bridging ~130 mm, 5 mm above the bed. The filled block
+    only stiffens the frame above the skirts, which the lip test doesn't depend on."""
     lf = _leaf()
     ya, yb = SNAP_BAND
     band = lf.box(0, ya, 30, 170, yb, 60)
+    fill = lf.box(lf.AXX, ya, lf.Z_FLOOR0 - 0.01, 157.0, yb, lf.Z_TOP)
     keep = lf.LIP_W
     parts = []
     try:
         for w in SNAP_LIPS:
             lf.LIP_W = w                              # make_frame and make_back read it at call time
-            frame = lf.isect(lf.make_frame(), band)
+            frame = lf.isect(lf.make_frame(), band).fuse(fill)
             plate = lf.isect(lf.make_back(), band)
             tag = fmt(w).replace(".", "")
             frame = _engrave_shape(frame, f"LIP {fmt(w)}",

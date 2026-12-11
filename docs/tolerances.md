@@ -146,7 +146,7 @@ Eight 34 × 16 × 20 mm blocks. The front and both ends (the three page faces of
 
 The full 3 × 3 sliding map at book size, cut from the leaf model (`leaf.py`): 42.7 mm tiles on a 43 mm pitch that lock together on 45° V tongues, with 0.15 mm of clearance on each flank. No magnets and no DRAW lock. Tiles 6–8 have empty magnet pockets. The tile numbers sit where the map paper goes. The coupon is all printed parts and needs no hardware, so it differs from the book in two ways. In the book, the floor is a separate 0.8 mm sheet; here it's part of the tray. In the book, the fore-edge rail is screwed on with M2 screws; here it slides into a slot from the tail end.
 
-**Assembly:** pull the rail out. Push the tiles in from the open fore edge (the right side as you face the "C7" label), each one's tongue going straight into its neighbour's groove, with the top-left cell left empty. Then slide the rail back in from the tail end.
+**Assembly (rail out).** Hold the tray with the "C7" label toward you: the rail slot is on the right, and the head wall is at the far end. A tile can't be pressed straight down into the bed, because the tongues lock it out, and the tray's outer wall stops it being slid in from the side. **Every tile goes in through the top-right cell, with the cell below it empty.** Lower the tile flat, about 1 mm toward the rail slot and 1 mm toward you, so it drops clear. Then push it away from you against the head wall and left into its cell. Slide it on to wherever it belongs and load the next one the same way. Load the last tile with the gap below it, slide the rail in from the tail end, then move the gap to the top-left. The book's fore-edge rail loads the same way, through the 6 mm rail seat (checked in the model, 2026-12-10).
 
 | Check | Result |
 |---|---|
@@ -162,7 +162,7 @@ The full 3 × 3 sliding map at book size, cut from the leaf model (`leaf.py`): 4
 
 ## C8 Leaf back-plate snap lip (D44)
 
-Three full-width strips (24 mm long) of the leaf frame and its back plate, cut from the model across Y 118–142, which takes in a row of four Ø2 press pegs. Lip widths of 0.4, 0.6 (the model) and 0.8 mm. The lip width is engraved on the frame strip's long side and on the plate. Each plate fits only its own frame. The frame strips print top face down, like the real frame, so each lip prints as a 0.6 mm overhang on its last two layers.
+Three full-width strips (24 mm long) of the leaf frame and its back plate, cut from the model across Y 118–142, which takes in a row of four Ø2 press pegs. Lip widths of 0.4, 0.6 (the model) and 0.8 mm. The lip width is engraved on the frame strip's long side and on the plate. Each plate fits only its own frame. The frame strips print top face down, like the real frame, so each lip prints as a 0.6 mm overhang on its last two layers. The tile bed and floor pocket above the strip's floor are filled in solid so the strip sits flat upside down. In the real frame, that floor would have to bridge about 130 mm.
 
 **To fit:** put the plate in with its pegs toward the frame. Hook one long edge under its lip, bow the plate and press the other edge home (about 5 mm of bow in the book). **To test:** push the plate's middle from the outside, then try to lift one edge with a fingernail, then pull it straight out. Repeat the fit-and-remove cycle five times.
 
