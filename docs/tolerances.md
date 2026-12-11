@@ -158,7 +158,11 @@ The full 3 × 3 sliding map at book size, cut from the leaf model (`leaf.py`): 4
 | Book upright and upside down: do the tiles stay in? | |
 | A full scramble and solve: does it feel good or like a fight? | |
 
-→ Tile flank clearance (`leaf.py` `GAP`, tongue and groove profiles) stays at 0.15 / changes to ____
+Printed 2026-12-10, PLA, Bambu Studio "PLA Basic" profile, 0.20 mm layers, Standard speed. You reported that the map tiles "work perfect". The table's separate checks weren't reported one by one. Fill them in if any turn out to need a closer look.
+
+**Loading order that works:** tiles 6, 7, 8 (bottom row), 3, 4 (middle row), then 1, 2, 5. Each tile drops in through the top-right cell and slides to its place. Then slide in the rail and move 5 down, 2 right, 1 right to reach the solved map, with the gap at the top left.
+
+→ Tile flank clearance (`leaf.py` `GAP`, tongue and groove profiles) **stays at 0.15**. The model doesn't change.
 
 ## C8 Leaf back-plate snap lip (D44)
 
