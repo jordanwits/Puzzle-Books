@@ -14,7 +14,7 @@ Printer: Bambu Lab P2S · Nozzle: 0.4 mm · Default layer height: ____
 | `plate_page_block_1.3mf` | C6 page block | Cream PLA. Print **three times**, at 0.12, 0.16 and 0.20 mm layer height |
 | `plate_pages_reels_1.3mf` | C6b grooved page blocks (8), C5 reels in Sitka Bold | **0.20 mm layers, first layer 0.20** (the grooves sit on 0.20 mm layer boundaries), no supports, seam at the back. Remove any pause left over from another plate |
 | `plate_tile_bed_1.3mf` | C7 map tile bed: tray, fore-edge rail, 8 tiles | Your normal PLA profile, 0.20 mm layers, no supports. Matte PLA if you have it (the book's tiles are matte; silk and glossy slide differently). Under 130 g |
-| `plate_snap_lip_1.3mf` | C8 leaf back-plate snap lip: 3 frame strips + 3 plate strips | Your normal PLA profile, 0.20 mm layers, no supports. Leave the parts as placed: the frame strips are upside down on purpose |
+| `plate_snap_lip_2_1.3mf` | C8b snap lip with slot clearance: 3 frame strips + 3 plates | Your normal PLA profile, 0.20 mm layers, no supports. Leave the parts as placed: the frame strips are upside down on purpose |
 
 ## C1 Sliding fit (clearance per side, mm)
 
@@ -166,16 +166,23 @@ Printed 2026-12-10, PLA, Bambu Studio "PLA Basic" profile, 0.20 mm layers, Stand
 
 ## C8 Leaf back-plate snap lip (D44)
 
-Three full-width strips (24 mm long) of the leaf frame and its back plate, cut from the model across Y 118–142, which takes in a row of four Ø2 press pegs. Lip widths of 0.4, 0.6 (the model) and 0.8 mm. The lip width is engraved on the frame strip's long side and on the plate. Each plate fits only its own frame. The frame strips print top face down, like the real frame, so each lip prints as a 0.6 mm overhang on its last two layers. The tile bed and floor pocket above the strip's floor are filled in solid so the strip sits flat upside down. In the real frame, that floor would have to bridge about 130 mm.
+First print (2026-12-11, PLA Basic, 0.20 mm): three full-width strips of the leaf frame and back plate, 24 mm long, with lips 0.4, 0.6 and 0.8 mm wide. **No plate went in, at any lip width.**
+- **Pegs:** the Ø2 pegs wouldn't go into their Ø2 holes, which the model drew with no clearance.
+- **Lip slot:** with the pegs cut off one plate, its 0.4 mm edge still wouldn't go under the lip, though a sheet of paper (about 0.1 mm) would. The model drew a 0.4 mm slot for that 0.4 mm edge, again with no clearance. The lip also sags into the slot as it prints.
+- **Assembly:** even printed perfectly, the plate couldn't have gone in. Bowing it about 5 mm to get past the second lip tips its edge about 9°, so the edge needs about 0.5 mm of height under the lip.
 
-**To fit:** put the plate in with its pegs toward the frame. Hook one long edge under its lip, bow the plate and press the other edge home (about 5 mm of bow in the book). **To test:** push the plate's middle from the outside, then try to lift one edge with a fingernail, then pull it straight out. Repeat the fit-and-remove cycle five times.
+Both faults are in the book model too (`leaf.py`), so D44 needs amending once C8b settles the numbers.
 
-| Lip | Lip printed cleanly? | Fits by bowing? (easy / hard / won't) | Holds? (firm / weak / falls out) | Pegs: press in / loose / won't | After 5 cycles |
+## C8b Snap lip with slot clearance
+
+Three frame strips with the model's 0.6 mm lip, each with a groove cut into the frame face under both lips, from the skirt to 1 mm past the lip tip. The grooves are 0.2, 0.4 and 0.6 mm deep (whole 0.20 mm layers, because the groove's floor is a top surface of the upside-down print), which makes the slot 0.6, 0.8 or 1.0 mm for the 0.4 mm plate edge. Both the lip and the plate's edge print out over air and sag into this slot, so the groove has to make room for both. The depth is engraved on the frame's long side as "SLOT +0.2" and so on. Peg holes are Ø2.5, giving 0.25 mm of play all round, the project's usual clearance for round holes. The plate's thicker middle section stands 0.2 mm back from each lip tip (the model has 0.1). The three plates are identical and fit any of the frames. Print and fit as for C8.
+
+| Slot groove | Fits by bowing? (easy / hard / won't) | Pegs drop in? | Holds? (firm / weak / falls out) | Play when seated (none / slight / rattles) | After 5 cycles |
 |---|---|---|---|---|---|
-| 0.4 | | | | | |
-| 0.6 | | | | | |
-| 0.8 | | | | | |
+| +0.2 | | | | | |
+| +0.4 | | | | | |
+| +0.6 | | | | | |
 
-The book takes the widest lip that still goes in without cracking or a permanent kink in the plate. If none hold, the 13 screws that D44 removed come back (shopping list §4).
+The book takes the shallowest groove that fits without cracking or a lasting kink in the plate. More groove means more play when the leaf is open; when it's closed, the face plate presses the back plate flat.
 
-→ `leaf.LIP_W` = ____ · press pegs (`PEG_D` Ø2 into Ø2 holes) = ____
+→ slot groove under the lip = ____ · Ø2.5 peg holes work: Y / N · 0.2 lip-tip gap needed: Y / N. Both go into `leaf.py` (`snap_skirts`, `make_frame` peg holes) as an amendment to D44.

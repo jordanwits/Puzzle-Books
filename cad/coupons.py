@@ -341,45 +341,60 @@ def tile_bed() -> list[PrintPart]:
 
 
 # --- C8: leaf back-plate snap lip -------------------------------------------------
+# First print (2026-12-11, lips 0.4 / 0.6 / 0.8): no plate went in. The model drew both fits
+# size-for-size: Ø2 pegs in Ø2 holes, and a 0.4 mm plate flange in a 0.4 mm slot under the
+# lip. With the pegs cut off the flange still wouldn't go under, though paper would: the lip
+# sags into its slot as it prints. C8b keeps the model's 0.6 lip and tests the slot instead.
 
 SNAP_BAND = (118.0, 142.0)          # a 24 mm strip across the leaf, through the four press pegs at Y 130
-SNAP_LIPS = [0.4, 0.6, 0.8]         # the model uses 0.6 (D44)
+SNAP_RELIEFS = [0.2, 0.4, 0.6]      # extra slot height under each lip, whole 0.20 mm layers (the model has none)
+SNAP_RELIEF_RUN = 1.0               # relief reaches this far inboard of the lip tip
+SNAP_TIP_GAP = 0.2                  # plate's lower part to lip tip, per side (the model has 0.1)
 
 
 def snap_lip() -> list[PrintPart]:
     """Full-width strips of the leaf frame and its back plate, cut from the model at Y 118-142,
-    which takes in a row of four press pegs. Three lip widths: the model's 0.6 and one either
-    side. The frame strip prints top face down, as the frame does, so the lips are a 0.6 mm
-    overhang on the last two layers; the plate prints with its show face down and pegs up.
-    The strip's tile bed and floor pocket are filled in: upside down, the real cross-section
-    would leave the 4.1 mm bed floor bridging ~130 mm, 5 mm above the bed. The filled block
-    only stiffens the frame above the skirts, which the lip test doesn't depend on."""
+    which takes in a row of four press pegs. The lip is the model's 0.6 mm; each frame strip
+    recesses its underside face along both skirts by 0.2, 0.4 or 0.6 mm, from the skirt to
+    1 mm inboard of the lip tip, so the slot under the lip is 0.6-1.0 mm for the 0.4 mm flange
+    (whole layers: the groove floor is a top surface of the upside-down print). Both the lip and
+    the plate's flange print as overhangs and sag into that slot, so the groove takes up both.
+    Peg holes are Ø2.5, and the plate's lower part stands 0.2 off each lip tip (the model has
+    0.1). The three plates are identical and fit any frame.
+    The frame strip prints top face down, as the frame does, so the lips are a 0.6 mm overhang
+    on the last two layers; the plate prints with its show face down and pegs up. The strip's
+    tile bed and floor pocket are filled in: upside down, the real cross-section would leave
+    the 4.1 mm bed floor bridging ~130 mm, 5 mm above the bed."""
     lf = _leaf()
     ya, yb = SNAP_BAND
     band = lf.box(0, ya, 30, 170, yb, 60)
     fill = lf.box(lf.AXX, ya, lf.Z_FLOOR0 - 0.01, 157.0, yb, lf.Z_TOP)
-    keep = lf.LIP_W
+    base = lf.isect(lf.make_frame(), band).fuse(fill)
+    peg_hole = lf.PEG_D + 2 * lf.L.CLEAR                    # Ø2.5: the project's round-hole clearance
+    holes = [lf.zcyl(x, y, lf.Z_BACK1 - 0.05, lf.Z_BACK1 + lf.PEG_HOLE_H, peg_hole)
+             for x, y in lf.PEGS if ya < y < yb]
+    base = lf.cut_all(base, holes)
+    reach = lf.LIP_W + SNAP_RELIEF_RUN
     parts = []
-    try:
-        for w in SNAP_LIPS:
-            lf.LIP_W = w                              # make_frame and make_back read it at call time
-            frame = lf.isect(lf.make_frame(), band).fuse(fill)
-            plate = lf.isect(lf.make_back(), band)
-            tag = fmt(w).replace(".", "")
-            frame = _engrave_shape(frame, f"LIP {fmt(w)}",
-                                   Plane((82.0, ya, (lf.Z_BACK1 + lf.Z_FLOOR0) / 2), x_dir=(1, 0, 0), z_dir=(0, -1, 0)),
-                                   size=2.6, depth=0.4)
-            plate = _engrave_shape(plate, fmt(w), Plane((60.0, 124.0, lf.Z_BACK1)), size=3.0, depth=0.3)
-            parts += [
-                PrintPart(f"C8_frame_lip{tag}", _on_bed(frame, flip=True), "PLA", "parchment (any)",
-                          f"Leaf frame strip, lip {fmt(w)} mm. Prints top face down, like the frame.",
-                          plate="snap_lip"),
-                PrintPart(f"C8_plate_lip{tag}", _on_bed(plate), "PLA", "parchment (any)",
-                          f"Back plate strip for the {fmt(w)} mm lip. Show face down, pegs up.",
-                          plate="snap_lip"),
-            ]
-    finally:
-        lf.LIP_W = keep
+    for r in SNAP_RELIEFS:
+        frame = lf.cut_all(base, [lf.box(lf.XS0, ya - 1, lf.Z_BACK1 - 0.01, lf.XS0 + reach, yb + 1, lf.Z_BACK1 + r),
+                                  lf.box(lf.XS1 - reach, ya - 1, lf.Z_BACK1 - 0.01, lf.XS1, yb + 1, lf.Z_BACK1 + r)])
+        tag = fmt(r).replace(".", "")
+        frame = _engrave_shape(frame, f"SLOT +{fmt(r)}",
+                               Plane((82.0, ya, (lf.Z_BACK1 + lf.Z_FLOOR0) / 2), x_dir=(1, 0, 0), z_dir=(0, -1, 0)),
+                               size=2.6, depth=0.4)
+        parts.append(PrintPart(f"C8b_frame_slot{tag}", _on_bed(frame, flip=True), "PLA", "parchment (any)",
+                               f"Leaf frame strip, 0.6 lip, slot {fmt(0.4 + r)} mm for the 0.4 flange. "
+                               "Prints top face down, like the frame.", plate="snap_lip_2"))
+    plate = lf.isect(lf.make_back(), band)
+    lo = lf.XS0 + lf.LIP_W + lf.PLATE_GAP                    # the lower part's edge in the model
+    extra = SNAP_TIP_GAP - lf.PLATE_GAP
+    plate = lf.cut_all(plate, [lf.box(lo - 1, ya - 1, lf.Z0 - 1, lo + extra, yb + 1, lf.LIP_Z1),
+                               lf.box(lf.XS1 - (lo - lf.XS0) - extra, ya - 1, lf.Z0 - 1, lf.XS1 + 1, yb + 1, lf.LIP_Z1)])
+    plate = _engrave_shape(plate, "C8b", Plane((60.0, 124.0, lf.Z_BACK1)), size=3.0, depth=0.3)
+    parts.append(PrintPart("C8b_plate", _on_bed(plate), "PLA", "parchment (any)",
+                           "Back plate strip (the model's), show face down, pegs up. Fits any C8b frame.",
+                           qty=3, plate="snap_lip_2"))
     return parts
 
 

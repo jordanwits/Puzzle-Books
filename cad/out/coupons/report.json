@@ -461,7 +461,7 @@
       "notes": "Map tile 8, printed face up. The number sits under the map paper in the book."
     },
     {
-      "name": "C8_frame_lip04",
+      "name": "C8b_frame_slot02",
       "qty": 1,
       "material": "PLA",
       "color": "parchment (any)",
@@ -470,32 +470,15 @@
         24.0,
         10.0
       ],
-      "solid_volume_cm3": 32.1,
+      "solid_volume_cm3": 32.08,
       "solid_mass_g": 39.8,
       "fits_bed": true,
       "valid": true,
       "issues": [],
-      "notes": "Leaf frame strip, lip 0.4 mm. Prints top face down, like the frame."
+      "notes": "Leaf frame strip, 0.6 lip, slot 0.6 mm for the 0.4 flange. Prints top face down, like the frame."
     },
     {
-      "name": "C8_plate_lip04",
-      "qty": 1,
-      "material": "PLA",
-      "color": "parchment (any)",
-      "size_mm": [
-        137.8,
-        24.0,
-        1.8
-      ],
-      "solid_volume_cm3": 2.65,
-      "solid_mass_g": 3.3,
-      "fits_bed": true,
-      "valid": true,
-      "issues": [],
-      "notes": "Back plate strip for the 0.4 mm lip. Show face down, pegs up."
-    },
-    {
-      "name": "C8_frame_lip06",
+      "name": "C8b_frame_slot04",
       "qty": 1,
       "material": "PLA",
       "color": "parchment (any)",
@@ -504,32 +487,15 @@
         24.0,
         10.0
       ],
-      "solid_volume_cm3": 32.1,
+      "solid_volume_cm3": 32.06,
       "solid_mass_g": 39.8,
       "fits_bed": true,
       "valid": true,
       "issues": [],
-      "notes": "Leaf frame strip, lip 0.6 mm. Prints top face down, like the frame."
+      "notes": "Leaf frame strip, 0.6 lip, slot 0.8 mm for the 0.4 flange. Prints top face down, like the frame."
     },
     {
-      "name": "C8_plate_lip06",
-      "qty": 1,
-      "material": "PLA",
-      "color": "parchment (any)",
-      "size_mm": [
-        137.8,
-        24.0,
-        1.8
-      ],
-      "solid_volume_cm3": 2.65,
-      "solid_mass_g": 3.3,
-      "fits_bed": true,
-      "valid": true,
-      "issues": [],
-      "notes": "Back plate strip for the 0.6 mm lip. Show face down, pegs up."
-    },
-    {
-      "name": "C8_frame_lip08",
+      "name": "C8b_frame_slot06",
       "qty": 1,
       "material": "PLA",
       "color": "parchment (any)",
@@ -538,16 +504,16 @@
         24.0,
         10.0
       ],
-      "solid_volume_cm3": 32.11,
-      "solid_mass_g": 39.8,
+      "solid_volume_cm3": 32.05,
+      "solid_mass_g": 39.7,
       "fits_bed": true,
       "valid": true,
       "issues": [],
-      "notes": "Leaf frame strip, lip 0.8 mm. Prints top face down, like the frame."
+      "notes": "Leaf frame strip, 0.6 lip, slot 1 mm for the 0.4 flange. Prints top face down, like the frame."
     },
     {
-      "name": "C8_plate_lip08",
-      "qty": 1,
+      "name": "C8b_plate",
+      "qty": 3,
       "material": "PLA",
       "color": "parchment (any)",
       "size_mm": [
@@ -560,7 +526,7 @@
       "fits_bed": true,
       "valid": true,
       "issues": [],
-      "notes": "Back plate strip for the 0.8 mm lip. Show face down, pegs up."
+      "notes": "Back plate strip (the model's), show face down, pegs up. Fits any C8b frame."
     }
   ],
   "interference": [],
@@ -570,7 +536,7 @@
     "pages_reels": 1,
     "page_block": 1,
     "tile_bed": 1,
-    "snap_lip": 1
+    "snap_lip_2": 1
   },
-  "total_solid_mass_g": 689.3
+  "total_solid_mass_g": 689.2
 }
