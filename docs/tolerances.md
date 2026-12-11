@@ -183,6 +183,13 @@ Three frame strips with the model's 0.6 mm lip, each with a groove cut into the 
 | +0.4 | | | | | |
 | +0.6 | | | | | |
 
+Printed 2026-12-11 (PLA Basic, 0.20 mm). **None felt good:**
+- **Pegs:** they now snap into the Ø2.5 holes, but they break easily.
+- **Lips:** the fit is finicky at every groove depth.
+- **Plate:** after fitting, the plate is slightly bowed and doesn't sit fully flush.
+
+The continuous-lip snap-in plate isn't reliable in PLA at this size. **D48 replaces it:** a 45° hook edge along one long edge, with screws along the other. Its coupon (C8c) waits for the M2 screws.
+
 The book takes the shallowest groove that fits without cracking or a lasting kink in the plate. More groove means more play when the leaf is open; when it's closed, the face plate presses the back plate flat.
 
 → slot groove under the lip = ____ · Ø2.5 peg holes work: Y / N · 0.2 lip-tip gap needed: Y / N. Both go into `leaf.py` (`snap_skirts`, `make_frame` peg holes) as an amendment to D44.
