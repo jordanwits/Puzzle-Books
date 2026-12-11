@@ -153,13 +153,424 @@
       "valid": true,
       "issues": [],
       "notes": "Print this plate 3 times: 0.12 / 0.16 / 0.20 mm layers. Concave face = fore edge."
+    },
+    {
+      "name": "C6b_pages_06x01",
+      "qty": 1,
+      "material": "PLA",
+      "color": "cream",
+      "size_mm": [
+        34.0,
+        16.0,
+        20.0
+      ],
+      "solid_volume_cm3": 10.83,
+      "solid_mass_g": 13.4,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Grooved page faces: label = line spacing x depth (mm). Front and both ends are page faces; the back is plain. Print at 0.20 mm layers."
+    },
+    {
+      "name": "C6b_pages_06x02",
+      "qty": 1,
+      "material": "PLA",
+      "color": "cream",
+      "size_mm": [
+        34.0,
+        16.0,
+        20.0
+      ],
+      "solid_volume_cm3": 10.79,
+      "solid_mass_g": 13.4,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Grooved page faces: label = line spacing x depth (mm). Front and both ends are page faces; the back is plain. Print at 0.20 mm layers."
+    },
+    {
+      "name": "C6b_pages_08x01",
+      "qty": 1,
+      "material": "PLA",
+      "color": "cream",
+      "size_mm": [
+        34.0,
+        16.0,
+        20.0
+      ],
+      "solid_volume_cm3": 10.84,
+      "solid_mass_g": 13.4,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Grooved page faces: label = line spacing x depth (mm). Front and both ends are page faces; the back is plain. Print at 0.20 mm layers."
+    },
+    {
+      "name": "C6b_pages_08x02",
+      "qty": 1,
+      "material": "PLA",
+      "color": "cream",
+      "size_mm": [
+        34.0,
+        16.0,
+        20.0
+      ],
+      "solid_volume_cm3": 10.81,
+      "solid_mass_g": 13.4,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Grooved page faces: label = line spacing x depth (mm). Front and both ends are page faces; the back is plain. Print at 0.20 mm layers."
+    },
+    {
+      "name": "C6b_pages_10x01",
+      "qty": 1,
+      "material": "PLA",
+      "color": "cream",
+      "size_mm": [
+        34.0,
+        16.0,
+        20.0
+      ],
+      "solid_volume_cm3": 10.84,
+      "solid_mass_g": 13.4,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Grooved page faces: label = line spacing x depth (mm). Front and both ends are page faces; the back is plain. Print at 0.20 mm layers."
+    },
+    {
+      "name": "C6b_pages_10x02",
+      "qty": 1,
+      "material": "PLA",
+      "color": "cream",
+      "size_mm": [
+        34.0,
+        16.0,
+        20.0
+      ],
+      "solid_volume_cm3": 10.82,
+      "solid_mass_g": 13.4,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Grooved page faces: label = line spacing x depth (mm). Front and both ends are page faces; the back is plain. Print at 0.20 mm layers."
+    },
+    {
+      "name": "C6b_pages_random",
+      "qty": 1,
+      "material": "PLA",
+      "color": "cream",
+      "size_mm": [
+        34.0,
+        16.0,
+        20.0
+      ],
+      "solid_volume_cm3": 10.8,
+      "solid_mass_g": 13.4,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Grooved page faces: label = line spacing x depth (mm). Front and both ends are page faces; the back is plain. Print at 0.20 mm layers."
+    },
+    {
+      "name": "C6b_pages_plain",
+      "qty": 1,
+      "material": "PLA",
+      "color": "cream",
+      "size_mm": [
+        34.0,
+        16.0,
+        20.0
+      ],
+      "solid_volume_cm3": 10.87,
+      "solid_mass_g": 13.5,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Grooved page faces: label = line spacing x depth (mm). Front and both ends are page faces; the back is plain. Print at 0.20 mm layers."
+    },
+    {
+      "name": "C7_tile_tray",
+      "qty": 1,
+      "material": "PLA",
+      "color": "parchment (any)",
+      "size_mm": [
+        143.5,
+        144.6,
+        5.9
+      ],
+      "solid_volume_cm3": 47.0,
+      "solid_mass_g": 58.3,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Tile bed tray, printed floor down. The fore-edge rail slides into the slot from the tail end after the tiles are in."
+    },
+    {
+      "name": "C7_tile_rail",
+      "qty": 1,
+      "material": "PLA",
+      "color": "parchment (any)",
+      "size_mm": [
+        4.3,
+        143.5,
+        6.1
+      ],
+      "solid_volume_cm3": 3.6,
+      "solid_mass_g": 4.5,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Fore-edge rail with the bed's +X groove, printed on its outer face."
+    },
+    {
+      "name": "C7_tile1",
+      "qty": 1,
+      "material": "PLA",
+      "color": "ivory (any)",
+      "size_mm": [
+        43.55,
+        43.55,
+        4.0
+      ],
+      "solid_volume_cm3": 6.82,
+      "solid_mass_g": 8.5,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Map tile 1, printed face up. The number sits under the map paper in the book."
+    },
+    {
+      "name": "C7_tile2",
+      "qty": 1,
+      "material": "PLA",
+      "color": "ivory (any)",
+      "size_mm": [
+        43.55,
+        43.55,
+        4.0
+      ],
+      "solid_volume_cm3": 6.82,
+      "solid_mass_g": 8.5,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Map tile 2, printed face up. The number sits under the map paper in the book."
+    },
+    {
+      "name": "C7_tile3",
+      "qty": 1,
+      "material": "PLA",
+      "color": "ivory (any)",
+      "size_mm": [
+        43.55,
+        43.55,
+        4.0
+      ],
+      "solid_volume_cm3": 6.82,
+      "solid_mass_g": 8.5,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Map tile 3, printed face up. The number sits under the map paper in the book."
+    },
+    {
+      "name": "C7_tile4",
+      "qty": 1,
+      "material": "PLA",
+      "color": "ivory (any)",
+      "size_mm": [
+        43.55,
+        43.55,
+        4.0
+      ],
+      "solid_volume_cm3": 6.82,
+      "solid_mass_g": 8.5,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Map tile 4, printed face up. The number sits under the map paper in the book."
+    },
+    {
+      "name": "C7_tile5",
+      "qty": 1,
+      "material": "PLA",
+      "color": "ivory (any)",
+      "size_mm": [
+        43.55,
+        43.55,
+        4.0
+      ],
+      "solid_volume_cm3": 6.82,
+      "solid_mass_g": 8.5,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Map tile 5, printed face up. The number sits under the map paper in the book."
+    },
+    {
+      "name": "C7_tile6",
+      "qty": 1,
+      "material": "PLA",
+      "color": "ivory (any)",
+      "size_mm": [
+        43.55,
+        43.55,
+        4.0
+      ],
+      "solid_volume_cm3": 6.8,
+      "solid_mass_g": 8.4,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Map tile 6, printed face up. The number sits under the map paper in the book."
+    },
+    {
+      "name": "C7_tile7",
+      "qty": 1,
+      "material": "PLA",
+      "color": "ivory (any)",
+      "size_mm": [
+        43.55,
+        43.55,
+        4.0
+      ],
+      "solid_volume_cm3": 6.8,
+      "solid_mass_g": 8.4,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Map tile 7, printed face up. The number sits under the map paper in the book."
+    },
+    {
+      "name": "C7_tile8",
+      "qty": 1,
+      "material": "PLA",
+      "color": "ivory (any)",
+      "size_mm": [
+        43.55,
+        43.55,
+        4.0
+      ],
+      "solid_volume_cm3": 6.8,
+      "solid_mass_g": 8.4,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Map tile 8, printed face up. The number sits under the map paper in the book."
+    },
+    {
+      "name": "C8_frame_lip04",
+      "qty": 1,
+      "material": "PLA",
+      "color": "parchment (any)",
+      "size_mm": [
+        146.5,
+        24.0,
+        10.0
+      ],
+      "solid_volume_cm3": 15.53,
+      "solid_mass_g": 19.3,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Leaf frame strip, lip 0.4 mm. Prints top face down, like the frame."
+    },
+    {
+      "name": "C8_plate_lip04",
+      "qty": 1,
+      "material": "PLA",
+      "color": "parchment (any)",
+      "size_mm": [
+        137.8,
+        24.0,
+        1.8
+      ],
+      "solid_volume_cm3": 2.65,
+      "solid_mass_g": 3.3,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Back plate strip for the 0.4 mm lip. Show face down, pegs up."
+    },
+    {
+      "name": "C8_frame_lip06",
+      "qty": 1,
+      "material": "PLA",
+      "color": "parchment (any)",
+      "size_mm": [
+        146.5,
+        24.0,
+        10.0
+      ],
+      "solid_volume_cm3": 15.54,
+      "solid_mass_g": 19.3,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Leaf frame strip, lip 0.6 mm. Prints top face down, like the frame."
+    },
+    {
+      "name": "C8_plate_lip06",
+      "qty": 1,
+      "material": "PLA",
+      "color": "parchment (any)",
+      "size_mm": [
+        137.8,
+        24.0,
+        1.8
+      ],
+      "solid_volume_cm3": 2.65,
+      "solid_mass_g": 3.3,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Back plate strip for the 0.6 mm lip. Show face down, pegs up."
+    },
+    {
+      "name": "C8_frame_lip08",
+      "qty": 1,
+      "material": "PLA",
+      "color": "parchment (any)",
+      "size_mm": [
+        146.5,
+        24.0,
+        10.0
+      ],
+      "solid_volume_cm3": 15.54,
+      "solid_mass_g": 19.3,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Leaf frame strip, lip 0.8 mm. Prints top face down, like the frame."
+    },
+    {
+      "name": "C8_plate_lip08",
+      "qty": 1,
+      "material": "PLA",
+      "color": "parchment (any)",
+      "size_mm": [
+        137.8,
+        24.0,
+        1.8
+      ],
+      "solid_volume_cm3": 2.64,
+      "solid_mass_g": 3.3,
+      "fits_bed": true,
+      "valid": true,
+      "issues": [],
+      "notes": "Back plate strip for the 0.8 mm lip. Show face down, pegs up."
     }
   ],
   "interference": [],
   "plates": {
     "main": 1,
     "relief_swap": 1,
-    "page_block": 1
+    "pages_reels": 1,
+    "page_block": 1,
+    "tile_bed": 1,
+    "snap_lip": 1
   },
-  "total_solid_mass_g": 322.2
+  "total_solid_mass_g": 627.8
 }

@@ -9,9 +9,12 @@ Printer: Bambu Lab P2S · Nozzle: 0.4 mm · Default layer height: ____
 
 | Plate file | Contents | Settings |
 |---|---|---|
-| `plate_main_1.3mf` | C1 slide, C2 rotate, C3 hardware, C5 reels | Your normal PLA profile, 0.16 or 0.20 mm layers, no supports |
+| `plate_main_1.3mf` | C1 slide, C2 rotate, C3 hardware | Your normal PLA profile, 0.16 or 0.20 mm layers, no supports |
 | `plate_relief_swap_1.3mf` | C4 relief | Face up. Add a filament change at **Z = 2.0 mm** (Bambu Studio: right-click the layer slider > Add pause / Change filament). Green base, gold relief |
 | `plate_page_block_1.3mf` | C6 page block | Cream PLA. Print **three times**, at 0.12, 0.16 and 0.20 mm layer height |
+| `plate_pages_reels_1.3mf` | C6b grooved page blocks (8), C5 reels in Sitka Bold | **0.20 mm layers, first layer 0.20** (the grooves sit on 0.20 mm layer boundaries), no supports, seam at the back. Remove any pause left over from another plate |
+| `plate_tile_bed_1.3mf` | C7 map tile bed: tray, fore-edge rail, 8 tiles | Your normal PLA profile, 0.20 mm layers, no supports. Matte PLA if you have it (the book's tiles are matte; silk and glossy slide differently). Under 130 g |
+| `plate_snap_lip_1.3mf` | C8 leaf back-plate snap lip: 3 frame strips + 3 plate strips | Your normal PLA profile, 0.20 mm layers, no supports. Leave the parts as placed: the frame strips are upside down on purpose |
 
 ## C1 Sliding fit (clearance per side, mm)
 
@@ -107,14 +110,68 @@ Second print (2026-12-10, Sitka Bold, 0.20 mm layers, filament swap at 2.0 mm): 
 - Raised (0.4 mm) legibility: ____
 - Engraved (0.6 mm) legibility: ____
 - Fit on the 6 mm pin from C2: ____
+- The first reels (plate_main_1, 2026-12-09) had Georgia letters; they are reprinted in Sitka Bold on `plate_pages_reels_1` (D47). Judge the Sitka pair.
 - **Open issue:** reels print with the axle vertical, so their letters can't be coloured by a layer swap. Contrast comes from relief and shadow only, or from a different method (paint fill, an inserted letter band). Decide after seeing these.
 
 ## C6 Page edges
 
 | Layer height | Looks like pages? (1–5) | Notes |
 |---|---|---|
-| 0.12 mm | | |
-| 0.16 mm | | |
-| 0.20 mm | | |
+| 0.12 mm | no | layer lines barely visible unless looked at very closely |
+| 0.16 mm | no | same |
+| 0.20 mm | no | same |
 
-→ Page-edge layer height = ____ (this drives print time; see concept doc §7)
+Printed 2026-12-10 (0.12 alone; 0.16 and 0.20 together, side by side, seam at the back). **Plain layer lines don't read as pages at any of these heights**, so layer height doesn't buy the page look and the tray can print at 0.20 mm. The page effect has to be modelled: see C6b.
+
+→ Page-edge layer height = 0.20 mm if C6b's grooves give the page look (this drives print time; see concept doc §7)
+
+## C6b Grooved page edges
+
+Eight 34 × 16 × 20 mm blocks. The front and both ends (the three page faces of a book block) carry horizontal grooves one 0.20 mm layer tall; the back is plain. The label on top is line spacing × groove depth (mm). RANDOM mixes spacings of 0.4–1.2 mm and depths of 0.1–0.2 mm, like real paper; PLAIN has no grooves.
+
+| Block | Looks like pages? (1–5) | Notes |
+|---|---|---|
+| 0.6x0.1 | | |
+| 0.6x0.2 | | |
+| 0.8x0.1 | | |
+| 0.8x0.2 | | |
+| 1.0x0.1 | | |
+| 1.0x0.2 | | |
+| RANDOM | | |
+| PLAIN | | |
+
+→ Page-edge groove pattern = ____
+
+## C7 Map tile bed (puzzle 1, no lock)
+
+The full 3 × 3 sliding map at book size, cut from the leaf model (`leaf.py`): 42.7 mm tiles on a 43 mm pitch that lock together on 45° V tongues, with 0.15 mm of clearance on each flank. No magnets and no DRAW lock. Tiles 6–8 have empty magnet pockets. The tile numbers sit where the map paper goes. The coupon is all printed parts and needs no hardware, so it differs from the book in two ways. In the book, the floor is a separate 0.8 mm sheet; here it's part of the tray. In the book, the fore-edge rail is screwed on with M2 screws; here it slides into a slot from the tail end.
+
+**Assembly:** pull the rail out. Push the tiles in from the open fore edge (the right side as you face the "C7" label), each one's tongue going straight into its neighbour's groove, with the top-left cell left empty. Then slide the rail back in from the tail end.
+
+| Check | Result |
+|---|---|
+| Tiles go in from the open edge (force? any that won't?) | |
+| Slides along the rows (left / right): free / tight / jams | |
+| Slides along the columns (up / down): free / tight / jams | |
+| Snags at the corners, where a tongue enters a new groove | |
+| Rattle or lift: press a corner down, then lift the opposite edge | |
+| Book upright and upside down: do the tiles stay in? | |
+| A full scramble and solve: does it feel good or like a fight? | |
+
+→ Tile flank clearance (`leaf.py` `GAP`, tongue and groove profiles) stays at 0.15 / changes to ____
+
+## C8 Leaf back-plate snap lip (D44)
+
+Three full-width strips (24 mm long) of the leaf frame and its back plate, cut from the model across Y 118–142, which takes in a row of four Ø2 press pegs. Lip widths of 0.4, 0.6 (the model) and 0.8 mm. The lip width is engraved on the frame strip's long side and on the plate. Each plate fits only its own frame. The frame strips print top face down, like the real frame, so each lip prints as a 0.6 mm overhang on its last two layers.
+
+**To fit:** put the plate in with its pegs toward the frame. Hook one long edge under its lip, bow the plate and press the other edge home (about 5 mm of bow in the book). **To test:** push the plate's middle from the outside, then try to lift one edge with a fingernail, then pull it straight out. Repeat the fit-and-remove cycle five times.
+
+| Lip | Lip printed cleanly? | Fits by bowing? (easy / hard / won't) | Holds? (firm / weak / falls out) | Pegs: press in / loose / won't | After 5 cycles |
+|---|---|---|---|---|---|
+| 0.4 | | | | | |
+| 0.6 | | | | | |
+| 0.8 | | | | | |
+
+The book takes the widest lip that still goes in without cracking or a permanent kink in the plate. If none hold, the 13 screws that D44 removed come back (shopping list §4).
+
+→ `leaf.LIP_W` = ____ · press pegs (`PEG_D` Ø2 into Ø2 holes) = ____

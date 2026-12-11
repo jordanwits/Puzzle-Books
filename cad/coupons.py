@@ -196,6 +196,193 @@ def page_block() -> list[PrintPart]:
                       plate="page_block")]
 
 
+# --- C6b: grooved page edges ------------------------------------------------------
+# C6 showed plain layer lines are too faint to read as pages at any layer height.
+# These blocks cut fine horizontal grooves into the front and both ends (the three
+# page faces of a real book block), so each line is a real shadow, not layer texture.
+# Each groove is one 0.20 mm layer tall and starts on a layer boundary, so the plate
+# must be printed at 0.20 mm layers (first layer 0.20).
+
+PG_LAYER = 0.2
+PG_W, PG_D, PG_H = 34.0, 16.0, 20.0
+PG_MARGIN = 1.0                                 # plain band at the bottom and top
+
+
+def _groove_bands(pattern) -> list[tuple[float, float]]:
+    """(z0, depth) of each groove. pattern = (pitch, depth), 'random' or None (plain)."""
+    if pattern is None:
+        return []
+    bands, z = [], PG_MARGIN
+    if pattern == "random":
+        import random
+        rng = random.Random(1899)               # fixed seed: the same "paper" every build
+        while z + PG_LAYER <= PG_H - PG_MARGIN + 1e-9:
+            bands.append((round(z, 4), rng.choice([0.1, 0.15, 0.2])))
+            z += rng.choices([0.4, 0.6, 0.8, 1.0, 1.2], weights=[1, 3, 3, 2, 1])[0]
+        return bands
+    pitch, depth = pattern
+    while z + PG_LAYER <= PG_H - PG_MARGIN + 1e-9:
+        bands.append((round(z, 4), depth))
+        z += pitch
+    return bands
+
+
+def _grooved_block(pattern, label: str):
+    w, d, h = PG_W, PG_D, PG_H
+    with BuildPart() as blk:
+        Box(w, d, h, align=MIN)
+        for z0, dd in _groove_bands(pattern):
+            # U-shaped cut: front (-Y) and both ends (+/-X); the back (+Y) stays plain
+            with Locations((0, 0, z0)):
+                Box(w + 2, d + 2, PG_LAYER, align=MIN, mode=Mode.SUBTRACT)
+            with Locations((0, dd / 2, z0)):
+                Box(w - 2 * dd, d - dd, PG_LAYER, align=MIN)          # put the core back (to the back face)
+        engrave(blk, label, Plane((0, 0, h)), size=5.0, depth=0.6, font=P.LABEL_FONT_BOLD)
+    return blk.part
+
+
+PAGE_GROOVES = [  # (pitch mm, depth mm) or "random" / None
+    ((0.6, 0.1), "0.6x0.1"), ((0.6, 0.2), "0.6x0.2"),
+    ((0.8, 0.1), "0.8x0.1"), ((0.8, 0.2), "0.8x0.2"),
+    ((1.0, 0.1), "1.0x0.1"), ((1.0, 0.2), "1.0x0.2"),
+    ("random", "RANDOM"), (None, "PLAIN"),
+]
+
+
+def page_grooves() -> list[PrintPart]:
+    return [PrintPart(f"C6b_pages_{label.replace('.', '').lower()}", _grooved_block(pat, label), "PLA", "cream",
+                      "Grooved page faces: label = line spacing x depth (mm). Front and both ends are page "
+                      "faces; the back is plain. Print at 0.20 mm layers.", plate="pages_reels")
+            for pat, label in PAGE_GROOVES]
+
+
+# --- Leaf coupons: geometry taken from the book model ------------------------------
+# C7 and C8 cut their shapes straight from cad/book/leaf.py, so they test the model as
+# drawn and follow it when it changes.
+
+def _leaf():
+    import sys
+    from pathlib import Path
+    book = str(Path(__file__).parent / "book")
+    if book not in sys.path:
+        sys.path.insert(0, book)
+    import leaf
+    return leaf
+
+
+def _on_bed(shape, flip: bool = False):
+    """Move a world-coordinate shape onto the bed (min Z = 0), optionally upside down."""
+    from build123d import Pos, Rot
+    if flip:
+        shape = Rot(180, 0, 0) * shape
+    bb = shape.bounding_box()
+    return Pos(-bb.center().X, -bb.center().Y, -bb.min.Z) * shape
+
+
+def _engrave_shape(shape, text: str, plane: Plane, size: float, depth: float):
+    from build123d import add
+    with BuildPart() as b:
+        add(shape)
+        engrave(b, text, plane, size=size, depth=depth, font=P.LABEL_FONT_BOLD)
+    return b.part
+
+
+# --- C7: map tile bed ---------------------------------------------------------------
+
+TB_FLOOR = 1.6          # coupon floor under the bed (the book's floor is a separate 0.8 sheet)
+TB_WALL = 4.0           # outer wall beyond the bed's -X wall face and round the rail slot
+TB_RAIL_STICK = 3.0     # the rail sticks out this far at the tail end, to pull it by
+
+
+def tile_bed() -> list[PrintPart]:
+    """The puzzle 1 sliding map at full size, without the magnetic lock: a one-piece tray
+    with the model's bed walls (tongues on the spine-side and tail walls, groove in the head
+    wall), the eight tiles from leaf.make_tile, and the fore-edge rail. In the book the rail
+    is screwed down (M2); here it slides into a slot open at the tail end, so the coupon
+    needs no hardware. Tiles 6-8 keep their (empty) magnet pockets."""
+    lf = _leaf()
+    box = lf.box
+    z_bot = lf.Z_FLOOR1 - TB_FLOOR
+    rail_x1 = 152.75                             # leaf.make_rail's outer face
+    c = lf.L.CLEAR_SHORT                        # 0.10 (C1): keeps the rail within 0.1 of where the book screws it
+    slot_x1 = rail_x1 + c
+    rail_y0, rail_y1 = 61.75, 202.25            # as in the book
+    x0, x1 = lf.BX0 - TB_WALL, slot_x1 + TB_WALL
+    y0, y1 = rail_y0, rail_y1 + c + TB_WALL
+    tray = box(x0, y0, z_bot, x1, y1, lf.Z_TOP)
+    tray = tray.cut(box(lf.BX0, lf.BY0, lf.Z_FLOOR1, lf.BX1, lf.BY1, lf.Z_TOP + 1))                 # bed
+    tray = tray.cut(box(lf.BX1, y0 - 1, lf.Z_FLOOR1, slot_x1, rail_y1 + c, lf.Z_TOP + 1))  # rail slot
+    tray = tray.fuse(lf.tongue("x", lf.BX0, +1, lf.BY0, lf.BY1))
+    tray = tray.fuse(lf.tongue("y", lf.BY0, +1, lf.BX0, lf.BX1))
+    tray = tray.cut(lf.groove("y", lf.BY1, +1, lf.BX0 - 0.5, lf.BX1))
+    tray = _engrave_shape(tray, "C7", Plane((x0 + TB_WALL / 2 + 12, y0 + 2.8, lf.Z_TOP)), size=3.5, depth=0.4)
+
+    rail = box(lf.BX1, rail_y0 - TB_RAIL_STICK, lf.Z_FLOOR1, rail_x1, rail_y1, lf.Z_TOP)
+    rail = rail.cut(lf.groove("x", lf.BX1, +1, rail_y0 - TB_RAIL_STICK - 1, rail_y1 + 1))
+    # The rail prints lying on its outer face, so its groove opens upward with no overhang.
+    from build123d import Rot
+    rail = _on_bed(Rot(0, 90, 0) * rail)
+
+    parts = [
+        PrintPart("C7_tile_tray", _on_bed(tray), "PLA", "parchment (any)",
+                  "Tile bed tray, printed floor down. The fore-edge rail slides into the slot from the "
+                  "tail end after the tiles are in.", plate="tile_bed"),
+        PrintPart("C7_tile_rail", rail, "PLA", "parchment (any)",
+                  "Fore-edge rail with the bed's +X groove, printed on its outer face.", plate="tile_bed"),
+    ]
+    for t in range(1, 9):
+        tile = lf.make_tile(t)
+        cx, cy = lf.L.cell_centre(t % 3, t // 3)
+        tile = _engrave_shape(tile, str(t), Plane((cx, cy, lf.CAP_Z1)), size=8.0, depth=0.4)
+        parts.append(PrintPart(f"C7_tile{t}", _on_bed(tile), "PLA", "ivory (any)",
+                               f"Map tile {t}, printed face up. The number sits under the map paper in the book.",
+                               plate="tile_bed"))
+    return parts
+
+
+# --- C8: leaf back-plate snap lip -------------------------------------------------
+
+SNAP_BAND = (118.0, 142.0)          # a 24 mm strip across the leaf, through the four press pegs at Y 130
+SNAP_LIPS = [0.4, 0.6, 0.8]         # the model uses 0.6 (D44)
+
+
+def snap_lip() -> list[PrintPart]:
+    """Full-width strips of the leaf frame and its back plate, cut from the model at Y 118-142,
+    which takes in a row of four press pegs. Three lip widths: the model's 0.6 and one either
+    side. The frame strip prints top face down, as the frame does, so the lips are a 0.6 mm
+    overhang on the last two layers; the plate prints with its show face down and pegs up."""
+    lf = _leaf()
+    ya, yb = SNAP_BAND
+    band = lf.box(0, ya, 30, 170, yb, 60)
+    keep = lf.LIP_W
+    parts = []
+    try:
+        for w in SNAP_LIPS:
+            lf.LIP_W = w                              # make_frame and make_back read it at call time
+            frame = lf.isect(lf.make_frame(), band)
+            plate = lf.isect(lf.make_back(), band)
+            tag = fmt(w).replace(".", "")
+            frame = _engrave_shape(frame, f"LIP {fmt(w)}",
+                                   Plane((82.0, ya, (lf.Z_BACK1 + lf.Z_FLOOR0) / 2), x_dir=(1, 0, 0), z_dir=(0, -1, 0)),
+                                   size=2.6, depth=0.4)
+            plate = _engrave_shape(plate, fmt(w), Plane((60.0, 124.0, lf.Z_BACK1)), size=3.0, depth=0.3)
+            parts += [
+                PrintPart(f"C8_frame_lip{tag}", _on_bed(frame, flip=True), "PLA", "parchment (any)",
+                          f"Leaf frame strip, lip {fmt(w)} mm. Prints top face down, like the frame.",
+                          plate="snap_lip"),
+                PrintPart(f"C8_plate_lip{tag}", _on_bed(plate), "PLA", "parchment (any)",
+                          f"Back plate strip for the {fmt(w)} mm lip. Show face down, pegs up.",
+                          plate="snap_lip"),
+            ]
+    finally:
+        lf.LIP_W = keep
+    return parts
+
+
 def build() -> list[PrintPart]:
+    reels = reel_coupon()
+    for r in reels:                     # reprinted in Sitka Bold beside the grooved blocks
+        r.plate = "pages_reels"
     return (slide_coupon() + rotate_coupon() + hardware_coupon()
-            + relief_coupon() + reel_coupon() + page_block())
+            + relief_coupon() + reels + page_block() + page_grooves()
+            + tile_bed() + snap_lip())
